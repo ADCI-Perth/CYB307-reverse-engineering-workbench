@@ -1,0 +1,65 @@
+#------------------------------------------------------------
+# Values for this lesson.
+#------------------------------------------------------------
+
+# Custom carpentry type, so no Carpentries branding is shown
+carpentry: 'adci'
+
+# Used as the alt text for the logo
+carpentry_description: "ADCI"
+
+# Overall title for pages.
+title: 'Reverse Engineering: Practical Workbench'
+
+# Description of the lesson
+desc: 'The weekly practical labs for CYB307 Reverse Engineering at ADCI: each week''s worksheet and CTF challenge sheet, run on the Docker reverse-engineering workbench.'
+
+# Date the lesson was created (YYYY-MM-DD, this is empty by default)
+created: '2026-12-02'
+
+# Comma-separated list of keywords for the lesson
+keywords: 'reverse engineering, Ghidra, gdb, binary analysis, CTF, cyber security, ADCI'
+
+# Life cycle stage of the lesson
+# possible values: pre-alpha, alpha, beta, stable
+life_cycle: 'pre-alpha'
+
+# License of the lesson
+license: 'To be confirmed (see LICENSE)'
+
+# Link to the source repository for this lesson
+source: 'https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench'
+
+# Default branch of your lesson
+branch: 'main'
+
+# Who to contact if there are any issues
+contact: 'FIXME-course-contact@adci.edu.au'
+
+# Navigation ------------------------------------------------
+#
+# Each week has two pages: its worksheet (week-NN.md) and its CTF challenge sheet
+# (week-NN-ctf.md). Both are generated from the instructor repo by tools/publish_week.py,
+# which also keeps this list in order. Do not edit the generated pages here.
+
+# Order of episodes in your lesson
+episodes:
+- week-01.md
+- week-01-ctf.md
+
+# Information for Learners
+learners:
+- setup.md
+
+# Information for Instructors
+instructors:
+- instructor-notes.md
+
+# Learner Profiles
+profiles:
+- learner-profiles.md
+
+# Customisation ---------------------------------------------
+#
+# ADCI's fork of the theme, which carries the ADCI logo
+varnish: 'ADCI-Perth/varnish'

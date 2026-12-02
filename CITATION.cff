@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: 'Reverse Engineering: Practical Workbench (CYB307)'
+message: >-
+  Please cite this lesson using the information in this file
+  when you refer to it in publications or adapt it.
+type: dataset
+authors:
+  - name: Australian Data and Cyber Institute (ADCI)
+abstract: >-
+  The weekly practical labs for the third-year unit CYB307 Reverse
+  Engineering: worksheets and CTF challenge sheets run on a Docker
+  reverse-engineering workbench with Ghidra in the browser.
+keywords:
+  - reverse engineering
+  - cyber security
+  - Ghidra
+  - CTF
