@@ -10,7 +10,13 @@
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/aio.html</loc>
+  </url>
+  <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/citation.html</loc>
+  </url>
+  <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/images.html</loc>
   </url>
   <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/index.html</loc>
@@ -25,10 +31,22 @@
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/LICENSE.html</loc>
   </url>
   <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/aio.html</loc>
+  </url>
+  <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/citation.html</loc>
   </url>
   <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/images.html</loc>
+  </url>
+  <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/index.html</loc>
+  </url>
+  <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/instructor-notes.html</loc>
+  </url>
+  <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/key-points.html</loc>
   </url>
   <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/profiles.html</loc>
@@ -38,6 +56,12 @@
   </url>
   <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/week-01.html</loc>
+  </url>
+  <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor-notes.html</loc>
+  </url>
+  <url>
+    <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/key-points.html</loc>
   </url>
   <url>
     <loc>https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/profiles.html</loc>
