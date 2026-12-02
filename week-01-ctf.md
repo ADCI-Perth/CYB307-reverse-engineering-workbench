@@ -62,6 +62,8 @@ There are no hints on this sheet. Everything you need was in today's lecture and
 
 ## Bronze flag
 
+Bronze flag:
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -78,6 +80,8 @@ and the one step that turned the encoded bytes into the password:
 
 ## Gold flag
 
+Gold flag:
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -88,6 +92,8 @@ Ties on the scoreboard are broken by field notes. In 3 to 5 sentences, explain h
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Gold field note
+
+Gold field note:
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
