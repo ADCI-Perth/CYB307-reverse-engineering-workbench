@@ -86,6 +86,14 @@ re-env
 
 What `mode` does `re-env` report on your laptop (`native` or `qemu`)? In one sentence, what does that tell you about how the vault programs will run on your machine?
 
+:::::::::::::::: solution
+
+Windows laptops and Intel Macs show `mode=native`: the x86-64 vaults run directly on your CPU.
+Apple-silicon Macs show `mode=qemu`: the workbench runs as a native arm64 container and the
+wrappers run the x86-64 vaults under QEMU emulation. Either way, you type the same commands.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -104,6 +112,21 @@ file vault_bronze vault_silver vault_gold
 
 From the `file` output: which CPU architecture are the vaults built for, and are they statically or dynamically linked?
 
+:::::::::::::::: solution
+
+The vaults are built for **x86-64** (64-bit Intel/AMD) and are **dynamically linked**: `file`
+names the loader `/lib64/ld-linux-x86-64.so.2`, and the program uses the shared C library.
+
+Expected `file` output (shortened):
+
+```text
+vault_bronze: ELF 64-bit LSB executable, x86-64, ..., dynamically linked, ..., stripped
+vault_silver: ELF 64-bit LSB executable, x86-64, ..., stripped
+vault_gold:   ELF 64-bit LSB executable, x86-64, ..., not stripped
+```
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -112,6 +135,14 @@ From the `file` output: which CPU architecture are the vaults built for, and are
 ## Q3
 
 Two vaults are "stripped" and one is "not stripped". Which is the odd one out? What do you think "stripped" takes away from an analyst?
+
+:::::::::::::::: solution
+
+`vault_gold` is the odd one out: it is "not stripped". Stripping removes the symbol table, which
+holds the names of functions and variables. A stripped program still runs, but an analyst sees
+made-up names such as `FUN_00401186` instead of meaningful ones like `print_flag`.
+
+::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -134,6 +165,17 @@ strings -n 8 vault_bronze
 
 Which line looks like a password? What makes it stand out from the lines around it?
 
+:::::::::::::::: solution
+
+The password is the only line that looks like a human-chosen **word pair**. The lines around it
+are library names, the prompt, the two result messages, the compiler banner and section names.
+It also sits right after the prompt text, which is where a program's constant strings are stored
+(the `.rodata` section).
+
+Type that word pair at the vault's prompt to check it.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -145,6 +187,13 @@ Run `re-run ./vault_bronze` again and try it.
 
 Write down the evidence code the vault printed (format `CYB307{...}`). Keep it for the challenge sprint.
 
+:::::::::::::::: solution
+
+The vault prints an evidence code in the format `CYB307{...}` when you type the right password.
+Copy it exactly as printed: you will need it in the challenge sprint.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -153,6 +202,13 @@ Write down the evidence code the vault printed (format `CYB307{...}`). Keep it f
 ## Q6
 
 In one sentence: how could `strings` find the password without ever running the program?
+
+:::::::::::::::: solution
+
+The password is stored in the file as plain readable bytes (a string constant), so any tool that
+reads the file can see it. The program never has to run. That is **static** analysis.
+
+::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -173,6 +229,14 @@ strings -n 8 vault_silver
 
 Is the password there this time? Is there a line that might be the password in disguise?
 
+:::::::::::::::: solution
+
+No, the password does not appear as a readable line this time. The suspicious line is a short run
+of printable "gibberish" sitting next to the prompt text. It is the start of the **encoded**
+password: the remaining bytes are not printable, so `strings` stops there.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -186,22 +250,49 @@ Time for a proper tool. Ghidra is a free disassembler and decompiler from the US
 4. Double-click `vault_silver` in the project window. When Ghidra asks to analyse it, click **Yes**, then **Analyze** with the default options. Wait for the progress bar (bottom right) to finish.
 5. Find the code that asks for the password. The file is stripped, so there is no function called `main`. Instead open **Window → Defined Strings**, find `PTR vault v2 - password:` and double-click it. In the Listing, the cross-reference (`XREF`) next to the string names the function that uses it: double-click that name. The Decompile pane now shows the vault's main function.
 
+![In the project window, File > Import File... brings a vault into your Ghidra project.](fig/ghidra-import-file.png){alt='Ghidra project window with the File menu open and Import File highlighted near the bottom.'}
+
+![The CodeBrowser after analysis. Symbol Tree > Functions lists every function Ghidra found; the stripped main function has a made-up FUN_ name.](fig/ghidra-functions-main.png){alt='Ghidra CodeBrowser with the Symbol Tree&#39;s Functions folder open and FUN_004011d5 selected; the Listing shows the start of that function.'}
+
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Q8
 
 What name has Ghidra given the vault's main function? Why does it have a made-up name instead of `main`?
 
+:::::::::::::::: solution
+
+`FUN_004011d5`. The binary is stripped, so Ghidra has no name for the function and makes one up
+from its address. Another way to find it: `entry` passes this function as the first argument to
+`__libc_start_main`, and that argument is always `main`.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
 Look at the first loop in the decompiled code. It builds something one byte at a time, before the program even asks for your password.
+
+![The Decompiler pane for the vault's main function. The for loop near the top builds the decoded password one byte at a time.](fig/ghidra-decompiler-xor-loop.png){alt='Ghidra Decompiler showing FUN_004011d5 in C-like code: a for loop over local_10, then printf, fgets, strcmp and puts calls.'}
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Q9
 
 Copy the loop's body here. Which operator does it apply to each byte, and with which key (in hex)?
+
+:::::::::::::::: solution
+
+The loop body is:
+
+```text
+local_a7[local_10] = (&DAT_00402010)[local_10] ^ 0x5d;
+```
+
+The operator is **XOR** (`^`) and the key is **`0x5d`**. Your variable names (`local_a7`,
+`local_10`) may differ slightly between Ghidra versions; the operator, key and address do not.
+
+::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -212,14 +303,33 @@ Copy the loop's body here. Which operator does it apply to each byte, and with w
 
 Which address (a `DAT_...` label) does it read the encoded bytes from, and how many bytes does the loop process?
 
+:::::::::::::::: solution
+
+The encoded bytes are read from `DAT_00402010`. The loop runs `0xf` = **15** times: 14 password
+characters plus one more byte that decodes to `0`, the end-of-string marker.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
+
+![Further down: strcmp compares your input with the decoded password, then the program prints ACCESS GRANTED or ACCESS DENIED.](fig/ghidra-decompiler-strcmp.png){alt='Ghidra Decompiler lines 22 to 34: strcspn trims the input, strcmp compares two buffers, and an if statement prints ACCESS GRANTED or ACCESS DENIED.'}
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Q11
 
 Find the call to `strcmp`. Which two things does it compare, and which of them is the decoded password?
+
+:::::::::::::::: solution
+
+`strcmp(local_98, local_a7)`. `local_98` is your input (read by `fgets`); `local_a7` is the
+**decoded password** that the loop builds.
+
+To recover the password yourself, take the 14 encoded bytes at `DAT_00402010` and XOR each one
+with `0x5d`. The result is readable text. That is the silver vault's password.
+
+::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -261,6 +371,24 @@ When the breakpoint hits, GEF prints a large coloured dashboard (registers, stac
 
 What do the last two lines show? Which register holds your guess, and which holds the real password?
 
+:::::::::::::::: solution
+
+The last two lines look like this (the first address differs between laptops):
+
+```text
+0x7fffffffeb30: "<your guess>"
+0x40205d:       "<the real password>"
+```
+
+Your guess is in **`rdi`** (the first argument to `strcmp`) and the real password is in
+**`rsi`** (the second argument). This follows the System V x86-64 calling convention, which
+Week 4 covers properly.
+
+On an Apple-silicon Mac, gdb may print a Python `SystemError` or "Exception while restoring local
+context" as it exits. That is harmless tidying up.
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -269,6 +397,15 @@ What do the last two lines show? Which register holds your guess, and which hold
 ## Q13
 
 You have now opened bronze two ways. Which way was *static* analysis and which was *dynamic*? Describe a vault where only the dynamic way would work.
+
+:::::::::::::::: solution
+
+`strings` was **static** analysis: you examined the file without running it. The debugger was
+**dynamic** analysis: you watched the program run. Only the dynamic way works when the secret
+never exists in the file, for example when it is built or decrypted while the program runs,
+downloaded, or worked out from your input. That is exactly the gold vault.
+
+::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
@@ -290,6 +427,16 @@ You just pulled a secret out of a program without its source code. In some situa
 
 Pick the scenario you think is most clearly *not* okay. What is missing: the owner's permission, a legitimate purpose, or both?
 
+:::::::::::::::: solution
+
+There is no single right answer: what matters is your reasoning. Scenario 2 is the clearest "not
+okay": the tool belongs to the employer, it was taken without permission, and there is no
+legitimate purpose. Compare it with scenario 1 (fine if the housemate really owns the files and
+the device and asks for help) and scenario 4 (authorised incident-response work, the professional
+version of today's lab).
+
+::::::::::::::::
+
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
 
@@ -298,6 +445,16 @@ Pick the scenario you think is most clearly *not* okay. What is missing: the own
 ## Q15
 
 In scenario 3, the analysis happened on your own phone. Why might *using* the key still be a problem under Australia's computer offence laws?
+
+:::::::::::::::: solution
+
+Australia's computer offence laws (Part 10.7 of the *Criminal Code Act 1995*) are about
+**unauthorised** access to, or changes to, restricted data. Analysing an app on your own phone is
+not the problem. Using the extracted key to get into the vendor's server and pull records is
+access the vendor never authorised. The app's terms of use may also forbid reverse engineering,
+and copyright's narrow interoperability exception would not cover this.
+
+::::::::::::::::
 
 ::::::::::::::::::::::::::::::::::::::::::::::::
 
