@@ -310,7 +310,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Week 1: Case File 01 - Recruitment</h1>
-        <p>Last updated on 2026-12-02 |
+        <p>Last updated on 2026-12-03 |
 
         <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-01.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -452,6 +452,22 @@ that tell you about how the vault programs will run on your machine?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<p>Windows laptops and Intel Macs show <code>mode=native</code>: the
+x86-64 vaults run directly on your CPU. Apple-silicon Macs show
+<code>mode=qemu</code>: the workbench runs as a native arm64 container
+and the wrappers run the x86-64 vaults under QEMU emulation. Either way,
+you type the same commands.</p>
+</div>
+</div>
+</div>
+</div>
 </section><section><h2 class="section-heading" id="part-1-triage-then-open-the-bronze-vault-10-min">Part 1: Triage, then open the bronze vault (10 min)<a class="anchor" aria-label="anchor" href="#part-1-triage-then-open-the-bronze-vault-10-min"></a></h2>
 <hr class="half-width"><p>Analysts look before they poke. Start with what the files
 <em>are</em>.</p>
@@ -474,6 +490,25 @@ vaults built for, and are they statically or dynamically linked?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div class="accordion-body">
+<p>The vaults are built for <strong>x86-64</strong> (64-bit Intel/AMD)
+and are <strong>dynamically linked</strong>: <code>file</code> names the
+loader <code>/lib64/ld-linux-x86-64.so.2</code>, and the program uses
+the shared C library.</p>
+<p>Expected <code>file</code> output (shortened):</p>
+<pre class="text"><code>vault_bronze: ELF 64-bit LSB executable, x86-64, ..., dynamically linked, ..., stripped
+vault_silver: ELF 64-bit LSB executable, x86-64, ..., stripped
+vault_gold:   ELF 64-bit LSB executable, x86-64, ..., not stripped</code></pre>
+</div>
+</div>
+</div>
+</div>
 <div id="q3" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -487,23 +522,39 @@ one out? What do you think “stripped” takes away from an analyst?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution3" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
+  <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
+</button>
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div class="accordion-body">
+<p><code>vault_gold</code> is the odd one out: it is “not stripped”.
+Stripping removes the symbol table, which holds the names of functions
+and variables. A stripped program still runs, but an analyst sees
+made-up names such as <code>FUN_00401186</code> instead of meaningful
+ones like <code>print_flag</code>.</p>
+</div>
+</div>
+</div>
+</div>
 <p>Now run the bronze vault and make a guess. Always start programs with
 <code>re-run</code>: on an Apple-silicon Mac it quietly handles the
 x86-64 emulation for you.</p>
-<div class="codewrapper sourceCode" id="cb6">
+<div class="codewrapper sourceCode" id="cb7">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">re-run</span> ./vault_bronze</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="ex">re-run</span> ./vault_bronze</span></code></pre>
 </div>
 <p>Type any guess and press Enter. You should see
 <code>ACCESS DENIED</code>. Fair enough. Now ask the file itself what
 text it carries. <code>strings</code> prints every run of readable
 characters in a file; <code>-n 8</code> keeps only runs of 8 or more,
 which cuts the noise.</p>
-<div class="codewrapper sourceCode" id="cb7">
+<div class="codewrapper sourceCode" id="cb8">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="fu">strings</span> <span class="at">-n</span> 8 vault_bronze</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="fu">strings</span> <span class="at">-n</span> 8 vault_bronze</span></code></pre>
 </div>
 <div id="q4" class="callout challenge">
 <div class="callout-square">
@@ -515,6 +566,23 @@ which cuts the noise.</p>
 <div class="callout-content">
 <p>Which line looks like a password? What makes it stand out from the
 lines around it?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution4" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
+  <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
+</button>
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div class="accordion-body">
+<p>The password is the only line that looks like a human-chosen
+<strong>word pair</strong>. The lines around it are library names, the
+prompt, the two result messages, the compiler banner and section names.
+It also sits right after the prompt text, which is where a program’s
+constant strings are stored (the <code>.rodata</code> section).</p>
+<p>Type that word pair at the vault’s prompt to check it.</p>
+</div>
 </div>
 </div>
 </div>
@@ -532,6 +600,20 @@ lines around it?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution5" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
+  <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
+</button>
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div class="accordion-body">
+<p>The vault prints an evidence code in the format
+<code>CYB307{...}</code> when you type the right password. Copy it
+exactly as printed: you will need it in the challenge sprint.</p>
+</div>
+</div>
+</div>
+</div>
 <div id="q6" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -545,14 +627,28 @@ without ever running the program?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution6" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
+  <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
+</button>
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div class="accordion-body">
+<p>The password is stored in the file as plain readable bytes (a string
+constant), so any tool that reads the file can see it. The program never
+has to run. That is <strong>static</strong> analysis.</p>
+</div>
+</div>
+</div>
+</div>
 <p>Well done: that is your first vault, opened in your first hour. Now
 for one that fights back.</p>
 </section><section><h2 class="section-heading" id="part-2-read-the-silver-vault-in-ghidra-20-min">Part 2: Read the silver vault in Ghidra (20 min)<a class="anchor" aria-label="anchor" href="#part-2-read-the-silver-vault-in-ghidra-20-min"></a></h2>
 <hr class="half-width"><p>Try the same trick first.</p>
-<div class="codewrapper sourceCode" id="cb8">
+<div class="codewrapper sourceCode" id="cb9">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="fu">strings</span> <span class="at">-n</span> 8 vault_silver</span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="fu">strings</span> <span class="at">-n</span> 8 vault_silver</span></code></pre>
 </div>
 <div id="q7" class="callout challenge">
 <div class="callout-square">
@@ -564,6 +660,22 @@ for one that fights back.</p>
 <div class="callout-content">
 <p>Is the password there this time? Is there a line that might be the
 password in disguise?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution7" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
+  <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
+</button>
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div class="accordion-body">
+<p>No, the password does not appear as a readable line this time. The
+suspicious line is a short run of printable “gibberish” sitting next to
+the prompt text. It is the start of the <strong>encoded</strong>
+password: the remaining bytes are not printable, so <code>strings</code>
+stops there.</p>
+</div>
 </div>
 </div>
 </div>
@@ -601,7 +713,12 @@ there is no function called <code>main</code>. Instead open
 Listing, the cross-reference (<code>XREF</code>) next to the string
 names the function that uses it: double-click that name. The Decompile
 pane now shows the vault’s main function.</li>
-</ol><div id="q8" class="callout challenge">
+</ol><figure><img src="../fig/ghidra-import-file.png" alt="Ghidra project window with the File menu open and Import File highlighted near the bottom." class="figure mx-auto d-block"><div class="figcaption">In the project window, File &gt; Import File…
+brings a vault into your Ghidra project.</div>
+</figure><figure><img src="../fig/ghidra-functions-main.png" alt="Ghidra CodeBrowser with the Symbol Tree's Functions folder open and FUN_004011d5 selected; the Listing shows the start of that function." class="figure mx-auto d-block"><div class="figcaption">The CodeBrowser after analysis. Symbol Tree &gt;
+Functions lists every function Ghidra found; the stripped main function
+has a made-up FUN_ name.</div>
+</figure><div id="q8" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
@@ -614,9 +731,28 @@ have a made-up name instead of <code>main</code>?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution8" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
+  <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
+</button>
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div class="accordion-body">
+<p><code>FUN_004011d5</code>. The binary is stripped, so Ghidra has no
+name for the function and makes one up from its address. Another way to
+find it: <code>entry</code> passes this function as the first argument
+to <code>__libc_start_main</code>, and that argument is always
+<code>main</code>.</p>
+</div>
+</div>
+</div>
+</div>
 <p>Look at the first loop in the decompiled code. It builds something
 one byte at a time, before the program even asks for your password.</p>
-<div id="q9" class="callout challenge">
+<figure><img src="../fig/ghidra-decompiler-xor-loop.png" alt="Ghidra Decompiler showing FUN_004011d5 in C-like code: a for loop over local_10, then printf, fgets, strcmp and puts calls." class="figure mx-auto d-block"><div class="figcaption">The Decompiler pane for the vault’s main
+function. The for loop near the top builds the decoded password one byte
+at a time.</div>
+</figure><div id="q9" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
@@ -626,6 +762,23 @@ one byte at a time, before the program even asks for your password.</p>
 <div class="callout-content">
 <p>Copy the loop’s body here. Which operator does it apply to each byte,
 and with which key (in hex)?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution9" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
+  <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
+</button>
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div class="accordion-body">
+<p>The loop body is:</p>
+<pre class="text"><code>local_a7[local_10] = (&amp;DAT_00402010)[local_10] ^ 0x5d;</code></pre>
+<p>The operator is <strong>XOR</strong> (<code>^</code>) and the key is
+<strong><code>0x5d</code></strong>. Your variable names
+(<code>local_a7</code>, <code>local_10</code>) may differ slightly
+between Ghidra versions; the operator, key and address do not.</p>
+</div>
 </div>
 </div>
 </div>
@@ -642,7 +795,25 @@ bytes from, and how many bytes does the loop process?</p>
 </div>
 </div>
 </div>
-<div id="q11" class="callout challenge">
+<div id="accordionSolution10" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
+  <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
+</button>
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div class="accordion-body">
+<p>The encoded bytes are read from <code>DAT_00402010</code>. The loop
+runs <code>0xf</code> = <strong>15</strong> times: 14 password
+characters plus one more byte that decodes to <code>0</code>, the
+end-of-string marker.</p>
+</div>
+</div>
+</div>
+</div>
+<figure><img src="../fig/ghidra-decompiler-strcmp.png" alt="Ghidra Decompiler lines 22 to 34: strcspn trims the input, strcmp compares two buffers, and an if statement prints ACCESS GRANTED or ACCESS DENIED." class="figure mx-auto d-block"><div class="figcaption">Further down: strcmp compares your input with
+the decoded password, then the program prints ACCESS GRANTED or ACCESS
+DENIED.</div>
+</figure><div id="q11" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
@@ -652,6 +823,23 @@ bytes from, and how many bytes does the loop process?</p>
 <div class="callout-content">
 <p>Find the call to <code>strcmp</code>. Which two things does it
 compare, and which of them is the decoded password?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution11" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
+  <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
+</button>
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div class="accordion-body">
+<p><code>strcmp(local_98, local_a7)</code>. <code>local_98</code> is
+your input (read by <code>fgets</code>); <code>local_a7</code> is the
+<strong>decoded password</strong> that the loop builds.</p>
+<p>To recover the password yourself, take the 14 encoded bytes at
+<code>DAT_00402010</code> and XOR each one with <code>0x5d</code>. The
+result is readable text. That is the silver vault’s password.</p>
+</div>
 </div>
 </div>
 </div>
@@ -673,12 +861,12 @@ program at the exact moment it calls <code>strcmp</code>, both strings
 are sitting there to be read.</p>
 <p>The bronze vault is the safe place to practise, because you already
 know the answer. Run this single line:</p>
-<div class="codewrapper sourceCode" id="cb10">
+<div class="codewrapper sourceCode" id="cb12">
 <h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
 </h3>
-<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="bu">printf</span> <span class="st">'guess\n'</span> <span class="kw">|</span> <span class="ex">re-debug</span> ./vault_bronze <span class="at">-batch</span> <span class="dt">\</span></span>
-<span id="cb10-2"><a href="#cb10-2" tabindex="-1" aria-label="code-block-10-2"></a>  <span class="at">-ex</span> <span class="st">"break 'strcmp@plt'"</span> <span class="at">-ex</span> continue <span class="dt">\</span></span>
-<span id="cb10-3"><a href="#cb10-3" tabindex="-1" aria-label="code-block-10-3"></a>  <span class="at">-ex</span> <span class="st">'x/s $rdi'</span> <span class="at">-ex</span> <span class="st">'x/s $rsi'</span></span></code></pre>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="bu">printf</span> <span class="st">'guess\n'</span> <span class="kw">|</span> <span class="ex">re-debug</span> ./vault_bronze <span class="at">-batch</span> <span class="dt">\</span></span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1" aria-label="code-block-12-2"></a>  <span class="at">-ex</span> <span class="st">"break 'strcmp@plt'"</span> <span class="at">-ex</span> continue <span class="dt">\</span></span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1" aria-label="code-block-12-3"></a>  <span class="at">-ex</span> <span class="st">'x/s $rdi'</span> <span class="at">-ex</span> <span class="st">'x/s $rsi'</span></span></code></pre>
 </div>
 <table class="table"><colgroup><col width="33%"><col width="66%"></colgroup><thead><tr><th>Piece</th>
 <th>What it does</th>
@@ -718,6 +906,29 @@ which holds the real password?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution12" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
+  <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
+</button>
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div class="accordion-body">
+<p>The last two lines look like this (the first address differs between
+laptops):</p>
+<pre class="text"><code><span><span class="fl">0x7fffffffeb30</span><span class="op">:</span> <span class="st">"&lt;your guess&gt;"</span></span>
+<span><span class="fl">0x40205d</span><span class="op">:</span>       <span class="st">"&lt;the real password&gt;"</span></span></code></pre>
+<p>Your guess is in <strong><code>rdi</code></strong> (the first
+argument to <code>strcmp</code>) and the real password is in
+<strong><code>rsi</code></strong> (the second argument). This follows
+the System V x86-64 calling convention, which Week 4 covers
+properly.</p>
+<p>On an Apple-silicon Mac, gdb may print a Python
+<code>SystemError</code> or “Exception while restoring local context” as
+it exits. That is harmless tidying up.</p>
+</div>
+</div>
+</div>
+</div>
 <div id="q13" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -729,6 +940,23 @@ which holds the real password?</p>
 <p>You have now opened bronze two ways. Which way was <em>static</em>
 analysis and which was <em>dynamic</em>? Describe a vault where only the
 dynamic way would work.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution13" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
+  <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
+</button>
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div class="accordion-body">
+<p><code>strings</code> was <strong>static</strong> analysis: you
+examined the file without running it. The debugger was
+<strong>dynamic</strong> analysis: you watched the program run. Only the
+dynamic way works when the secret never exists in the file, for example
+when it is built or decrypted while the program runs, downloaded, or
+worked out from your input. That is exactly the gold vault.</p>
+</div>
 </div>
 </div>
 </div>
@@ -763,6 +991,23 @@ is missing: the owner’s permission, a legitimate purpose, or both?</p>
 </div>
 </div>
 </div>
+<div id="accordionSolution14" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
+  <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
+</button>
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div class="accordion-body">
+<p>There is no single right answer: what matters is your reasoning.
+Scenario 2 is the clearest “not okay”: the tool belongs to the employer,
+it was taken without permission, and there is no legitimate purpose.
+Compare it with scenario 1 (fine if the housemate really owns the files
+and the device and asks for help) and scenario 4 (authorised
+incident-response work, the professional version of today’s lab).</p>
+</div>
+</div>
+</div>
+</div>
 <div id="q15" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
@@ -774,6 +1019,24 @@ is missing: the owner’s permission, a legitimate purpose, or both?</p>
 <p>In scenario 3, the analysis happened on your own phone. Why might
 <em>using</em> the key still be a problem under Australia’s computer
 offence laws?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution15" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
+  <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
+</button>
+<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
+<div class="accordion-body">
+<p>Australia’s computer offence laws (Part 10.7 of the <em>Criminal Code
+Act 1995</em>) are about <strong>unauthorised</strong> access to, or
+changes to, restricted data. Analysing an app on your own phone is not
+the problem. Using the extracted key to get into the vendor’s server and
+pull records is access the vendor never authorised. The app’s terms of
+use may also forbid reverse engineering, and copyright’s narrow
+interoperability exception would not cover this.</p>
+</div>
 </div>
 </div>
 </div>
@@ -869,8 +1132,8 @@ you reverse engineer software.</li>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/week-01.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/week-01.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-02",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-03",
+  "datePublished": "2026-12-03"
 }
 
   </script><script>

@@ -334,7 +334,30 @@
         <h1>All Images</h1>
         
 <section id="week-01"><h2 class="section-heading"><a href="week-01.html">Week 1: Case File 01 - Recruitment</a></h2>
-<hr class="half-width"></section><section id="week-01-ctf"><h2 class="section-heading"><a href="week-01-ctf.html">Week 1 CTF: Crack the Vaults</a></h2>
+<hr class="half-width">
+<h3 id="week-01-figure-1">Figure 1</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Ghidra project window with the File menu open and Import File highlighted near the bottom.’</p>
+<figure><img src="fig/ghidra-import-file.png" alt="Ghidra project window with the File menu open and Import File highlighted near the bottom." class="figure mx-auto d-block"><div class="figcaption">In the project window, File &gt; Import File…
+brings a vault into your Ghidra project.</div>
+</figure><hr>
+<h3 id="week-01-figure-2">Figure 2</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Ghidra CodeBrowser with the Symbol Tree's Functions folder open and FUN_004011d5 selected; the Listing shows the start of that function.’</p>
+<figure><img src="fig/ghidra-functions-main.png" alt="Ghidra CodeBrowser with the Symbol Tree's Functions folder open and FUN_004011d5 selected; the Listing shows the start of that function." class="figure mx-auto d-block"><div class="figcaption">The CodeBrowser after analysis. Symbol Tree &gt;
+Functions lists every function Ghidra found; the stripped main function
+has a made-up FUN_ name.</div>
+</figure><hr>
+<h3 id="week-01-figure-3">Figure 3</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Ghidra Decompiler showing FUN_004011d5 in C-like code: a for loop over local_10, then printf, fgets, strcmp and puts calls.’</p>
+<figure><img src="fig/ghidra-decompiler-xor-loop.png" alt="Ghidra Decompiler showing FUN_004011d5 in C-like code: a for loop over local_10, then printf, fgets, strcmp and puts calls." class="figure mx-auto d-block"><div class="figcaption">The Decompiler pane for the vault’s main
+function. The for loop near the top builds the decoded password one byte
+at a time.</div>
+</figure><hr>
+<h3 id="week-01-figure-4">Figure 4</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Ghidra Decompiler lines 22 to 34: strcspn trims the input, strcmp compares two buffers, and an if statement prints ACCESS GRANTED or ACCESS DENIED.’</p>
+<figure><img src="fig/ghidra-decompiler-strcmp.png" alt="Ghidra Decompiler lines 22 to 34: strcspn trims the input, strcmp compares two buffers, and an if statement prints ACCESS GRANTED or ACCESS DENIED." class="figure mx-auto d-block"><div class="figcaption">Further down: strcmp compares your input with
+the decoded password, then the program prints ACCESS GRANTED or ACCESS
+DENIED.</div>
+</figure><hr></section><section id="week-01-ctf"><h2 class="section-heading"><a href="week-01-ctf.html">Week 1 CTF: Crack the Vaults</a></h2>
 <hr class="half-width"></section>
 </div>
     </main>
@@ -385,8 +408,8 @@
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/images.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/images.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-02",
-  "datePublished": "2026-12-02"
+  "dateModified": "2026-12-03",
+  "datePublished": "2026-12-03"
 }
 
   </script><script>
