@@ -242,6 +242,8 @@ password: the remaining bytes are not printable, so `strings` stops there.
 
 Time for a proper tool. Ghidra is a free disassembler and decompiler from the US National Security Agency: it turns machine code back into readable, C-like code. Yours runs in your browser.
 
+First time in Ghidra? Keep the one-page guide with screenshots open beside you: <https://adci-perth.github.io/CYB307-reverse-engineering-workbench/ghidra-basics.html>
+
 > Ghidra has two kinds of window. The **project window** (title `Ghidra: case01`) holds File → New Project and File → Import File. The **CodeBrowser**, where you read code, does not. To get back to the project window, use **File → Close Tool** in the CodeBrowser. Closed Ghidra by mistake and the screen is black? Right-click the desktop and choose **Ghidra**.
 
 1. Open `http://localhost:3070` in your browser. The first time only, read and accept Ghidra's user agreement.

@@ -32,6 +32,7 @@ Run these in the `reverse-engineering-docker-labs` folder.
 Windows has no `make`, so always use `.\re.ps1` there.
 
 When a week is running, Ghidra opens in your browser at <http://localhost:3070>. It is reachable from your own laptop only.
+New to Ghidra? Start with [Ghidra basics](../episodes/ghidra-basics.md).
 
 ::::::::::::::::::::::::::::::::::::::: callout
 

@@ -31,7 +31,7 @@ Three vaults, three evidence codes. Every code you recover goes on the scoreboar
 ## How it works
 
 - **Flag format:** `CYB307{...}`. Each vault prints its flag when it accepts the right password.
-- **Scoreboard:** your lecturer will give you the CTFd address. Use any team name you like (keep it clean). The scoreboard is just for fun and is not graded.
+- **Scoreboard:** [CTFd address: ask your lecturer] (on the campus network). Use any team name you like (keep it clean). The scoreboard is just for fun and is not graded.
 - **Where to work:** inside the Week 1 workbench, in `/workspace/week01`, plus Ghidra at `http://localhost:3070`.
 
 ```bash
