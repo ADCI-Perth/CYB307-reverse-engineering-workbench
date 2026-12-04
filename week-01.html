@@ -122,7 +122,7 @@
     <a id="search-button-nav" class="btn btn-primary" href="aio.html" role="button" aria-label="Search the All In One page">Search the All In One page</a>
   </div><!--/div.container-fluid -->
 </nav><aside class="col-md-12 lesson-progress"><div class="progress adci">
-    <div class="progress-bar adci" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">0%</div>
+    <div class="progress-bar adci" role="progressbar" style="width: 15%" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100" aria-label="Lesson Progress">15%</div>
   </div>
 </aside><div class="container">
       <div class="row">
@@ -204,13 +204,22 @@
   </div><!--/div.accordion-item-->
 </div><!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush2">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading2">
+        <a href="ghidra-basics.html">1. Ghidra basics</a>
+    </div><!--/div.accordion-header-->
+
+  </div><!--/div.accordion-item-->
+</div><!--/div.accordion-flush-->
+
 <div class="accordion accordion-flush" id="accordionFlushcurrent">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-headingcurrent">
       <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsecurrent" aria-expanded="true" aria-controls="flush-collapsecurrent">
         <span class="visually-hidden">Current Chapter</span>
         <span class="current-chapter">
-        1. Week 1: Case File 01 - Recruitment
+        2. Week 1: Case File 01 - Recruitment
         </span>
       </button>
     </div><!--/div.accordion-header-->
@@ -230,10 +239,10 @@
   </div><!--/div.accordion-item-->
 </div><!--/div.accordion-flush-->
 
-<div class="accordion accordion-flush" id="accordionFlush3">
+<div class="accordion accordion-flush" id="accordionFlush4">
   <div class="accordion-item">
-    <div class="accordion-header" id="flush-heading3">
-        <a href="week-01-ctf.html">2. Week 1 CTF: Crack the Vaults</a>
+    <div class="accordion-header" id="flush-heading4">
+        <a href="week-01-ctf.html">3. Week 1 CTF: Crack the Vaults</a>
     </div><!--/div.accordion-header-->
 
   </div><!--/div.accordion-item-->
@@ -294,14 +303,14 @@
         <!-- START: inst/pkgdown/templates/content-instructor.html -->
   <div class="col-xl-8 col-lg-12 primary-content">
     <nav class="lesson-content mx-md-4" aria-label="Previous and Next Chapter Top"><!-- content for small screens --><div class="d-block d-sm-block d-md-none">
-        <a class="chapter-link" href="index.html" rel="prev"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
+        <a class="chapter-link" href="ghidra-basics.html" rel="prev"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
         <a class="chapter-link float-end" href="week-01-ctf.html" rel="next">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <!-- content for large screens -->
       <div class="d-none d-sm-none d-md-block">
-        <a class="chapter-link" href="index.html" rel="prev">
+        <a class="chapter-link" href="ghidra-basics.html" rel="prev">
           <i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>
-          Home
+          Previous: Ghidra basics...
         </a>
         <a class="chapter-link float-end" href="week-01-ctf.html" rel="next">
           Next: Week 1 CTF: Crack the Vaults...
@@ -310,7 +319,7 @@
       </div>
     </nav><main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>Week 1: Case File 01 - Recruitment</h1>
-        <p>Last updated on 2026-12-03 |
+        <p>Last updated on 2026-12-04 |
 
         <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-01.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 
@@ -680,6 +689,8 @@ stops there.</p>
 <p>Time for a proper tool. Ghidra is a free disassembler and decompiler
 from the US National Security Agency: it turns machine code back into
 readable, C-like code. Yours runs in your browser.</p>
+<p>First time in Ghidra? Keep the one-page guide with screenshots open
+beside you: <a href="https://adci-perth.github.io/CYB307-reverse-engineering-workbench/ghidra-basics.html" class="external-link uri">https://adci-perth.github.io/CYB307-reverse-engineering-workbench/ghidra-basics.html</a></p>
 <blockquote>
 <p>Ghidra has two kinds of window. The <strong>project window</strong>
 (title <code>Ghidra: case01</code>) holds File → New Project and File →
@@ -1072,14 +1083,14 @@ you reverse engineer software.</li>
 </div>
 </section></div> <!-- / div.lesson-content -->
     </main><!-- / main#main-content.main-content --><nav class="bottom-pagination mx-md-4" aria-label="Previous and Next Chapter Bottom"><div class="d-block d-sm-block d-md-none">
-        <a class="chapter-link" href="index.html"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
+        <a class="chapter-link" href="ghidra-basics.html"><i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>Previous</a>
         <a class="chapter-link float-end" href="week-01-ctf.html">Next<i aria-hidden="true" class="small-arrow" data-feather="arrow-right"></i></a>
       </div>
       <!-- content for large screens -->
       <div class="d-none d-sm-none d-md-block">
-        <a class="chapter-link" href="index.html" rel="prev">
+        <a class="chapter-link" href="ghidra-basics.html" rel="prev">
           <i aria-hidden="true" class="small-arrow" data-feather="arrow-left"></i>
-          Home
+          Previous: Ghidra basics...
         </a>
         <a class="chapter-link float-end" href="week-01-ctf.html" rel="next">
           Next: Week 1 CTF: Crack the Vaults...
@@ -1130,8 +1141,8 @@ you reverse engineer software.</li>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/week-01.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/week-01.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-03",
-  "datePublished": "2026-12-03"
+  "dateModified": "2026-12-04",
+  "datePublished": "2026-12-04"
 }
 
   </script><script>

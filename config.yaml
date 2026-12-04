@@ -44,6 +44,7 @@ contact: 'FIXME-course-contact@adci.edu.au'
 
 # Order of episodes in your lesson
 episodes:
+- ghidra-basics.md
 - week-01.md
 - week-01-ctf.md
 

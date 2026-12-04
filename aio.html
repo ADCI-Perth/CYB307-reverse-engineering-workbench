@@ -241,7 +241,7 @@
 <div class="accordion accordion-flush" id="accordionFlush2">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading2">
-        <a href="week-01.html">1. Week 1: Case File 01 - Recruitment</a>
+        <a href="ghidra-basics.html">1. Ghidra basics</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -253,7 +253,19 @@
 <div class="accordion accordion-flush" id="accordionFlush3">
   <div class="accordion-item">
     <div class="accordion-header" id="flush-heading3">
-        <a href="week-01-ctf.html">2. Week 1 CTF: Crack the Vaults</a>
+        <a href="week-01.html">2. Week 1: Case File 01 - Recruitment</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush4">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading4">
+        <a href="week-01-ctf.html">3. Week 1 CTF: Crack the Vaults</a>
     </div>
 <!--/div.accordion-header-->
 
@@ -333,9 +345,281 @@
     <main id="main-content" class="main-content"><div class="container lesson-content">
         <h1>All in One View</h1>
         
-<section id="aio-week-01"><p>Content from <a href="week-01.html">Week 1: Case File 01 - Recruitment</a></p>
+<section id="aio-ghidra-basics"><p>Content from <a href="ghidra-basics.html">Ghidra basics</a></p>
 <hr>
-<p>Last updated on 2026-12-03 |
+<p>Last updated on 2026-12-04 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/ghidra-basics.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>What is Ghidra and why do we use it?</li>
+<li>How do I get a program into Ghidra and analyse it?</li>
+<li>Which parts of the CodeBrowser window matter, and how do I move
+around?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Open Ghidra in your browser and tell the project window from the
+CodeBrowser.</li>
+<li>Create a project, import a program and run auto-analysis.</li>
+<li>Find a function in the Symbol Tree and read it in the Listing and
+Decompiler.</li>
+<li>Use the handful of keys you need every week: follow, go back, go to,
+rename, comment.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Use this page as a reference whenever you open Ghidra. You do not
+need to finish it before Week 1: the worksheet walks you through the
+same steps on a real case file.</p>
+<section><h2 class="section-heading" id="what-ghidra-is">What Ghidra is<a class="anchor" aria-label="anchor" href="#what-ghidra-is"></a>
+</h2>
+<hr class="half-width">
+<p>Ghidra is a free reverse-engineering tool from the US National
+Security Agency. It reads a compiled program and shows it to you in two
+ways:</p>
+<ul>
+<li>
+<strong>disassembly</strong>: the machine instructions, one per line
+(<code>MOV</code>, <code>CALL</code>, <code>CMP</code>, …);</li>
+<li>
+<strong>decompiled code</strong>: Ghidra’s best guess at the C code
+the program was built from.</li>
+</ul>
+<p>The decompiled code is a guess. Names such as
+<code>FUN_00101139</code> and <code>local_18</code> are made up by
+Ghidra because the real names were removed when the program was
+compiled. Part of your job is to work out what they really are and
+rename them.</p>
+</section><section><h2 class="section-heading" id="opening-ghidra">Opening Ghidra<a class="anchor" aria-label="anchor" href="#opening-ghidra"></a>
+</h2>
+<hr class="half-width">
+<ol style="list-style-type: decimal">
+<li>Start the week’s lab (Week 1: <code>.e.ps1 run-week 1</code> on
+Windows, <code>make run-week1</code> on macOS or Linux).</li>
+<li>Open <a href="http://localhost:3070" class="external-link uri">http://localhost:3070</a> in your browser. Ghidra runs
+inside the lab and appears as a desktop in the browser tab.</li>
+<li>The first time only, read and accept Ghidra’s user agreement.</li>
+</ol>
+<p>Ghidra has <strong>two kinds of window</strong>:</p>
+<table class="table">
+<colgroup>
+<col width="17%">
+<col width="41%">
+<col width="41%">
+</colgroup>
+<thead><tr>
+<th>Window</th>
+<th>Title starts with</th>
+<th>What you do there</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Project window</td>
+<td><code>Ghidra:</code></td>
+<td>create projects, import programs, open them</td>
+</tr>
+<tr>
+<td>CodeBrowser</td>
+<td><code>CodeBrowser:</code></td>
+<td>read and annotate one program</td>
+</tr>
+</tbody>
+</table>
+<p>File → New Project and File → Import File are only in the project
+window. To get back to it from the CodeBrowser, use <strong>File → Close
+Tool</strong>.</p>
+</section><section><h2 class="section-heading" id="create-a-project-and-import-a-program">Create a project and import a program<a class="anchor" aria-label="anchor" href="#create-a-project-and-import-a-program"></a>
+</h2>
+<hr class="half-width">
+<ol style="list-style-type: decimal">
+<li>In the project window: <strong>File → New Project → Non-Shared
+Project</strong>, set the project directory to <code>/workspace</code>
+(projects must live there; the week folders are read-only), give the
+project a name, and click <strong>Finish</strong>.</li>
+<li>
+<strong>File → Import File</strong>, choose the program, and click
+<strong>OK</strong>. Ghidra detects the format (for our labs: an x86-64
+ELF for Linux). Click <strong>OK</strong> on the summary.</li>
+<li>Double-click the program in the project window. It opens in the
+CodeBrowser.</li>
+</ol>
+<figure><img src="fig/ghidra-project-window.png" alt="Ghidra project window showing one imported program in the project tree" class="figure mx-auto d-block"><div class="figcaption">The project window after an import: the program
+appears under the project.</div>
+</figure><ol start="4" style="list-style-type: decimal">
+<li>Ghidra asks whether to analyse the program. Click
+<strong>Yes</strong>, then <strong>Analyze</strong> with the default
+options. Wait until the progress bar at the bottom right finishes before
+you start reading.</li>
+</ol>
+<figure><img src="fig/ghidra-analyze-prompt.png" alt="Ghidra dialog asking whether to analyze the program now, with Yes and No buttons" class="figure mx-auto d-block"><div class="figcaption">The analysis prompt. Always say Yes on a new
+program.</div>
+</figure></section><section><h2 class="section-heading" id="a-tour-of-the-codebrowser">A tour of the CodeBrowser<a class="anchor" aria-label="anchor" href="#a-tour-of-the-codebrowser"></a>
+</h2>
+<hr class="half-width">
+<figure><img src="fig/ghidra-codebrowser-tour.png" alt="Ghidra CodeBrowser with four numbered areas: Program Trees, Symbol Tree, Listing and Decompiler" class="figure mx-auto d-block"><div class="figcaption">The CodeBrowser on a small sample program (a
+temperature converter), showing <code>main</code>. The numbers match the
+list below.</div>
+</figure><ol style="list-style-type: decimal">
+<li>
+<strong>Program Trees</strong>: the sections of the file
+(<code>.text</code> holds code, <code>.rodata</code> and
+<code>.data</code> hold constants and data).</li>
+<li>
+<strong>Symbol Tree</strong>: every function, label and import. Open
+<strong>Functions</strong> to list functions; type in the
+<strong>Filter</strong> box to find one by name (the screenshot filters
+for <code>main</code>). <code>entry</code> is where the program starts;
+for a C program it hands over to <code>main</code>.</li>
+<li>
+<strong>Listing</strong>: the disassembly. Each line shows the
+address, the raw bytes and the instruction.</li>
+<li>
+<strong>Decompiler</strong>: the C-like version of the function
+under the cursor. Click a line here and the Listing jumps to the
+matching instruction, and the other way round.</li>
+</ol>
+<p>Closed a panel by mistake? Reopen it from the <strong>Window</strong>
+menu. If the whole layout is broken (for example, only one panel shows),
+close the CodeBrowser, and in the project window choose <strong>Tools →
+Import Default Tools</strong>, pick <strong>CodeBrowser</strong>, and
+open the program again.</p>
+</section><section><h2 class="section-heading" id="moving-around">Moving around<a class="anchor" aria-label="anchor" href="#moving-around"></a>
+</h2>
+<hr class="half-width">
+<table class="table">
+<colgroup>
+<col width="57%">
+<col width="42%">
+</colgroup>
+<thead><tr>
+<th>To do this</th>
+<th>Do this</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Follow a call or a reference</td>
+<td>double-click the name</td>
+</tr>
+<tr>
+<td>Go back to where you were</td>
+<td>
+<strong>Alt + Left arrow</strong>, or the back arrow on the
+toolbar</td>
+</tr>
+<tr>
+<td>Jump to an address or function name</td>
+<td>press <strong>G</strong> and type it</td>
+</tr>
+<tr>
+<td>Rename a function or variable</td>
+<td>click it and press <strong>L</strong>
+</td>
+</tr>
+<tr>
+<td>Add a comment</td>
+<td>click a line and press <strong>;</strong>
+</td>
+</tr>
+<tr>
+<td>Who uses this? (references to it)</td>
+<td>right-click → <strong>References → Show References to</strong>
+</td>
+</tr>
+<tr>
+<td>List all the text in the program</td>
+<td>
+<strong>Window → Defined Strings</strong> (or <strong>Search → For
+Strings</strong>)</td>
+</tr>
+</tbody>
+</table>
+<p>Renaming is the habit that matters most. Each time you work out what
+a function or variable does, give it a real name: the decompiled code
+gets easier to read every time.</p>
+<div id="troubleshooting" class="callout">
+<div class="callout-square">
+<i class="callout-icon" data-feather="bell"></i>
+</div>
+<span class="callout-header">Callout</span>
+<div id="troubleshooting" class="callout-inner">
+<h3 class="callout-title">Troubleshooting</h3>
+<div class="callout-content">
+<ul>
+<li>
+<strong>Black screen, no Ghidra window.</strong> Right-click the
+desktop and choose <strong>Ghidra</strong>.</li>
+<li>
+<strong>Import File is missing from the menu.</strong> You are in
+the CodeBrowser. Use <strong>File → Close Tool</strong> to get back to
+the project window.</li>
+<li>
+<strong>Ghidra says the project is locked.</strong> Ghidra was
+closed without closing the project. Ask your tutor before deleting
+anything.</li>
+</ul>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="free-resources-to-go-further">Free resources to go further<a class="anchor" aria-label="anchor" href="#free-resources-to-go-further"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>
+<strong>Official beginner class (NSA)</strong>: <em>Introduction to
+Ghidra</em>, a self-paced student guide covering projects, importing,
+the CodeBrowser and navigation. <a href="https://github.com/NationalSecurityAgency/ghidra/tree/master/GhidraDocs/GhidraClass/Beginner" class="external-link">Official
+source on GitHub</a> · <a href="https://ghidra.re/ghidra_docs/GhidraClass/Beginner/Introduction_to_Ghidra_Student_Guide.html" class="external-link">readable
+copy on ghidra.re</a> (a community mirror of the official docs).</li>
+<li>
+<strong>HackadayU: Reverse Engineering with Ghidra</strong>: a free
+four-session video course with exercises. Start with <a href="https://www.youtube.com/watch?v=d4Pgi5XML8E" class="external-link">Class 1 on
+YouTube</a>, or see the <a href="https://www.youtube.com/playlist?list=PL_tws4AXg7auglkFo6ZRoWGXnWL0FHAEi" class="external-link">full
+playlist</a> and the <a href="https://hackaday.io/course/172292" class="external-link">course
+page</a>. The course installs its own Ghidra; in this unit, use the one
+in your lab at localhost:3070.</li>
+</ul>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>Ghidra turns machine code into disassembly and a C-like decompiled
+guess.</li>
+<li>The project window imports and opens programs; the CodeBrowser is
+where you read them.</li>
+<li>Always run auto-analysis on a new program, then start from the
+Symbol Tree.</li>
+<li>Double-click to follow, Alt + Left to go back, G to go to, L to
+rename, ; to comment.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-01"><p>Content from <a href="week-01.html">Week 1: Case File 01 - Recruitment</a></p>
+<hr>
+<p>Last updated on 2026-12-04 |
 
         <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-01.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -726,6 +1010,8 @@ stops there.</p>
 <p>Time for a proper tool. Ghidra is a free disassembler and decompiler
 from the US National Security Agency: it turns machine code back into
 readable, C-like code. Yours runs in your browser.</p>
+<p>First time in Ghidra? Keep the one-page guide with screenshots open
+beside you: <a href="https://adci-perth.github.io/CYB307-reverse-engineering-workbench/ghidra-basics.html" class="external-link uri">https://adci-perth.github.io/CYB307-reverse-engineering-workbench/ghidra-basics.html</a></p>
 <blockquote>
 <p>Ghidra has two kinds of window. The <strong>project window</strong>
 (title <code>Ghidra: case01</code>) holds File → New Project and File →
@@ -1154,7 +1440,7 @@ you reverse engineer software.</li>
 </div>
 </section></section><section id="aio-week-01-ctf"><p>Content from <a href="week-01-ctf.html">Week 1 CTF: Crack the Vaults</a></p>
 <hr>
-<p>Last updated on 2026-12-02 |
+<p>Last updated on 2026-12-04 |
 
         <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-01-ctf.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
 <div class="text-end">
@@ -1206,9 +1492,9 @@ the scoreboard.</p>
 <strong>Flag format:</strong> <code>CYB307{...}</code>. Each vault
 prints its flag when it accepts the right password.</li>
 <li>
-<strong>Scoreboard:</strong> your lecturer will give you the CTFd
-address. Use any team name you like (keep it clean). The scoreboard is
-just for fun and is not graded.</li>
+<strong>Scoreboard:</strong> [CTFd address: ask your lecturer] (on
+the campus network). Use any team name you like (keep it clean). The
+scoreboard is just for fun and is not graded.</li>
 <li>
 <strong>Where to work:</strong> inside the Week 1 workbench, in
 <code>/workspace/week01</code>, plus Ghidra at
@@ -1389,8 +1675,8 @@ fine.</li>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/aio.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/aio.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-03",
-  "datePublished": "2026-12-03"
+  "dateModified": "2026-12-04",
+  "datePublished": "2026-12-04"
 }
 
   </script><script>
