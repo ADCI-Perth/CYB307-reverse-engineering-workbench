@@ -1,5 +1,5 @@
 "file" "checksum" "built" "date"
-"CODE_OF_CONDUCT.md" "8a9e7c51d2763d0b6e16724dd8e83243" "site/built/CODE_OF_CONDUCT.md" "2026-12-02"
+"CODE_OF_CONDUCT.md" "6cf6f1f50469fdbcd2042e69752991a0" "site/built/CODE_OF_CONDUCT.md" "2026-12-07"
 "LICENSE.md" "bc9e3e1a1114f8c4c11c547df45951fa" "site/built/LICENSE.md" "2026-12-02"
 "config.yaml" "a426d43ba2198468fb58cb09b6f59ecd" "site/built/config.yaml" "2026-12-04"
 "index.md" "7832a3507d00b2db227337acd4af4626" "site/built/index.md" "2026-12-02"
