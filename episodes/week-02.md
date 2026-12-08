@@ -264,6 +264,8 @@ is a start-up routine from the C library, which later calls `main`.
 xxd -l 64 invoice.pdf
 ```
 
+![The first 64 bytes of invoice.pdf. The MZ signature starts the file; the four bytes at offset 0x3c sit in the last row, columns 13 to 16.](fig/xxd-e-lfanew.png){alt='Terminal showing xxd -l 64 invoice.pdf. The bytes 4d5a and the text MZ are boxed in yellow on the first row; the bytes 8000 0000 at the end of the 0x30 row are boxed in red and labelled as the 4 bytes at offset 0x3c, little-endian.'}
+
 ::::::::::::::::::::::::::::::::::::: challenge
 
 ## Q7
@@ -427,6 +429,8 @@ an encrypted copy of the same ledger, made with a method that does not change th
 ## Part 4: Handling check (5 min)
 
 A colleague suggests: "Just drag the files into one of those free online decoder websites. Faster."
+
+![The lab's own CyberChef at localhost:3071: (1) pick operations, (2) they stack up as a recipe, (3) paste or open data as input, (4) read the result as output. Nothing leaves your machine.](fig/cyberchef-tour.png){alt='CyberChef in a browser at localhost:3071 with four numbered red boxes: Operations list on the left, Recipe column holding From Base64, Input pane with a Base64 string, and Output pane showing the decoded sentence.'}
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
