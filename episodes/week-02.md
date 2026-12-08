@@ -66,7 +66,7 @@ cd /workspace/week02
 ls -R
 ```
 
-You should see four folders: `evidence` (today's eight files), `entropy`, `tools` and `ctf` (for the sprint). The `week02` folder is read-only, so you cannot damage the evidence by accident. Anything you make goes in `/workspace`.
+You should see five folders: `basics` (from the pre-class page), `evidence` (today's eight files), `entropy`, `tools` and `ctf` (for the sprint). The `week02` folder is read-only, so you cannot damage the evidence by accident. Anything you make goes in `/workspace`.
 
 ::::::::::::::::::::::::::::::::::::: challenge
 
