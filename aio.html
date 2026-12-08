@@ -805,7 +805,7 @@ that tell you about how the vault programs will run on your machine?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p>Windows laptops and Intel Macs show <code>mode=native</code>: the
 x86-64 vaults run directly on your CPU. Apple-silicon Macs show
@@ -845,7 +845,7 @@ vaults built for, and are they statically or dynamically linked?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>The vaults are built for <strong>x86-64</strong> (64-bit Intel/AMD)
 and are <strong>dynamically linked</strong>: <code>file</code> names the
@@ -877,7 +877,7 @@ one out? What do you think “stripped” takes away from an analyst?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p><code>vault_gold</code> is the odd one out: it is “not stripped”.
 Stripping removes the symbol table, which holds the names of functions
@@ -924,7 +924,7 @@ lines around it?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <p>The password is the only line that looks like a human-chosen
 <strong>word pair</strong>. The lines around it are library names, the
@@ -955,7 +955,7 @@ constant strings are stored (the <code>.rodata</code> section).</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <p>The vault prints an evidence code in the format
 <code>CYB307{...}</code> when you type the right password. Copy it
@@ -982,7 +982,7 @@ without ever running the program?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
 <div class="accordion-body">
 <p>The password is stored in the file as plain readable bytes (a string
 constant), so any tool that reads the file can see it. The program never
@@ -1020,7 +1020,7 @@ password in disguise?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
 <div class="accordion-body">
 <p>No, the password does not appear as a readable line this time. The
 suspicious line is a short run of printable “gibberish” sitting next to
@@ -1092,7 +1092,7 @@ have a made-up name instead of <code>main</code>?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
 <div class="accordion-body">
 <p><code>FUN_004011d5</code>. The binary is stripped, so Ghidra has no
 name for the function and makes one up from its address. Another way to
@@ -1126,7 +1126,7 @@ and with which key (in hex)?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
 <div class="accordion-body">
 <p>The loop body is:</p>
 <pre class="text"><code>local_a7[local_10] = (&amp;DAT_00402010)[local_10] ^ 0x5d;</code></pre>
@@ -1156,7 +1156,7 @@ bytes from, and how many bytes does the loop process?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
 <div class="accordion-body">
 <p>The encoded bytes are read from <code>DAT_00402010</code>. The loop
 runs <code>0xf</code> = <strong>15</strong> times: 14 password
@@ -1187,7 +1187,7 @@ compare, and which of them is the decoded password?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
 <div class="accordion-body">
 <p><code>strcmp(local_98, local_a7)</code>. <code>local_98</code> is
 your input (read by <code>fgets</code>); <code>local_a7</code> is the
@@ -1291,7 +1291,7 @@ which holds the real password?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
 <div class="accordion-body">
 <p>The last two lines look like this (the first address differs between
 laptops):</p>
@@ -1328,7 +1328,7 @@ dynamic way would work.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
 <div class="accordion-body">
 <p><code>strings</code> was <strong>static</strong> analysis: you
 examined the file without running it. The debugger was
@@ -1380,7 +1380,7 @@ is missing: the owner’s permission, a legitimate purpose, or both?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
 <div class="accordion-body">
 <p>There is no single right answer: what matters is your reasoning.
 Scenario 2 is the clearest “not okay”: the tool belongs to the employer,
@@ -1411,7 +1411,7 @@ offence laws?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
   <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
 </button>
-<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
+<div id="collapseSolution15" class="accordion-collapse collapse" aria-labelledby="headingSolution15" data-bs-parent="#accordionSolution15">
 <div class="accordion-body">
 <p>Australia’s computer offence laws (Part 10.7 of the <em>Criminal Code
 Act 1995</em>) are about <strong>unauthorised</strong> access to, or
@@ -2186,7 +2186,10 @@ real Windows header.</p>
 </h3>
 <pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="ex">xxd</span> <span class="at">-l</span> 64 invoice.pdf</span></code></pre>
 </div>
-<div id="q7" class="callout challenge">
+<figure><img src="fig/xxd-e-lfanew.png" alt="Terminal showing xxd -l 64 invoice.pdf. The bytes 4d5a and the text MZ are boxed in yellow on the first row; the bytes 8000 0000 at the end of the 0x30 row are boxed in red and labelled as the 4 bytes at offset 0x3c, little-endian." class="figure mx-auto d-block"><div class="figcaption">The first 64 bytes of invoice.pdf. The MZ
+signature starts the file; the four bytes at offset 0x3c sit in the last
+row, columns 13 to 16.</div>
+</figure><div id="q7" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
@@ -2450,7 +2453,11 @@ change the length.</p>
 <hr class="half-width">
 <p>A colleague suggests: “Just drag the files into one of those free
 online decoder websites. Faster.”</p>
-<div id="q14" class="callout challenge">
+<figure><img src="fig/cyberchef-tour.png" alt="CyberChef in a browser at localhost:3071 with four numbered red boxes: Operations list on the left, Recipe column holding From Base64, Input pane with a Base64 string, and Output pane showing the decoded sentence." class="figure mx-auto d-block"><div class="figcaption">The lab’s own CyberChef at localhost:3071: (1)
+pick operations, (2) they stack up as a recipe, (3) paste or open data
+as input, (4) read the result as output. Nothing leaves your
+machine.</div>
+</figure><div id="q14" class="callout challenge">
 <div class="callout-square">
 <i class="callout-icon" data-feather="zap"></i>
 </div>
