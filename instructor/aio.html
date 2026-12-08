@@ -274,6 +274,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush5">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading5">
+        <a href="week-02.html">4. Week 2: Case File 02 - Evidence locker</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush6">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading6">
+        <a href="week-02-ctf.html">5. Week 2 CTF: Evidence Locker</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -1628,6 +1652,1078 @@ fine.</li>
 </div>
 </div>
 </div>
+</section></section><section id="aio-week-02"><p>Content from <a href="week-02.html">Week 2: Case File 02 - Evidence locker</a></p>
+<hr>
+<p>Last updated on 2026-12-08 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-02.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 50 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>How can I tell what a file really is when its name might lie?</li>
+<li>What do the headers of Linux and Windows programs tell me?</li>
+<li>How can I tell plain, compressed and encrypted data apart?</li>
+<li>Why is evidence never run or uploaded to public websites?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Identify a file’s real format from its first bytes with
+<code>file</code> and <code>xxd</code>.</li>
+<li>Explain why file extensions cannot be trusted.</li>
+<li>Read the class, machine, type and entry point of an ELF header.</li>
+<li>Follow the MZ header to the PE header and read the machine
+type.</li>
+<li>Read little-endian numbers.</li>
+<li>Use entropy and file signatures to tell plain, compressed and
+encrypted data apart.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Guided lab · 50 minutes · Work
+in pairs, write your own notes</strong></p>
+<section><h2 class="section-heading" id="a-usb-stick-full-of-lies">A USB stick full of lies<a class="anchor" aria-label="anchor" href="#a-usb-stick-full-of-lies"></a>
+</h2>
+<hr class="half-width">
+<p>Good work on the vaults last week. The police went back to the
+contractor’s flat and bagged a USB stick. Sam drops the evidence bag on
+your desk.</p>
+<blockquote>
+<p>Eight files. The names look boring: an invoice, a holiday photo, some
+notes. But the evidence locker’s scanner flagged every one of them. I
+need to know what each file <em>really</em> is before anyone opens
+anything. And nobody runs anything. Clear?</p>
+</blockquote>
+<p>A file name, and the extension at the end of it, is only a label.
+Anyone can change it. The bytes inside the file are the evidence. Today
+you will identify files from their bytes, read the headers of Linux and
+Windows programs, and tell plain, compressed and encrypted data
+apart.</p>
+<table class="table">
+<thead><tr>
+<th>Part</th>
+<th>What you do</th>
+<th>Time</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Get onto the workbench</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Mislabelled evidence: magic numbers</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Linux and Windows program headers</td>
+<td>15 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Entropy: plain, compressed or encrypted?</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Handling check</td>
+<td>5 min</td>
+</tr>
+</tbody>
+</table></section><section><h2 class="section-heading" id="part-0-get-onto-the-workbench-5-min">Part 0: Get onto the workbench (5 min)<a class="anchor" aria-label="anchor" href="#part-0-get-onto-the-workbench-5-min"></a>
+</h2>
+<hr class="half-width">
+<p><strong>Windows (PowerShell, in the repository folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">POWERSHELL<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode powershell" tabindex="0"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="op">.</span>\re<span class="op">.</span><span class="fu">ps1</span> run-week <span class="dv">2</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a>docker exec <span class="op">-</span>it week02-workbench bash</span></code></pre>
+</div>
+<p><strong>Mac or Linux (terminal, in the repository
+folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">make</span> run-week2</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="ex">docker</span> exec <span class="at">-it</span> week02-workbench bash</span></code></pre>
+</div>
+<p>Inside the workbench:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="bu">cd</span> /workspace/week02</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="fu">ls</span> <span class="at">-R</span></span></code></pre>
+</div>
+<p>You should see four folders: <code>evidence</code> (today’s eight
+files), <code>entropy</code>, <code>tools</code> and <code>ctf</code>
+(for the sprint). The <code>week02</code> folder is read-only, so you
+cannot damage the evidence by accident. Anything you make goes in
+<code>/workspace</code>.</p>
+<div id="q1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q1" class="callout-inner">
+<h3 class="callout-title">Q1</h3>
+<div class="callout-content">
+<p>List the eight file names in <code>evidence</code>. Just from the
+names, what would a normal user expect each one to be?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div class="accordion-body">
+<p>The eight files are <code>invoice.pdf</code>, <code>setup.exe</code>,
+<code>holiday.jpg</code>, <code>notes.txt</code>,
+<code>report.docx</code>, <code>driver.exe</code>, <code>IMG_0412</code>
+and <code>backup.png</code>. From the names, a user would expect a PDF
+invoice, a Windows installer, a photo, a text file, a Word document, a
+Windows driver, a photo straight off a phone camera (no extension), and
+a PNG image.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-1-mislabelled-evidence-15-min">Part 1: Mislabelled evidence (15 min)<a class="anchor" aria-label="anchor" href="#part-1-mislabelled-evidence-15-min"></a>
+</h2>
+<hr class="half-width">
+<p>Most file formats start with a fixed pattern of bytes, called a
+<strong>magic number</strong> or <strong>file signature</strong>.
+Programs check it before they trust the rest of the file. The extension
+plays no part.</p>
+<table class="table">
+<thead><tr>
+<th>Format</th>
+<th>First bytes (hex)</th>
+<th>As text</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Linux program (ELF)</td>
+<td><code>7f 45 4c 46</code></td>
+<td><code>.ELF</code></td>
+</tr>
+<tr>
+<td>Windows program (PE)</td>
+<td><code>4d 5a</code></td>
+<td><code>MZ</code></td>
+</tr>
+<tr>
+<td>PDF document</td>
+<td><code>25 50 44 46 2d</code></td>
+<td><code>%PDF-</code></td>
+</tr>
+<tr>
+<td>ZIP archive</td>
+<td><code>50 4b 03 04</code></td>
+<td><code>PK..</code></td>
+</tr>
+<tr>
+<td>PNG image</td>
+<td><code>89 50 4e 47 0d 0a 1a 0a</code></td>
+<td><code>.PNG....</code></td>
+</tr>
+<tr>
+<td>JPEG image</td>
+<td><code>ff d8 ff</code></td>
+<td><code>...</code></td>
+</tr>
+<tr>
+<td>gzip data</td>
+<td><code>1f 8b</code></td>
+<td><code>..</code></td>
+</tr>
+</tbody>
+</table>
+<p>First ask <code>file</code>. It ignores the name and reads the bytes,
+comparing them with a large database of signatures.</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="bu">cd</span> evidence</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="fu">ls</span> <span class="at">-l</span></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="fu">file</span> <span class="pp">*</span></span></code></pre>
+</div>
+<p>Now check <code>file</code>’s work yourself. <code>xxd</code> shows a
+file’s raw bytes: offset on the left, bytes in hex in the middle, the
+same bytes as text on the right (a <code>.</code> means “not
+printable”). <code>-l 16</code> shows only the first 16 bytes.</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="ex">xxd</span> <span class="at">-l</span> 16 invoice.pdf</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="ex">xxd</span> <span class="at">-l</span> 16 setup.exe</span></code></pre>
+</div>
+<p>Run <code>xxd -l 16</code> on the other six files too, then fill in
+the table.</p>
+<table class="table">
+<thead><tr>
+<th>File name</th>
+<th>First bytes (hex)</th>
+<th>What it really is</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>invoice.pdf</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>setup.exe</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>holiday.jpg</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes.txt</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>report.docx</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>driver.exe</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>IMG_0412</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>backup.png</code></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div id="q2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q2" class="callout-inner">
+<h3 class="callout-title">Q2</h3>
+<div class="callout-content">
+<p>How many of the eight labels lie? Which lie would worry you most if a
+colleague double-clicked the file on a Windows laptop, and why?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div class="accordion-body">
+<table class="table">
+<colgroup>
+<col width="22%">
+<col width="38%">
+<col width="38%">
+</colgroup>
+<thead><tr>
+<th>File name</th>
+<th>First bytes (hex)</th>
+<th>What it really is</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>invoice.pdf</code></td>
+<td>
+<code>4d 5a</code> (<code>MZ</code>)</td>
+<td>Windows program (PE, x86-64)</td>
+</tr>
+<tr>
+<td><code>setup.exe</code></td>
+<td>
+<code>25 50 44 46 2d</code> (<code>%PDF-</code>)</td>
+<td>PDF document</td>
+</tr>
+<tr>
+<td><code>holiday.jpg</code></td>
+<td>
+<code>50 4b 03 04</code> (<code>PK</code>)</td>
+<td>ZIP archive</td>
+</tr>
+<tr>
+<td><code>notes.txt</code></td>
+<td>
+<code>7f 45 4c 46</code> (<code>.ELF</code>)</td>
+<td>Linux program (ELF, x86-64)</td>
+</tr>
+<tr>
+<td><code>report.docx</code></td>
+<td>
+<code>50 4b 03 04</code> (<code>PK</code>)</td>
+<td>a real Word document (a ZIP inside)</td>
+</tr>
+<tr>
+<td><code>driver.exe</code></td>
+<td>
+<code>89 50 4e 47</code> (<code>.PNG</code>)</td>
+<td>PNG image</td>
+</tr>
+<tr>
+<td><code>IMG_0412</code></td>
+<td><code>ff d8 ff</code></td>
+<td>JPEG image</td>
+</tr>
+<tr>
+<td><code>backup.png</code></td>
+<td>
+<code>23 21</code> (<code>#!</code>)</td>
+<td>shell script (plain text)</td>
+</tr>
+</tbody>
+</table>
+<p>Six labels lie. <code>report.docx</code> is honest, and
+<code>IMG_0412</code> has no label at all.</p>
+<p>The most worrying is <code>invoice.pdf</code>: it is a Windows
+program dressed up as a document. On a Windows laptop the extension
+decides what happens on a double-click, so this one would open in a PDF
+reader and fail. Renamed back to <code>.exe</code>, or sent as
+<code>invoice.pdf.exe</code>, it would run.</p>
+</div>
+</div>
+</div>
+</div>
+<p><code>report.docx</code> is the odd one. <code>file</code> says it is
+a Word document, but its first bytes are a ZIP signature. Look inside
+it:</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">python3</span> <span class="at">-m</span> zipfile <span class="at">-l</span> report.docx</span></code></pre>
+</div>
+<div id="q3" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q3" class="callout-inner">
+<h3 class="callout-title">Q3</h3>
+<div class="callout-content">
+<p>What is a <code>.docx</code> file underneath? Which file name inside
+it do you think told <code>file</code> that this ZIP is a Word
+document?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution3" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
+  <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
+</button>
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div class="accordion-body">
+<p>A <code>.docx</code> file is a ZIP archive of XML files.
+<code>python3 -m zipfile -l</code> lists
+<code>[Content_Types].xml</code>, <code>_rels/.rels</code> and
+<code>word/document.xml</code>. <code>file</code> sees the ZIP
+signature, then looks at the first entry’s name
+(<code>[Content_Types].xml</code>) and the <code>word/</code> folder,
+and decides this ZIP is a Word document.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Now <code>backup.png</code>. Its first bytes match no signature in
+the table.</p>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="ex">xxd</span> <span class="at">-l</span> 16 backup.png</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="fu">head</span> <span class="at">-n</span> 3 backup.png</span></code></pre>
+</div>
+<div id="q4" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q4" class="callout-inner">
+<h3 class="callout-title">Q4</h3>
+<div class="callout-content">
+<p>What is <code>backup.png</code> really? Plain text has no magic
+number, so how did <code>file</code> decide? (Hint: the first two
+characters <code>#!</code> are a signature too. Which program does this
+line name?)</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution4" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
+  <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
+</button>
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div class="accordion-body">
+<p><code>backup.png</code> is a shell script: plain text. Text formats
+have no fixed signature, so <code>file</code> guesses from the content.
+Here the first line <code>#!/bin/sh</code> gives it away:
+<code>#!</code> (bytes <code>23 21</code>) tells the operating system
+which program should run the script, in this case <code>/bin/sh</code>.
+So <code>#!</code> is a kind of magic number too.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="q5" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q5" class="callout-inner">
+<h3 class="callout-title">Q5</h3>
+<div class="callout-content">
+<p>Windows hides “known” file extensions by default. Explain how an
+attacker could use that, plus a renamed file like
+<code>invoice.pdf</code>, to trick a user.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution5" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
+  <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
+</button>
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
+<div class="accordion-body">
+<p>Windows hides “known” extensions, so a program called
+<code>invoice.pdf.exe</code> is shown as <code>invoice.pdf</code>. If it
+also has a PDF-style icon, a user sees a document and double-clicks it,
+and the program runs. Turning on file name extensions in Explorer, and
+checking the bytes, defeats the trick.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-2-linux-and-windows-program-headers-15-min">Part 2: Linux and Windows program headers (15 min)<a class="anchor" aria-label="anchor" href="#part-2-linux-and-windows-program-headers-15-min"></a>
+</h2>
+<hr class="half-width">
+<p>Two of the files are programs: <code>notes.txt</code> is a Linux ELF
+and <code>invoice.pdf</code> is a Windows PE. Both formats start with a
+<strong>header</strong>: a fixed layout of fields that tells the
+operating system how to load the program. You will read both without
+running either.</p>
+<p><strong>The ELF header.</strong> <code>readelf -h</code> decodes it
+field by field.</p>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">readelf</span> <span class="at">-h</span> notes.txt</span></code></pre>
+</div>
+<div id="q6" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q6" class="callout-inner">
+<h3 class="callout-title">Q6</h3>
+<div class="callout-content">
+<p>Write down the <code>Class</code>, <code>Machine</code>,
+<code>Type</code> and <code>Entry point address</code> lines. In your
+own words, what does the entry point tell the operating system?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution6" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
+  <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
+</button>
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
+<div class="accordion-body">
+<pre class="text"><code>Class:                             ELF64
+Machine:                           Advanced Micro Devices X86-64
+Type:                              EXEC (Executable file)
+Entry point address:               0x4...</code></pre>
+<p>It is a 64-bit program for x86-64 CPUs, and it is an executable (not
+a library). The entry point is the address of the first instruction the
+operating system runs when it starts the program. It is a start-up
+routine from the C library, which later calls <code>main</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>The PE header.</strong> Windows programs carry an old MS-DOS
+header first, which is why they start with <code>MZ</code>. At offset
+<code>0x3c</code> that header holds a 4-byte number: the offset of the
+real Windows header.</p>
+<div class="codewrapper sourceCode" id="cb10">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="ex">xxd</span> <span class="at">-l</span> 64 invoice.pdf</span></code></pre>
+</div>
+<div id="q7" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q7" class="callout-inner">
+<h3 class="callout-title">Q7</h3>
+<div class="callout-content">
+<p>Find the four bytes at offset <code>0x3c</code> (the last row,
+columns 13 to 16). Numbers in these headers are stored
+<em>little-endian</em>: the lowest byte comes first. What offset do they
+give, in hex?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution7" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
+  <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
+</button>
+<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
+<div class="accordion-body">
+<p>The four bytes at <code>0x3c</code> are <code>80 00 00 00</code>.
+Read little-endian (lowest byte first) they give
+<code>0x00000080</code>, so the Windows header starts at offset
+<code>0x80</code> (128).</p>
+</div>
+</div>
+</div>
+</div>
+<p>Jump to that offset. This lab’s file gives <code>0x80</code>; if
+yours gave something else, use your number.</p>
+<div class="codewrapper sourceCode" id="cb11">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a><span class="ex">xxd</span> <span class="at">-s</span> 0x80 <span class="at">-l</span> 16 invoice.pdf</span></code></pre>
+</div>
+<div id="q8" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q8" class="callout-inner">
+<h3 class="callout-title">Q8</h3>
+<div class="callout-content">
+<p>Which four bytes start the Windows header? The next two bytes name
+the CPU (machine type). Write them in the right order for little-endian.
+Which CPU is it? (<code>0x8664</code> = x86-64, <code>0x014c</code> =
+32-bit x86, <code>0xaa64</code> = 64-bit ARM.)</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution8" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
+  <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
+</button>
+<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
+<div class="accordion-body">
+<p>The Windows header starts with <code>50 45 00 00</code>: the letters
+<code>PE</code> and two zero bytes. The next two bytes are
+<code>64 86</code>. Written the right way round for little-endian that
+is <code>0x8664</code>, which means x86-64: the same CPU as
+<code>notes.txt</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Between the two headers sits a tiny MS-DOS program called the
+<em>stub</em>:</p>
+<div class="codewrapper sourceCode" id="cb12">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="fu">strings</span> <span class="at">-n</span> 20 invoice.pdf <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 3</span></code></pre>
+</div>
+<div id="q9" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q9" class="callout-inner">
+<h3 class="callout-title">Q9</h3>
+<div class="callout-content">
+<p>What does the stub print if someone runs this file under MS-DOS? Why
+might every Windows program still carry it?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution9" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
+  <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
+</button>
+<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
+<div class="accordion-body">
+<p>The stub prints <code>This program cannot be run in DOS mode.</code>
+Every PE file keeps an MS-DOS header and this tiny stub for backward
+compatibility: if the file is started under MS-DOS, the stub prints the
+message and exits instead of crashing.</p>
+</div>
+</div>
+</div>
+</div>
+<p><code>rabin2</code> (part of radare2) reads both formats and prints a
+summary in the same layout, which makes them easy to compare.</p>
+<div class="codewrapper sourceCode" id="cb13">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a><span class="ex">rabin2</span> <span class="at">-I</span> notes.txt</span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1" aria-label="code-block-13-2"></a><span class="ex">rabin2</span> <span class="at">-I</span> invoice.pdf</span></code></pre>
+</div>
+<div id="q10" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q10" class="callout-inner">
+<h3 class="callout-title">Q10</h3>
+<div class="callout-content">
+<p>Compare the <code>bintype</code>, <code>os</code>, <code>arch</code>
+and <code>bits</code> lines. Which fields differ and which are the same?
+What does that tell you about the CPU each program needs?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution10" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
+  <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
+</button>
+<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
+<div class="accordion-body">
+<p><code>bintype</code> (<code>elf</code> or <code>pe</code>) and
+<code>os</code> (<code>linux</code> or <code>windows</code>) differ.
+<code>arch</code> (<code>x86</code>) and <code>bits</code>
+(<code>64</code>) are the same. Both programs need a 64-bit x86 CPU, but
+each one needs its own operating system’s loader: Linux cannot run the
+PE, and Windows cannot run the ELF.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-3-entropy-plain-compressed-or-encrypted-10-min">Part 3: Entropy: plain, compressed or encrypted? (10 min)<a class="anchor" aria-label="anchor" href="#part-3-entropy-plain-compressed-or-encrypted-10-min"></a>
+</h2>
+<hr class="half-width">
+<p><strong>Entropy</strong> measures how unpredictable a file’s bytes
+are, from 0 bits per byte (one byte repeated) to 8 (every byte value
+equally likely). Text uses a small set of characters, so its entropy is
+low. Compressed and encrypted data look random, so theirs is close to
+8.</p>
+<div class="codewrapper sourceCode" id="cb14">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" tabindex="-1" aria-label="code-block-14-1"></a><span class="bu">cd</span> /workspace/week02/entropy</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1" aria-label="code-block-14-2"></a><span class="ex">python3</span> ../tools/entropy.py ledger.csv ledger.csv.gz ledger.enc</span></code></pre>
+</div>
+<div id="q11" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q11" class="callout-inner">
+<h3 class="callout-title">Q11</h3>
+<div class="callout-content">
+<p>Rank the three files from lowest to highest entropy. On which of them
+would <code>strings</code> find anything useful, and why?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution11" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
+  <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
+</button>
+<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
+<div class="accordion-body">
+<p>Lowest to highest: <code>ledger.csv</code> (about 5), then
+<code>ledger.csv.gz</code> (just under 8), then <code>ledger.enc</code>
+(closest to 8). Only <code>ledger.csv</code> gives <code>strings</code>
+anything useful: it is readable text. The other two look random, so any
+“strings” found in them are just chance.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Two files score close to 8. Entropy alone cannot tell compressed from
+encrypted, but the first bytes often can:</p>
+<div class="codewrapper sourceCode" id="cb15">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" tabindex="-1" aria-label="code-block-15-1"></a><span class="ex">xxd</span> <span class="at">-l</span> 8 ledger.csv.gz</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1" aria-label="code-block-15-2"></a><span class="ex">xxd</span> <span class="at">-l</span> 8 ledger.enc</span></code></pre>
+</div>
+<div id="q12" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q12" class="callout-inner">
+<h3 class="callout-title">Q12</h3>
+<div class="callout-content">
+<p>Which file has a signature, and which format is it? What does the
+lack of any signature suggest about the other file?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution12" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
+  <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
+</button>
+<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
+<div class="accordion-body">
+<p><code>ledger.csv.gz</code> starts with <code>1f 8b</code>, the gzip
+signature: it is compressed. <code>ledger.enc</code> matches no
+signature at all, which suggests encrypted (or otherwise scrambled) data
+rather than a known file format.</p>
+</div>
+</div>
+</div>
+</div>
+<p>The compressed file opens with the right tool:</p>
+<div class="codewrapper sourceCode" id="cb16">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" tabindex="-1" aria-label="code-block-16-1"></a><span class="fu">zcat</span> ledger.csv.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 3</span></code></pre>
+</div>
+<div id="q13" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q13" class="callout-inner">
+<h3 class="callout-title">Q13</h3>
+<div class="callout-content">
+<p>What does the decompressed file contain? Without the key, what could
+you still say about <code>ledger.enc</code> in a report? (Look at its
+size compared with <code>ledger.csv</code>.)</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution13" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
+  <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
+</button>
+<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
+<div class="accordion-body">
+<p>It is the CSV ledger: a header line
+(<code>date,payee,amount_aud,reference</code>) and rows of payments. For
+<code>ledger.enc</code> you can still report that it is exactly the same
+size as <code>ledger.csv</code>, has no signature, has entropy close to
+8, and sits next to the plain and compressed ledger. That points to an
+encrypted copy of the same ledger, made with a method that does not
+change the length.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-4-handling-check-5-min">Part 4: Handling check (5 min)<a class="anchor" aria-label="anchor" href="#part-4-handling-check-5-min"></a>
+</h2>
+<hr class="half-width">
+<p>A colleague suggests: “Just drag the files into one of those free
+online decoder websites. Faster.”</p>
+<div id="q14" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q14" class="callout-inner">
+<h3 class="callout-title">Q14</h3>
+<div class="callout-content">
+<p>Give two reasons why evidence should not be uploaded to a public
+website. Today’s lab runs CyberChef locally at
+<code>http://localhost:3071</code> instead. Why is that better?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution14" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
+  <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
+</button>
+<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
+<div class="accordion-body">
+<p>Uploading evidence to a public website can leak confidential data to
+a third party, can warn an attacker who watches those sites that their
+file has been found, and breaks the chain of custody (you can no longer
+say who has had the file). A local CyberChef does the same work, but the
+evidence never leaves your laptop.</p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Unit rule:</strong> never run a file from an evidence folder.
+Identify it first, from its bytes.</p>
+</section><section><h2 class="section-heading" id="ready-for-the-sprint">Ready for the sprint?<a class="anchor" aria-label="anchor" href="#ready-for-the-sprint"></a>
+</h2>
+<hr class="half-width">
+<p>The sprint files are in <code>/workspace/week02/ctf</code>. You will
+need:</p>
+<ul>
+<li>the signature table from Part 1 (one file has lost its
+signature)</li>
+<li>
+<code>binwalk FILE</code>, which scans a file for signatures at
+<em>every</em> offset, not just the start</li>
+<li>
+<code>dd</code>, to cut bytes out of a file from a given offset:
+<code>dd if=IN of=/workspace/OUT bs=1 skip=OFFSET</code>
+</li>
+<li>CyberChef at <code>http://localhost:3071</code> (try its
+<strong>Render Image</strong> and <strong>From Base64</strong>
+operations)</li>
+</ul>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>An extension is a label; the first bytes (the magic number) are
+evidence.</li>
+<li>
+<code>file</code> and <code>xxd</code> read a file’s bytes and
+ignore its name.</li>
+<li>Plain text has no magic number, and Office documents are ZIP
+archives underneath.</li>
+<li>ELF and PE headers say which operating system and CPU a program
+needs.</li>
+<li>x86 stores numbers little-endian, lowest byte first.</li>
+<li>Compressed and encrypted data both have entropy near 8; only
+compressed data usually has a signature.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-02-ctf"><p>Content from <a href="week-02-ctf.html">Week 2 CTF: Evidence Locker</a></p>
+<hr>
+<p>Last updated on 2026-12-08 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-02-ctf.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 60 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>Can I recover what is hidden in all three files?</li>
+<li>Which technique does each file need?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Repair a damaged file signature so the file opens again.</li>
+<li>Find and extract a second file format hidden inside a first.</li>
+<li>Carve a filesystem out of a firmware image and find what it
+hides.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Challenge sprint · 60 minutes ·
+Solo or pairs</strong></p>
+<section><h2 class="section-heading" id="the-brief">The brief<a class="anchor" aria-label="anchor" href="#the-brief"></a>
+</h2>
+<hr class="half-width">
+<p>Sam again. “The lab cleared the eight files. Now the hard ones: three
+items the contractor clearly <em>wanted</em> hidden. Get me what is
+inside them.”</p>
+<p>Three files, three flags. Every flag you recover goes on the
+scoreboard.</p>
+</section><section><h2 class="section-heading" id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>
+<strong>Flag format:</strong> <code>CYB307{...}</code>.</li>
+<li>
+<strong>Scoreboard:</strong> [CTFd address: ask your lecturer] (on
+the campus network). Use any team name you like (keep it clean). The
+scoreboard is just for fun and is not graded.</li>
+<li>
+<strong>Where to work:</strong> inside the Week 2 workbench, in
+<code>/workspace/week02/ctf</code>, plus CyberChef at
+<code>http://localhost:3071</code>. Save anything you make in
+<code>/workspace</code>: on your laptop it appears in the repository’s
+<code>workspace</code> folder.</li>
+</ul>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">docker</span> exec <span class="at">-it</span> week02-workbench bash</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="bu">cd</span> /workspace/week02/ctf</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="fu">ls</span> <span class="at">-l</span></span></code></pre>
+</div>
+</section><section><h2 class="section-heading" id="the-files">The files<a class="anchor" aria-label="anchor" href="#the-files"></a>
+</h2>
+<hr class="half-width">
+<table class="table">
+<colgroup>
+<col width="15%">
+<col width="20%">
+<col width="65%">
+</colgroup>
+<thead><tr>
+<th>File</th>
+<th>Points</th>
+<th>Intel from the case team</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>evidence_photo.png</code></td>
+<td>100</td>
+<td>“Our viewer refuses to open it. Says it is not an image.”</td>
+</tr>
+<tr>
+<td><code>brochure.pdf</code></td>
+<td>200</td>
+<td>“Opens fine as a PDF. Strangely large for one page, though.”</td>
+</tr>
+<tr>
+<td><code>router_fw.bin</code></td>
+<td>300</td>
+<td>“Firmware for the contractor’s home router. He said he ‘left himself
+a way back in’.”</td>
+</tr>
+</tbody>
+</table>
+<p>There are no hints on this sheet. Everything you need was in today’s
+lecture and worksheet.</p>
+</section><section><h2 class="section-heading" id="rules-of-engagement">Rules of engagement<a class="anchor" aria-label="anchor" href="#rules-of-engagement"></a>
+</h2>
+<hr class="half-width">
+<ol style="list-style-type: decimal">
+<li>Work only on the three Week 2 files, inside your own lab. Never run
+them.</li>
+<li>Any method counts: hex editing, carving, scripting, CyberChef. If it
+works, write down how.</li>
+<li>Do not attack the scoreboard and do not share flags. Helping someone
+understand a technique is fine; handing them a flag is not.</li>
+</ol></section><section><h2 class="section-heading" id="your-evidence-log">Your evidence log<a class="anchor" aria-label="anchor" href="#your-evidence-log"></a>
+</h2>
+<hr class="half-width">
+<div id="photo-flag" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="photo-flag" class="callout-inner">
+<h3 class="callout-title">Photo flag</h3>
+<div class="callout-content">
+<p>and the bytes you changed:</p>
+</div>
+</div>
+</div>
+<div id="brochure-flag" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="brochure-flag" class="callout-inner">
+<h3 class="callout-title">Brochure flag</h3>
+<div class="callout-content">
+<p>and the two formats the file contains:</p>
+</div>
+</div>
+</div>
+<div id="firmware-flag" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="firmware-flag" class="callout-inner">
+<h3 class="callout-title">Firmware flag</h3>
+<div class="callout-content">
+<p>Firmware flag:</p>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="field-note-tie-breaker">Field note (tie-breaker)<a class="anchor" aria-label="anchor" href="#field-note-tie-breaker"></a>
+</h2>
+<hr class="half-width">
+<p>Ties on the scoreboard are broken by field notes. In 3 to 5
+sentences, explain how you got into the firmware: which offsets you
+found and how, what you carved out, and what the “way back in” was. Show
+your tutor before the debrief.</p>
+<div id="firmware-field-note" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="firmware-field-note" class="callout-inner">
+<h3 class="callout-title">Firmware field note</h3>
+<div class="callout-content">
+<p>Firmware field note:</p>
+</div>
+</div>
+</div>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>
+<code>file</code> reads only the start of a file;
+<code>binwalk</code> searches every offset.</li>
+<li>
+<code>dd</code> cuts bytes out of a file from a given offset.</li>
+<li>Write down offsets and steps, not just the flag.</li>
+<li>Never share flags; helping someone understand a technique is
+fine.</li>
+</ul>
+</div>
+</div>
+</div>
 </section></section>
 </div>
     </main>
@@ -1678,8 +2774,8 @@ fine.</li>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/aio.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/aio.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-07",
-  "datePublished": "2026-12-07"
+  "dateModified": "2026-12-08",
+  "datePublished": "2026-12-08"
 }
 
   </script><script>

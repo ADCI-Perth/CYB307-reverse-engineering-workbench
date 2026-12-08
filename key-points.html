@@ -274,6 +274,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush5">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading5">
+        <a href="week-02.html">4. Week 2: Case File 02 - Evidence locker</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush6">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading6">
+        <a href="week-02-ctf.html">5. Week 2 CTF: Evidence Locker</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -378,6 +402,32 @@ Ghidra to the debugger.</li>
 <li>Write down how you solved each vault, not just the flag.</li>
 <li>Never share flags; helping someone understand a technique is
 fine.</li>
+</ul></section><section id="week-02"><h2 class="section-heading"><a href="week-02.html">Week 2: Case File 02 - Evidence locker</a></h2>
+<hr class="half-width">
+<ul>
+<li>An extension is a label; the first bytes (the magic number) are
+evidence.</li>
+<li>
+<code>file</code> and <code>xxd</code> read a file’s bytes and
+ignore its name.</li>
+<li>Plain text has no magic number, and Office documents are ZIP
+archives underneath.</li>
+<li>ELF and PE headers say which operating system and CPU a program
+needs.</li>
+<li>x86 stores numbers little-endian, lowest byte first.</li>
+<li>Compressed and encrypted data both have entropy near 8; only
+compressed data usually has a signature.</li>
+</ul></section><section id="week-02-ctf"><h2 class="section-heading"><a href="week-02-ctf.html">Week 2 CTF: Evidence Locker</a></h2>
+<hr class="half-width">
+<ul>
+<li>
+<code>file</code> reads only the start of a file;
+<code>binwalk</code> searches every offset.</li>
+<li>
+<code>dd</code> cuts bytes out of a file from a given offset.</li>
+<li>Write down offsets and steps, not just the flag.</li>
+<li>Never share flags; helping someone understand a technique is
+fine.</li>
 </ul></section>
 </div>
     </main>
@@ -428,8 +478,8 @@ fine.</li>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/key-points.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/key-points.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-07",
-  "datePublished": "2026-12-07"
+  "dateModified": "2026-12-08",
+  "datePublished": "2026-12-08"
 }
 
   </script><script>
