@@ -310,6 +310,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush8">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading8">
+        <a href="week-03.html">7. Week 3: Case File 03 - Learn the language</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush9">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading9">
+        <a href="week-03-ctf.html">8. Week 3 CTF: Guess the C</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -3386,6 +3410,1204 @@ your tutor before the debrief.</p>
 <li>Write down offsets and steps, not just the flag.</li>
 <li>Never share flags; helping someone understand a technique is
 fine.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-03"><p>Content from <a href="week-03.html">Week 3: Case File 03 - Learn the language</a></p>
+<hr>
+<p>Last updated on 2026-12-10 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-03.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 50 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>What is assembly, and why do reverse engineers read it?</li>
+<li>Where do a function’s arguments and return value live?</li>
+<li>How do if statements, loops and calls look in assembly?</li>
+<li>What does the optimiser change, and why does that matter?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Name the main x86-64 registers and their jobs in a function
+call.</li>
+<li>Read mov, add, lea, cmp, conditional jumps, call and ret in Intel
+syntax.</li>
+<li>Turn a compare-and-jump back into an if, and recognise a loop.</li>
+<li>Produce assembly with gcc -S and disassembly with objdump -d, and
+match them to the C.</li>
+<li>Explain inlining and constant folding, and why -O2 code is harder to
+reverse.</li>
+<li>Recognise the same function in x86-64 and ARM64.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Guided lab · 50 minutes · Work
+in pairs, write your own notes</strong></p>
+<section><h2 class="section-heading" id="language-school">Language school<a class="anchor" aria-label="anchor" href="#language-school"></a>
+</h2>
+<hr class="half-width">
+<p>Sam drops a printout on your desk. It is page after page of short
+lines: <code>mov</code>, <code>cmp</code>, <code>jle</code>,
+<code>ret</code>.</p>
+<blockquote>
+<p>Everything the contractor left us is compiled. No source code, ever.
+What we <em>do</em> always have is this: the instructions the CPU runs.
+Before you can read his tools, you need to read this language. Today is
+language school.</p>
+</blockquote>
+<p>That language is <strong>assembly</strong>: one short line for each
+instruction the CPU runs. A compiler such as <code>gcc</code> turns C
+into assembly, and an assembler turns assembly into the bytes of a
+program. Today you will run that process yourself and line up each piece
+of C with the assembly it became.</p>
+<table class="table">
+<thead><tr>
+<th>Part</th>
+<th>What you do</th>
+<th>Time</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Get onto the workbench</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Registers: where the values live</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Branches, loops and calls</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>What the optimiser does</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>From assembly to bytes</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Same C, other CPU</td>
+<td>5 min</td>
+</tr>
+</tbody>
+</table></section><section><h2 class="section-heading" id="part-0-get-onto-the-workbench-5-min">Part 0: Get onto the workbench (5 min)<a class="anchor" aria-label="anchor" href="#part-0-get-onto-the-workbench-5-min"></a>
+</h2>
+<hr class="half-width">
+<p><strong>Windows (PowerShell, in the repository folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">POWERSHELL<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode powershell" tabindex="0"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="op">.</span>\re<span class="op">.</span><span class="fu">ps1</span> run-week <span class="dv">3</span></span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a>docker exec <span class="op">-</span>it week03-workbench bash</span></code></pre>
+</div>
+<p><strong>Mac or Linux (terminal, in the repository
+folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">make</span> run-week3</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="ex">docker</span> exec <span class="at">-it</span> week03-workbench bash</span></code></pre>
+</div>
+<p>Inside the workbench, make a folder for your own files and copy in
+today’s two source files:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /workspace/week03-work</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="bu">cd</span> /workspace/week03-work</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1" aria-label="code-block-3-3"></a><span class="fu">cp</span> /workspace/week03/lesson/lesson.c /workspace/week03/lesson/hello.s .</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1" aria-label="code-block-3-4"></a><span class="fu">cat</span> lesson.c</span></code></pre>
+</div>
+<p><code>lesson.c</code> holds six tiny functions and a
+<code>main</code> that prints their results. The same program is already
+built for you. Run it:</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="ex">re-run</span> /workspace/week03/lesson/lesson</span></code></pre>
+</div>
+<div id="q1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q1" class="callout-inner">
+<h3 class="callout-title">Q1</h3>
+<div class="callout-content">
+<p>Write down the five results. For each one, point to the line of C
+that produced it.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<table class="table">
+<colgroup>
+<col width="42%">
+<col width="57%">
+</colgroup>
+<thead><tr>
+<th>Result</th>
+<th>Line of C</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>add(2, 3) = 5</code></td>
+<td><code>return a + b;</code></td>
+</tr>
+<tr>
+<td><code>max(7, 4) = 7</code></td>
+<td><code>if (a &gt; b) return a;</code></td>
+</tr>
+<tr>
+<td><code>sum_to(10) = 55</code></td>
+<td>the <code>for</code> loop adds 1 + 2 + … + 10</td>
+</tr>
+<tr>
+<td><code>is_even(6) = 1</code></td>
+<td>
+<code>return x % 2 == 0;</code> (in C, true is 1)</td>
+</tr>
+<tr>
+<td><code>square_plus(5) = 26</code></td>
+<td>
+<code>return square(x) + 1;</code>, and <code>square</code> returns
+5 × 5 = 25</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-1-registers-where-the-values-live-10-min">Part 1: Registers: where the values live (10 min)<a class="anchor" aria-label="anchor" href="#part-1-registers-where-the-values-live-10-min"></a>
+</h2>
+<hr class="half-width">
+<p>First, look at what the compiler really writes. <code>-S</code> means
+“stop after making assembly”, and <code>-masm=intel</code> picks the
+Intel style of writing it, which Ghidra also uses. We give gcc its full
+name, <code>x86_64-linux-gnu-gcc</code>, so it makes x86-64 code on any
+laptop, including a Mac.</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="ex">x86_64-linux-gnu-gcc</span> <span class="at">-O0</span> <span class="at">-S</span> <span class="at">-masm</span><span class="op">=</span>intel lesson.c</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="fu">wc</span> <span class="at">-l</span> lesson.s</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1" aria-label="code-block-5-3"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">'^\s*\.'</span> lesson.s</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1" aria-label="code-block-5-4"></a><span class="fu">head</span> <span class="at">-n</span> 30 lesson.s</span></code></pre>
+</div>
+<p>Lines that start with a dot are <strong>directives</strong>: notes
+for the assembler and the debugger, not instructions the CPU runs.</p>
+<div id="q2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q2" class="callout-inner">
+<h3 class="callout-title">Q2</h3>
+<div class="callout-content">
+<p>How many lines does <code>lesson.s</code> have, and how many of them
+are directives? Name one directive you can see in the first 30 lines and
+guess what it is for.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div class="accordion-body">
+<p><code>lesson.s</code> has about 215 lines, and about 98 of them start
+with a dot. Your numbers can differ a little with another gcc version.
+Nearly half the file is notes, not instructions.</p>
+<p>Directives you can see near the top:</p>
+<ul>
+<li>
+<code>.file</code> records the source file name.</li>
+<li>
+<code>.intel_syntax noprefix</code> says the file uses Intel
+style.</li>
+<li>
+<code>.globl "add"</code> makes <code>add</code> visible to other
+files (gcc 16 puts names in quotes).</li>
+<li>
+<code>.type "add", @function</code> marks <code>add</code> as a
+function.</li>
+<li>
+<code>.cfi_startproc</code> and the other <code>.cfi_</code> lines
+tell a debugger how to walk back through function calls (CFI means call
+frame information).</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<p>Reading around all those notes gets tiring. The <code>asm-view</code>
+tool runs the same gcc command and shows only the useful lines: function
+names, instructions and jump labels. It also writes memory the way
+Ghidra does, <code>[rbp-4]</code> rather than gcc’s
+<code>-4[rbp]</code>; both mean “4 bytes below <code>rbp</code>”.</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">asm-view</span> lesson.c <span class="at">--fn</span> add</span></code></pre>
+</div>
+<p>The CPU keeps the values it is working on in
+<strong>registers</strong>: a handful of tiny, very fast storage slots
+inside the CPU. On x86-64 they have fixed jobs when one function calls
+another:</p>
+<table class="table">
+<thead><tr>
+<th>Register</th>
+<th>Job in a function call</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>rdi</code></td>
+<td>1st argument</td>
+</tr>
+<tr>
+<td><code>rsi</code></td>
+<td>2nd argument</td>
+</tr>
+<tr>
+<td>
+<code>rdx</code>, <code>rcx</code>
+</td>
+<td>3rd and 4th arguments</td>
+</tr>
+<tr>
+<td><code>rax</code></td>
+<td>the return value</td>
+</tr>
+<tr>
+<td><code>rsp</code></td>
+<td>the stack pointer: top of this function’s scratch memory</td>
+</tr>
+<tr>
+<td><code>rbp</code></td>
+<td>the base pointer: a fixed point in that scratch memory</td>
+</tr>
+<tr>
+<td><code>rip</code></td>
+<td>the instruction pointer: the next instruction to run</td>
+</tr>
+</tbody>
+</table>
+<p>Each 64-bit register has smaller names for its lower parts.
+<code>rax</code> is all 64 bits, <code>eax</code> is its low 32 bits,
+<code>ax</code> the low 16 and <code>al</code> the low 8. A C
+<code>int</code> is 32 bits, so <code>int</code> values show up in
+<code>eax</code>, <code>edi</code> and <code>esi</code>.</p>
+<figure><img src="../fig/registers.png" alt="Four coloured bars of shrinking width, right-aligned: rax spans 64 bits for long and pointers, eax the low 32 bits for int, ax the low 16 bits for short, al the low 8 bits for char. Bit 63 is on the left and bit 0 on the right." class="figure mx-auto d-block"><div class="figcaption">One register, four names: rax is all 64 bits,
+eax the low 32, ax the low 16 and al the low 8. A C int is 32 bits, so
+ints live in the e-registers.</div>
+</figure><div id="q3" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q3" class="callout-inner">
+<h3 class="callout-title">Q3</h3>
+<div class="callout-content">
+<p>In <code>add</code>, which register brings in <code>a</code>, which
+brings in <code>b</code>, and which holds the answer when
+<code>ret</code> runs? Why does the code use <code>edi</code> and not
+<code>rdi</code>?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution3" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
+  <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
+</button>
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div class="accordion-body">
+<p><code>a</code> arrives in <code>edi</code> and <code>b</code> in
+<code>esi</code>. The answer is in <code>eax</code> when
+<code>ret</code> runs: the caller always looks for the return value in
+<code>rax</code>/<code>eax</code>.</p>
+<p><code>edi</code> is the low 32 bits of <code>rdi</code>. An
+<code>int</code> is 32 bits, so the compiler uses the 32-bit names. A
+<code>long</code> or a pointer (64 bits) would use <code>rdi</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="q4" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q4" class="callout-inner">
+<h3 class="callout-title">Q4</h3>
+<div class="callout-content">
+<p>At <code>-O0</code> the code copies <code>a</code> and <code>b</code>
+into memory (<code>[rbp-4]</code>, <code>[rbp-8]</code>) and then
+straight back into registers. That is wasted work. Why might a compiler
+do this when you ask for no optimisation? (Think about what a debugger
+needs to show you.)</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution4" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
+  <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
+</button>
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div class="accordion-body">
+<p>With no optimisation, gcc gives every variable a home in memory and
+keeps it up to date after every line of C. A debugger can then stop on
+any line and show you <code>a</code> and <code>b</code>. It is slow, but
+the code follows the C line by line, which is why <code>-O0</code> code
+is the easiest to read.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-2-branches-loops-and-calls-10-min">Part 2: Branches, loops and calls (10 min)<a class="anchor" aria-label="anchor" href="#part-2-branches-loops-and-calls-10-min"></a>
+</h2>
+<hr class="half-width">
+<p>Assembly has no <code>if</code>, <code>for</code> or
+<code>while</code>. It has <strong>compare</strong> and
+<strong>jump</strong>. <code>cmp x, y</code> works out
+<code>x - y</code>, throws the answer away and keeps only some
+<strong>flags</strong> (was it zero? negative?). The next jump reads
+those flags.</p>
+<table class="table">
+<thead><tr>
+<th>Instruction</th>
+<th>Jumps when (after <code>cmp x, y</code>)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>jmp</code></td>
+<td>always</td>
+</tr>
+<tr>
+<td>
+<code>je</code> / <code>jne</code>
+</td>
+<td>x equals y / x does not equal y</td>
+</tr>
+<tr>
+<td>
+<code>jg</code> / <code>jge</code>
+</td>
+<td>x &gt; y / x &gt;= y (signed)</td>
+</tr>
+<tr>
+<td>
+<code>jl</code> / <code>jle</code>
+</td>
+<td>x &lt; y / x &lt;= y (signed)</td>
+</tr>
+</tbody>
+</table>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="ex">asm-view</span> lesson.c <span class="at">--fn</span> max</span></code></pre>
+</div>
+<div id="q5" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q5" class="callout-inner">
+<h3 class="callout-title">Q5</h3>
+<div class="callout-content">
+<p>Which instruction compares <code>a</code> and <code>b</code>? The C
+says <code>if (a &gt; b)</code>, but the jump in the assembly tests
+something else. Which jump is it, and when is it taken? Why does the
+compiler test the opposite of what the C says?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution5" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
+  <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
+</button>
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div class="accordion-body">
+<p><code>cmp eax, DWORD PTR [rbp-8]</code> compares <code>a</code> (in
+<code>eax</code>) with <code>b</code> (in memory). The jump is
+<code>jle L1</code>: “jump if <code>a</code> is less than or equal to
+<code>b</code>”. It skips the “return <code>a</code>” lines and lands on
+“return <code>b</code>”.</p>
+<p>The CPU only ever jumps <em>away</em>. The code for the
+<code>if</code> body comes straight after the compare, so the jump has
+to say when to skip it, and that is the opposite test: not
+(<code>a &gt; b</code>) is <code>a &lt;= b</code>.</p>
+<figure><img src="../fig/max-if-jump.png" alt="max in C beside its -O0 assembly, colour-matched: the test lines (mov, cmp, jle) in orange, the return-a lines in green, and the return-b lines starting at label L1 in blue" class="figure mx-auto d-block"><div class="figcaption">max in C beside its -O0 assembly,
+colour-matched: the test lines (mov, cmp, jle) in orange, the return-a
+lines in green, and the return-b lines starting at label L1 in
+blue</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">asm-view</span> lesson.c <span class="at">--fn</span> sum_to</span></code></pre>
+</div>
+<div id="q6" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q6" class="callout-inner">
+<h3 class="callout-title">Q6</h3>
+<div class="callout-content">
+<p>A <code>for</code> loop has three parts: start (<code>i = 1</code>),
+test (<code>i &lt;= n</code>) and step (<code>i++</code>). Find the
+instruction for each one. Which memory slot holds <code>total</code> and
+which holds <code>i</code>? Why does the code jump straight to the test
+before running the loop body the first time?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution6" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
+  <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
+</button>
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div class="accordion-body">
+<ul>
+<li>Start: <code>mov DWORD PTR [rbp-8], 1</code> sets <code>i</code> to
+1. Just before it, <code>mov DWORD PTR [rbp-4], 0</code> sets
+<code>total</code> to 0.</li>
+<li>Body: <code>mov eax, DWORD PTR [rbp-8]</code> then
+<code>add DWORD PTR [rbp-4], eax</code> adds <code>i</code> to
+<code>total</code>.</li>
+<li>Step: <code>add DWORD PTR [rbp-8], 1</code> is
+<code>i++</code>.</li>
+<li>Test: <code>cmp eax, DWORD PTR [rbp-20]</code> (<code>i</code>
+against <code>n</code>), then <code>jle</code> back to the body.</li>
+</ul>
+<p><code>total</code> lives at <code>[rbp-4]</code>, <code>i</code> at
+<code>[rbp-8]</code> and <code>n</code> at <code>[rbp-20]</code>.</p>
+<p>The first <code>jmp</code> goes straight to the test because a
+<code>for</code> loop must check <code>i &lt;= n</code> before the first
+run: if <code>n</code> is 0, the body never runs. Putting the test at
+the bottom means each trip round the loop costs only one jump.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="codewrapper sourceCode" id="cb9">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="ex">asm-view</span> lesson.c <span class="at">--fn</span> square_plus</span></code></pre>
+</div>
+<div id="q7" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q7" class="callout-inner">
+<h3 class="callout-title">Q7</h3>
+<div class="callout-content">
+<p>Which instruction calls <code>square</code>? Which register carries
+<code>x</code> into <code>square</code>, and which brings the answer
+back? What does <code>add eax, 1</code> do?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution7" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
+  <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
+</button>
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div class="accordion-body">
+<p><code>call square</code> does the call. Before it,
+<code>mov edi, eax</code> puts <code>x</code> into <code>edi</code>, the
+first-argument register. <code>square</code> leaves its answer in
+<code>eax</code>, and <code>add eax, 1</code> adds 1 to it. That is the
+<code>+ 1</code>, and <code>eax</code> is already the right place for
+<code>square_plus</code>’s own return value.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-3-what-the-optimiser-does-10-min">Part 3: What the optimiser does (10 min)<a class="anchor" aria-label="anchor" href="#part-3-what-the-optimiser-does-10-min"></a>
+</h2>
+<hr class="half-width">
+<p>Real programs are usually built with optimisation turned on
+(<code>-O2</code>). The compiler is allowed to rewrite your code in any
+way that gives the same results, as long as it is faster or smaller.</p>
+<div class="codewrapper sourceCode" id="cb10">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="ex">asm-view</span> lesson.c <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> <span class="st">'^    '</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1" aria-label="code-block-10-2"></a><span class="ex">asm-view</span> lesson.c <span class="at">-O2</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> <span class="st">'^    '</span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1" aria-label="code-block-10-3"></a><span class="ex">asm-view</span> lesson.c <span class="at">-O2</span> <span class="at">--fn</span> max</span></code></pre>
+</div>
+<div id="q8" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q8" class="callout-inner">
+<h3 class="callout-title">Q8</h3>
+<div class="callout-content">
+<p>How many instructions are there at <code>-O0</code>, and how many at
+<code>-O2</code>? Look at <code>max</code> at <code>-O2</code>: where
+did the jump go? (<code>cmovge</code> means “move if greater or
+equal”.)</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution8" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
+  <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
+</button>
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div class="accordion-body">
+<p>About 100 instructions at <code>-O0</code> and about 60 at
+<code>-O2</code> (your numbers can differ a little).</p>
+<p>At <code>-O2</code>, <code>max</code> has no jump at all:
+<code>mov eax, esi</code> assumes the answer is <code>b</code>, and
+<code>cmovge eax, edi</code> replaces it with <code>a</code> only if
+<code>a &gt;= b</code>. A conditional move is often faster than a jump,
+and the <code>if</code> has become one instruction.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="codewrapper sourceCode" id="cb11">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a><span class="ex">asm-view</span> lesson.c <span class="at">-O2</span> <span class="at">--fn</span> square_plus</span></code></pre>
+</div>
+<div id="q9" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q9" class="callout-inner">
+<h3 class="callout-title">Q9</h3>
+<div class="callout-content">
+<p>At <code>-O2</code>, <code>square_plus</code> no longer calls
+<code>square</code>. What did the compiler do instead? This is called
+<strong>inlining</strong>. Why does it make a reverse engineer’s job
+harder?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution9" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
+  <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
+</button>
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div class="accordion-body">
+<p>The compiler copied the body of <code>square</code>
+(<code>imul edi, edi</code>, a multiply) straight into
+<code>square_plus</code>. <code>lea eax, [rdi+1]</code> then adds 1.
+There is no call any more.</p>
+<p>This is harder to reverse because the function boundaries in the C
+are gone. You may find <code>square</code>’s code in many places, mixed
+into other functions, and never see a call to it. Function names in a
+stripped program are gone too, so you cannot even search for them.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="codewrapper sourceCode" id="cb12">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="ex">asm-view</span> lesson.c <span class="at">-O2</span> <span class="at">--fn</span> main <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 8</span></code></pre>
+</div>
+<div id="q10" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q10" class="callout-inner">
+<h3 class="callout-title">Q10</h3>
+<div class="callout-content">
+<p><code>main</code> passes the number 5 to <code>printf</code>, but
+never calls <code>add</code>. Where did the 5 come from? If you were
+hunting for the <code>add</code> function in an <code>-O2</code>
+program, what might you find?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution10" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
+  <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
+</button>
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div class="accordion-body">
+<p>The compiler worked out <code>add(2, 3)</code> while compiling: the
+arguments never change, so the answer is always 5. This is called
+<strong>constant folding</strong>. The program just passes 5 to
+<code>printf</code>.</p>
+<p>In an <code>-O2</code> program you might find no <code>add</code>
+function at all, or a copy of it that nothing calls. What you see is the
+result of the calculation, not the calculation.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-4-from-assembly-to-bytes-10-min">Part 4: From assembly to bytes (10 min)<a class="anchor" aria-label="anchor" href="#part-4-from-assembly-to-bytes-10-min"></a>
+</h2>
+<hr class="half-width">
+<p><code>objdump -d</code> turns a finished program back into assembly.
+This is called <strong>disassembly</strong>. Each line shows the
+address, the instruction’s bytes in hex, and the instruction.</p>
+<div class="codewrapper sourceCode" id="cb13">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a><span class="ex">objdump</span> <span class="at">-d</span> <span class="at">-M</span> intel <span class="at">--disassemble</span><span class="op">=</span>add /workspace/week03/lesson/lesson</span></code></pre>
+</div>
+<div id="q11" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q11" class="callout-inner">
+<h3 class="callout-title">Q11</h3>
+<div class="callout-content">
+<p>Which single byte means <code>ret</code>? Using the first and last
+addresses, how many bytes long is the whole <code>add</code> function?
+Last week you saw that everything in a file is numbers. How does this
+output show that a program is too?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution11" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
+  <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
+</button>
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div class="accordion-body">
+<p><code>c3</code> is <code>ret</code>. <code>add</code> starts at
+<code>401126</code> and its <code>ret</code> is at <code>401139</code>,
+so it covers <code>0x401139 - 0x401126 + 1 = 20</code> bytes.</p>
+<p>The middle column shows each instruction as bytes:
+<code>push rbp</code> is the single byte <code>55</code>, and
+<code>add eax, edx</code> is <code>01 d0</code>. A program is a file of
+numbers like any other: the CPU reads these bytes as instructions, and
+<code>objdump</code> just translates them back into words.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="codewrapper sourceCode" id="cb14">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" tabindex="-1" aria-label="code-block-14-1"></a><span class="ex">objdump</span> <span class="at">-d</span> <span class="at">-M</span> intel <span class="at">--disassemble</span><span class="op">=</span>main /workspace/week03/lesson/lesson <span class="kw">|</span> <span class="fu">grep</span> call</span></code></pre>
+</div>
+<div id="q12" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q12" class="callout-inner">
+<h3 class="callout-title">Q12</h3>
+<div class="callout-content">
+<p>List the functions <code>main</code> calls, in order.
+<code>printf</code> is written <code>printf@plt</code>. The code for
+<code>printf</code> is not inside <code>lesson</code>. Where do you
+think it comes from when the program runs?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution12" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
+  <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
+</button>
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div class="accordion-body">
+<p><code>add</code>, <code>max</code>, <code>sum_to</code>,
+<code>is_even</code> and <code>square_plus</code>, with a call to
+<code>printf@plt</code> after each one. (<code>square</code> is not
+called from <code>main</code>; <code>square_plus</code> calls it.)</p>
+<p><code>printf</code> lives in the C library, a shared file
+(<code>libc.so.6</code>) that many programs use. When the program
+starts, Linux loads that library and fills in where <code>printf</code>
+really is. <code>@plt</code> (the procedure linkage table) is the small
+table of jumps that gets there.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Now go the other way: from assembly you can read to a program you can
+run. Read the comments in <code>hello.s</code> first
+(<code>cat hello.s</code>), then assemble, link and run it:</p>
+<div class="codewrapper sourceCode" id="cb15">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" tabindex="-1" aria-label="code-block-15-1"></a><span class="ex">x86_64-linux-gnu-as</span> hello.s <span class="at">-o</span> hello.o</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1" aria-label="code-block-15-2"></a><span class="ex">x86_64-linux-gnu-ld</span> hello.o <span class="at">-o</span> hello</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1" aria-label="code-block-15-3"></a><span class="ex">re-run</span> ./hello</span></code></pre>
+</div>
+<div id="q13" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q13" class="callout-inner">
+<h3 class="callout-title">Q13</h3>
+<div class="callout-content">
+<p><code>hello.s</code> asks Linux for help twice with
+<code>syscall</code>. Which register picks <em>what</em> Linux should
+do, and what are the two requests? What would the program print if it
+put 5 in <code>edx</code> instead of <code>len</code>?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution13" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
+  <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
+</button>
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div class="accordion-body">
+<p><code>eax</code> picks the request: its number is the system call.
+The two requests are <code>1</code> = <strong>write</strong>
+(<code>edi</code> = 1, the screen; <code>rsi</code> = the address of the
+text; <code>edx</code> = how many bytes) and <code>60</code> =
+<strong>exit</strong> (with exit code 0 from
+<code>xor edi, edi</code>).</p>
+<p>With 5 in <code>edx</code>, <code>write</code> sends only the first 5
+bytes: the program prints <code>Hello</code> with no new line after
+it.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-5-same-c-other-cpu-5-min">Part 5: Same C, other CPU (5 min)<a class="anchor" aria-label="anchor" href="#part-5-same-c-other-cpu-5-min"></a>
+</h2>
+<hr class="half-width">
+<p>Phones, Macs with Apple chips and many routers use ARM CPUs, not x86.
+The same C compiles to a different language for them.</p>
+<div class="codewrapper sourceCode" id="cb16">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" tabindex="-1" aria-label="code-block-16-1"></a><span class="fu">file</span> /workspace/week03/lesson/lesson_arm</span>
+<span id="cb16-2"><a href="#cb16-2" tabindex="-1" aria-label="code-block-16-2"></a><span class="ex">qemu-aarch64</span> /workspace/week03/lesson/lesson_arm</span>
+<span id="cb16-3"><a href="#cb16-3" tabindex="-1" aria-label="code-block-16-3"></a><span class="ex">asm-view</span> lesson.c <span class="at">-O2</span> <span class="at">--fn</span> add</span>
+<span id="cb16-4"><a href="#cb16-4" tabindex="-1" aria-label="code-block-16-4"></a><span class="ex">asm-view</span> lesson.c <span class="at">-O2</span> <span class="at">--arm</span> <span class="at">--fn</span> add</span></code></pre>
+</div>
+<p><code>qemu-aarch64</code> pretends to be an ARM CPU, so the ARM
+program runs on any laptop.</p>
+<div id="q14" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q14" class="callout-inner">
+<h3 class="callout-title">Q14</h3>
+<div class="callout-content">
+<p>Write <code>add</code> at <code>-O2</code> for both CPUs side by
+side. On ARM, the arguments arrive in <code>w0</code> and
+<code>w1</code> and the answer goes back in <code>w0</code>. Name one
+difference between the two versions, and one thing that is the same
+idea.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution14" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
+  <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
+</button>
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div class="accordion-body">
+<table class="table">
+<thead><tr>
+<th>x86-64</th>
+<th>ARM64</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>lea eax, [rdi+rsi]</code></td>
+<td><code>add w0, w0, w1</code></td>
+</tr>
+<tr>
+<td><code>ret</code></td>
+<td><code>ret</code></td>
+</tr>
+</tbody>
+</table>
+<p>Differences: the registers have different names
+(<code>edi</code>/<code>esi</code>/<code>eax</code> against
+<code>w0</code>/<code>w1</code>/<code>w0</code>). ARM has a real
+three-part <code>add</code> (answer, first, second). The x86 compiler
+uses <code>lea</code>, an address-calculation instruction, as a quick
+three-part add. On ARM the first argument and the return value share a
+register (<code>w0</code>).</p>
+<p>The same idea: arguments arrive in registers, the answer leaves in a
+register, and the function ends with <code>ret</code>.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="ready-for-the-sprint">Ready for the sprint?<a class="anchor" aria-label="anchor" href="#ready-for-the-sprint"></a>
+</h2>
+<hr class="half-width">
+<p>The sprint is <em>Guess the C</em>. The files are in
+<code>/workspace/week03/ctf</code>: eight snippets of assembly, each
+made from one small C function. Read a snippet, write the C, and let
+<code>guess-check</code> compare your C’s assembly with the snippet’s.
+An exact match prints a flag.</p>
+<p>You will need:</p>
+<ul>
+<li>the register table from Part 1 and the jump table from Part 2</li>
+<li>
+<code>asm-view yourfile.c</code> to see your own C as assembly while
+you work</li>
+<li>
+<code>guess-check N yourfile.c</code> to check your guess for
+snippet N</li>
+</ul>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>Arguments arrive in <code>edi</code>, <code>esi</code>,
+<code>edx</code>, <code>ecx</code> (64-bit: <code>rdi</code>,
+<code>rsi</code>, …); the answer leaves in <code>eax</code>.</li>
+<li>
+<code>cmp</code> sets flags; the next jump reads them. An
+<code>if</code> becomes a jump that skips the body, so the test is
+inverted.</li>
+<li>A backward jump is a loop; the test usually sits at the bottom.</li>
+<li>
+<code>-O2</code> code is shorter and stranger: calls vanish
+(inlining), sums are done in advance (constant folding).</li>
+<li>A program is bytes; objdump turns them back into instructions.</li>
+<li>ARM uses different registers (<code>w0</code>, <code>w1</code>) and
+instructions, but the same ideas.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-03-ctf"><p>Content from <a href="week-03-ctf.html">Week 3 CTF: Guess the C</a></p>
+<hr>
+<p>Last updated on 2026-12-10 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-03-ctf.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 60 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>Can I write the exact C that a piece of assembly came from?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Recover a function’s C from its assembly, at -O0, -O2 and on
+ARM.</li>
+<li>Use a compiler’s output to test and refine a guess.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Challenge sprint · 60 minutes ·
+Teams of 2 or 3</strong></p>
+<section><h2 class="section-heading" id="the-brief">The brief<a class="anchor" aria-label="anchor" href="#the-brief"></a>
+</h2>
+<hr class="half-width">
+<p>Sam again. “Language school is over. Time for the oral exam. I have
+eight snippets of compiled code. For each one, tell me the C it came
+from: not roughly, <em>exactly</em>.”</p>
+<p>Eight snippets, eight flags. Every flag goes on the scoreboard.</p>
+</section><section><h2 class="section-heading" id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>
+<strong>Flag format:</strong> <code>CYB307{...}</code>.</li>
+<li>
+<strong>Scoreboard:</strong> [CTFd address: ask your lecturer] (on
+the campus network). One account per team; pick a clean team name. The
+scoreboard is just for fun and is not graded.</li>
+<li>
+<strong>Where to work:</strong> inside the Week 3 workbench. The
+snippets are in <code>/workspace/week03/ctf</code>; write your guesses
+in <code>/workspace/week03-work</code>.</li>
+</ul>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">docker</span> exec <span class="at">-it</span> week03-workbench bash</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="bu">cd</span> /workspace/week03/ctf</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="fu">cat</span> README.txt</span></code></pre>
+</div>
+<ol style="list-style-type: decimal">
+<li>Read a snippet, for example <code>cat mystery1.s</code>. The top
+lines give the function’s C signature and how it was compiled.</li>
+<li>Write your guess: just the function, with that signature, in its own
+file, for example <code>/workspace/week03-work/guess1.c</code>. Use
+<code>nano</code>, or any editor on your laptop (the
+<code>workspace</code> folder of the repository is the same
+folder).</li>
+<li>Look at your own C as assembly with <code>asm-view</code>, using the
+same <code>-O</code> level as the snippet (add <code>--arm</code> for
+the ARM one).</li>
+<li>Check it with
+<code>guess-check 1 /workspace/week03-work/guess1.c</code>.</li>
+</ol>
+<p><strong>MATCH</strong> means your C compiles to exactly the same
+instructions: <code>guess-check</code> prints your flag.
+<strong>DIFF</strong> shows the snippet and your code side by side, with
+a <code>*</code> on every line that differs. Change your C and try
+again.</p>
+</section><section><h2 class="section-heading" id="the-snippets">The snippets<a class="anchor" aria-label="anchor" href="#the-snippets"></a>
+</h2>
+<hr class="half-width">
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="14%">
+<col width="23%">
+<col width="46%">
+</colgroup>
+<thead><tr>
+<th>Snippet</th>
+<th>Points</th>
+<th>Compiled as</th>
+<th>Intel from the case team</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>mystery1.s</code></td>
+<td>100</td>
+<td>x86-64, <code>-O0</code>
+</td>
+<td>“Some arithmetic. Watch the <code>lea</code>.”</td>
+</tr>
+<tr>
+<td><code>mystery2.s</code></td>
+<td>100</td>
+<td>x86-64, <code>-O0</code>
+</td>
+<td>“One decision.”</td>
+</tr>
+<tr>
+<td><code>mystery3.s</code></td>
+<td>100</td>
+<td>x86-64, <code>-O0</code>
+</td>
+<td>“Goes round and round.”</td>
+</tr>
+<tr>
+<td><code>mystery4.s</code></td>
+<td>200</td>
+<td>x86-64, <code>-O0</code>
+</td>
+<td>“Walks along some text.”</td>
+</tr>
+<tr>
+<td><code>mystery5.s</code></td>
+<td>200</td>
+<td>x86-64, <code>-O0</code>
+</td>
+<td>“Sorts marks into bands.”</td>
+</tr>
+<tr>
+<td><code>mystery6.s</code></td>
+<td>200</td>
+<td>x86-64, <code>-O2</code>
+</td>
+<td>“Short, but the optimiser has been at it.”</td>
+</tr>
+<tr>
+<td><code>mystery7.s</code></td>
+<td>300</td>
+<td>x86-64, <code>-O2</code>
+</td>
+<td>“Mixes a run of bytes into one number.”</td>
+</tr>
+<tr>
+<td><code>mystery8.s</code></td>
+<td>300</td>
+<td>ARM64, <code>-O1</code>
+</td>
+<td>“Not even x86.”</td>
+</tr>
+</tbody>
+</table></section><section><h2 class="section-heading" id="tips-for-an-exact-match">Tips for an exact match<a class="anchor" aria-label="anchor" href="#tips-for-an-exact-match"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>Get the types right first: <code>int</code> or
+<code>unsigned</code>, pointer or not. They change the
+instructions.</li>
+<li>At <code>-O0</code>, local variables get memory slots in the order
+the compiler meets them. If your slots are swapped (<code>[rbp-4]</code>
+against <code>[rbp-8]</code>), swap your declarations.</li>
+<li>
+<code>if</code> and <code>?:</code>, or <code>for</code> and
+<code>while</code>, can give slightly different code. If the shape is
+right but a few lines differ, try writing the same idea another
+way.</li>
+<li>At <code>-O2</code> the compiler rewrites your arithmetic. Write it
+plainly and let it optimise: think about what <code>lea</code>,
+<code>sar</code> and <code>shr</code> are computing, then write that in
+C.</li>
+</ul></section><section><h2 class="section-heading" id="rules-of-engagement">Rules of engagement<a class="anchor" aria-label="anchor" href="#rules-of-engagement"></a>
+</h2>
+<hr class="half-width">
+<ol style="list-style-type: decimal">
+<li>Work only on the eight Week 3 snippets, inside your own lab.</li>
+<li>Any honest method counts: reading, testing ideas in
+<code>asm-view</code>, Compiler Explorer with your own code. Write down
+how you got each one.</li>
+<li>Do not attack the scoreboard and do not share flags with other
+teams. Explaining a technique is fine; handing over C or flags is
+not.</li>
+</ol></section><section><h2 class="section-heading" id="your-teams-log">Your team’s log<a class="anchor" aria-label="anchor" href="#your-teams-log"></a>
+</h2>
+<hr class="half-width">
+<div id="the-c-for-mystery1-and-mystery2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="the-c-for-mystery1-and-mystery2" class="callout-inner">
+<h3 class="callout-title">The C for mystery1 and mystery2</h3>
+<div class="callout-content">
+<p>and the flags:</p>
+</div>
+</div>
+</div>
+<div id="the-c-for-mystery3" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="the-c-for-mystery3" class="callout-inner">
+<h3 class="callout-title">The C for mystery3</h3>
+<div class="callout-content">
+<p>mystery4 and mystery5, and the flags:</p>
+</div>
+</div>
+</div>
+<div id="the-c-for-mystery6-and-mystery7" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="the-c-for-mystery6-and-mystery7" class="callout-inner">
+<h3 class="callout-title">The C for mystery6 and mystery7</h3>
+<div class="callout-content">
+<p>and what each <code>-O2</code> trick computes:</p>
+</div>
+</div>
+</div>
+<div id="the-c-for-mystery8" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="the-c-for-mystery8" class="callout-inner">
+<h3 class="callout-title">The C for mystery8</h3>
+<div class="callout-content">
+<p>and which ARM instruction did the work of an <code>if</code>:</p>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="field-note-tie-breaker">Field note (tie-breaker)<a class="anchor" aria-label="anchor" href="#field-note-tie-breaker"></a>
+</h2>
+<hr class="half-width">
+<p>Ties on the scoreboard are broken by field notes. In 3 to 5
+sentences, explain how you cracked your hardest snippet: what you
+recognised first, which guess was closest but wrong, and what the final
+DIFF told you. Show your tutor before the debrief.</p>
+<div id="field-note" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="field-note" class="callout-inner">
+<h3 class="callout-title">Field note</h3>
+<div class="callout-content">
+<p>Field note:</p>
+</div>
+</div>
+</div>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>Types first, then control flow, then the exact arithmetic.</li>
+<li>A DIFF is information: read the starred lines.</li>
+<li>Write down how you cracked each snippet, not just the flag.</li>
+<li>Never share flags or C answers; helping someone understand a
+technique is fine.</li>
 </ul>
 </div>
 </div>

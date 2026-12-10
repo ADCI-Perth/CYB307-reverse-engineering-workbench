@@ -310,6 +310,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush8">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading8">
+        <a href="week-03.html">7. Week 3: Case File 03 - Learn the language</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush9">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading9">
+        <a href="week-03-ctf.html">8. Week 3 CTF: Guess the C</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -451,6 +475,31 @@ compressed data usually has a signature.</li>
 <li>Write down offsets and steps, not just the flag.</li>
 <li>Never share flags; helping someone understand a technique is
 fine.</li>
+</ul></section><section id="week-03"><h2 class="section-heading"><a href="week-03.html">Week 3: Case File 03 - Learn the language</a></h2>
+<hr class="half-width">
+<ul>
+<li>Arguments arrive in <code>edi</code>, <code>esi</code>,
+<code>edx</code>, <code>ecx</code> (64-bit: <code>rdi</code>,
+<code>rsi</code>, …); the answer leaves in <code>eax</code>.</li>
+<li>
+<code>cmp</code> sets flags; the next jump reads them. An
+<code>if</code> becomes a jump that skips the body, so the test is
+inverted.</li>
+<li>A backward jump is a loop; the test usually sits at the bottom.</li>
+<li>
+<code>-O2</code> code is shorter and stranger: calls vanish
+(inlining), sums are done in advance (constant folding).</li>
+<li>A program is bytes; objdump turns them back into instructions.</li>
+<li>ARM uses different registers (<code>w0</code>, <code>w1</code>) and
+instructions, but the same ideas.</li>
+</ul></section><section id="week-03-ctf"><h2 class="section-heading"><a href="week-03-ctf.html">Week 3 CTF: Guess the C</a></h2>
+<hr class="half-width">
+<ul>
+<li>Types first, then control flow, then the exact arithmetic.</li>
+<li>A DIFF is information: read the starred lines.</li>
+<li>Write down how you cracked each snippet, not just the flag.</li>
+<li>Never share flags or C answers; helping someone understand a
+technique is fine.</li>
 </ul></section>
 </div>
     </main>
