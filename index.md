@@ -27,7 +27,7 @@ More weeks are added as the unit runs.
 
 ## Prerequisites
 
-- A laptop with Docker Desktop and at least 4 GB of memory for Docker (5.5 to 6 GB recommended).
+- A laptop with Docker Desktop and at least 4 GB of memory for Docker (5 GB recommended).
 - The lab files from [reverse-engineering-docker-labs](https://github.com/ADCI-Perth/reverse-engineering-docker-labs), set up by following the [Setup](learners/setup.md) page.
 - Only analyse the programs supplied for the labs. Reverse engineering someone else's software needs the owner's permission and a legitimate purpose.
 
