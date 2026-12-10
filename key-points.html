@@ -334,6 +334,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush10">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading10">
+        <a href="week-04.html">9. Week 4: Case File 04 - Vault 307</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush11">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading11">
+        <a href="week-04-ctf.html">10. Week 4 CTF: Vault 307</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -500,6 +524,35 @@ instructions, but the same ideas.</li>
 <li>Write down how you cracked each snippet, not just the flag.</li>
 <li>Never share flags or C answers; helping someone understand a
 technique is fine.</li>
+</ul></section><section id="week-04"><h2 class="section-heading"><a href="week-04.html">Week 4: Case File 04 - Vault 307</a></h2>
+<hr class="half-width">
+<ul>
+<li>Six arguments travel in <code>rdi</code>, <code>rsi</code>,
+<code>rdx</code>, <code>rcx</code>, <code>r8</code>, <code>r9</code>;
+the rest go on the stack. The answer comes back in
+<code>rax</code>.</li>
+<li>
+<code>call</code> pushes the return address; <code>ret</code> pops
+it into <code>rip</code>.</li>
+<li>In a frame, <code>[rbp+8]</code> is the return address,
+<code>[rbp+16]</code> the first stack argument, and locals sit below
+<code>rbp</code>.</li>
+<li>
+<code>re-debug</code> starts the program stopped:
+<code>break</code>, then <code>continue</code>, then read with
+<code>x</code>, <code>print</code> and <code>bt</code>.</li>
+<li>A pointer is an address. <code>x/s</code> follows it to the
+string.</li>
+</ul></section><section id="week-04-ctf"><h2 class="section-heading"><a href="week-04-ctf.html">Week 4 CTF: Vault 307</a></h2>
+<hr class="half-width">
+<ul>
+<li>Every check ends in a compare. Stop just before it and read both
+sides.</li>
+<li>Let the program do the work: <code>finish</code> out of a helper, or
+have gdb call it.</li>
+<li>An alarm is information: write down what the check rejected.</li>
+<li>Never share flags or answers; explaining a debugger command is
+fine.</li>
 </ul></section>
 </div>
     </main>

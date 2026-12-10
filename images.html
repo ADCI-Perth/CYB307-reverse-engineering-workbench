@@ -334,6 +334,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush10">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading10">
+        <a href="week-04.html">9. Week 4: Case File 04 - Vault 307</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush11">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading11">
+        <a href="week-04-ctf.html">10. Week 4 CTF: Vault 307</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -489,6 +513,15 @@ colour-matched: the test lines (mov, cmp, jle) in orange, the return-a
 lines in green, and the return-b lines starting at label L1 in
 blue</div>
 </figure><hr></section><section id="week-03-ctf"><h2 class="section-heading"><a href="week-03-ctf.html">Week 3 CTF: Guess the C</a></h2>
+<hr class="half-width"></section><section id="week-04"><h2 class="section-heading"><a href="week-04.html">Week 4: Case File 04 - Vault 307</a></h2>
+<hr class="half-width">
+<h3 id="week-04-figure-1">Figure 1</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Five stacked boxes, higher addresses at the top. From the top: main's locals; rbp+16 holds 7, the 7th argument, pushed by main; rbp+8 holds 0x40127c, the return address, pushed by call; rbp+0 holds main's saved rbp, with an arrow marking rbp and rsp; below rbp, weigh's copies of a to f.’</p>
+<figure><img src="fig/stack-frame.png" alt="Five stacked boxes, higher addresses at the top. From the top: main's locals; rbp+16 holds 7, the 7th argument, pushed by main; rbp+8 holds 0x40127c, the return address, pushed by call; rbp+0 holds main's saved rbp, with an arrow marking rbp and rsp; below rbp, weigh's copies of a to f." class="figure mx-auto d-block"><div class="figcaption">The frame of weigh(1, 2, 3, 4, 5, 6, 7) at the
+breakpoint: the saved rbp at rbp+0, the return address into main at
+rbp+8, and the seventh argument at rbp+16. weigh calls nothing, so rsp
+has not moved below rbp.</div>
+</figure><hr></section><section id="week-04-ctf"><h2 class="section-heading"><a href="week-04-ctf.html">Week 4 CTF: Vault 307</a></h2>
 <hr class="half-width"></section>
 </div>
     </main>
