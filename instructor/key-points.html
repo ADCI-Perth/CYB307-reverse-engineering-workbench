@@ -358,6 +358,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush12">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading12">
+        <a href="week-05.html">11. Week 5: Case File 05 - Cheat codes</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush13">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading13">
+        <a href="week-05-ctf.html">12. Week 5 CTF: Cheat codes</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -553,6 +577,28 @@ have gdb call it.</li>
 <li>An alarm is information: write down what the check rejected.</li>
 <li>Never share flags or answers; explaining a debugger command is
 fine.</li>
+</ul></section><section id="week-05"><h2 class="section-heading"><a href="week-05.html">Week 5: Case File 05 - Cheat codes</a></h2>
+<hr class="half-width">
+<ul>
+<li>A backward conditional jump is a loop. <code>cmp</code>,
+<code>ja</code>, then <code>jmp</code> through a table is a switch.</li>
+<li>Small fixed offsets from one pointer are struct fields.</li>
+<li>Obfuscation slows people and scanners down; a decompiler can
+sometimes undo it, but not always.</li>
+<li>A patch must fit in the bytes it replaces:
+<code>74</code>/<code>75</code>/<code>eb</code> for short jumps,
+<code>90</code> for nop.</li>
+<li>Always patch a copy, and show the bytes before and after.</li>
+</ul></section><section id="week-05-ctf"><h2 class="section-heading"><a href="week-05-ctf.html">Week 5 CTF: Cheat codes</a></h2>
+<hr class="half-width">
+<ul>
+<li>Find the decision, then change the smallest thing that flips
+it.</li>
+<li>The decompiler is a guess: when it disagrees with the listing, the
+listing wins.</li>
+<li>Encoded strings must be decoded before use, so the program can
+decode them for you.</li>
+<li>Never share flags or patch bytes; explaining a tool is fine.</li>
 </ul></section>
 </div>
     </main>

@@ -358,6 +358,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush12">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading12">
+        <a href="week-05.html">11. Week 5: Case File 05 - Cheat codes</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush13">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading13">
+        <a href="week-05-ctf.html">12. Week 5 CTF: Cheat codes</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -522,6 +546,15 @@ breakpoint: the saved rbp at rbp+0, the return address into main at
 rbp+8, and the seventh argument at rbp+16. weigh calls nothing, so rsp
 has not moved below rbp.</div>
 </figure><hr></section><section id="week-04-ctf"><h2 class="section-heading"><a href="week-04-ctf.html">Week 4 CTF: Vault 307</a></h2>
+<hr class="half-width"></section><section id="week-05"><h2 class="section-heading"><a href="week-05.html">Week 5: Case File 05 - Cheat codes</a></h2>
+<hr class="half-width">
+<h3 id="week-05-figure-1">Figure 1</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Three columns. Left: rank_name's code, cmp with 5, ja to the default case, mov rax from the table at rax times 8 plus 0x402040, jmp rax. Middle: six table rows from 0x402040 to 0x402068, each pointing to rank_name plus 26, 33, 40, 47, 54 and 61; row 3 is highlighted. Right: six cases, each loading one string address: cadet, pilot, courier, captain (highlighted), commander, admiral.’</p>
+<figure><img src="../fig/jump-table.png" alt="Three columns. Left: rank_name's code, cmp with 5, ja to the default case, mov rax from the table at rax times 8 plus 0x402040, jmp rax. Middle: six table rows from 0x402040 to 0x402068, each pointing to rank_name plus 26, 33, 40, 47, 54 and 61; row 3 is highlighted. Right: six cases, each loading one string address: cadet, pilot, courier, captain (highlighted), commander, admiral." class="figure mx-auto d-block"><div class="figcaption">rank_name’s jump table, with the real addresses
+from patterns. One bounds check, then the rank picks one of six
+addresses from the table at 0x402040, and an indirect jmp goes to that
+case.</div>
+</figure><hr></section><section id="week-05-ctf"><h2 class="section-heading"><a href="week-05-ctf.html">Week 5 CTF: Cheat codes</a></h2>
 <hr class="half-width"></section>
 </div>
     </main>
