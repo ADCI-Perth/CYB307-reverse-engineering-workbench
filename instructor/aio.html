@@ -430,6 +430,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush18">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading18">
+        <a href="week-08.html">17. Week 8: Case File 08 - Containment breach</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush19">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading19">
+        <a href="week-08-ctf.html">18. Week 8 CTF: Containment breach</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -939,7 +963,7 @@ that tell you about how the vault programs will run on your machine?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>Windows laptops and Intel Macs show <code>mode=native</code>: the
 x86-64 vaults run directly on your CPU. Apple-silicon Macs show
@@ -979,7 +1003,7 @@ vaults built for, and are they statically or dynamically linked?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>The vaults are built for <strong>x86-64</strong> (64-bit Intel/AMD)
 and are <strong>dynamically linked</strong>: <code>file</code> names the
@@ -1011,7 +1035,7 @@ one out? What do you think “stripped” takes away from an analyst?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p><code>vault_gold</code> is the odd one out: it is “not stripped”.
 Stripping removes the symbol table, which holds the names of functions
@@ -1058,7 +1082,7 @@ lines around it?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <p>The password is the only line that looks like a human-chosen
 <strong>word pair</strong>. The lines around it are library names, the
@@ -1089,7 +1113,7 @@ constant strings are stored (the <code>.rodata</code> section).</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
 <div class="accordion-body">
 <p>The vault prints an evidence code in the format
 <code>CYB307{...}</code> when you type the right password. Copy it
@@ -1116,7 +1140,7 @@ without ever running the program?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
 <div class="accordion-body">
 <p>The password is stored in the file as plain readable bytes (a string
 constant), so any tool that reads the file can see it. The program never
@@ -1154,7 +1178,7 @@ password in disguise?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
 <div class="accordion-body">
 <p>No, the password does not appear as a readable line this time. The
 suspicious line is a short run of printable “gibberish” sitting next to
@@ -1226,7 +1250,7 @@ have a made-up name instead of <code>main</code>?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
 <div class="accordion-body">
 <p><code>FUN_004011d5</code>. The binary is stripped, so Ghidra has no
 name for the function and makes one up from its address. Another way to
@@ -1260,7 +1284,7 @@ and with which key (in hex)?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
 <div class="accordion-body">
 <p>The loop body is:</p>
 <pre class="text"><code>local_a7[local_10] = (&amp;DAT_00402010)[local_10] ^ 0x5d;</code></pre>
@@ -1290,7 +1314,7 @@ bytes from, and how many bytes does the loop process?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
 <div class="accordion-body">
 <p>The encoded bytes are read from <code>DAT_00402010</code>. The loop
 runs <code>0xf</code> = <strong>15</strong> times: 14 password
@@ -1321,7 +1345,7 @@ compare, and which of them is the decoded password?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
 <div class="accordion-body">
 <p><code>strcmp(local_98, local_a7)</code>. <code>local_98</code> is
 your input (read by <code>fgets</code>); <code>local_a7</code> is the
@@ -1425,7 +1449,7 @@ which holds the real password?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
 <div class="accordion-body">
 <p>The last two lines look like this (the first address differs between
 laptops):</p>
@@ -1462,7 +1486,7 @@ dynamic way would work.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
 <div class="accordion-body">
 <p><code>strings</code> was <strong>static</strong> analysis: you
 examined the file without running it. The debugger was
@@ -1514,7 +1538,7 @@ is missing: the owner’s permission, a legitimate purpose, or both?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
 <div class="accordion-body">
 <p>There is no single right answer: what matters is your reasoning.
 Scenario 2 is the clearest “not okay”: the tool belongs to the employer,
@@ -1545,7 +1569,7 @@ offence laws?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
   <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
 </button>
-<div id="collapseSolution15" class="accordion-collapse collapse" aria-labelledby="headingSolution15" data-bs-parent="#accordionSolution15">
+<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
 <div class="accordion-body">
 <p>Australia’s computer offence laws (Part 10.7 of the <em>Criminal Code
 Act 1995</em>) are about <strong>unauthorised</strong> access to, or
@@ -7179,7 +7203,7 @@ reasons an analyst looks at a file statically before anyone runs it.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p><code>-rw-r--r--</code>: the owner (root) can read and write it, and
 everyone else can only read it. Nobody can run it: there is no
@@ -7229,7 +7253,7 @@ only for matching older reports?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>Your own values go on the card (they differ between builds, so there
 is no single right value). SHA-256 is the ID because it is long (256
@@ -7260,7 +7284,7 @@ format, CPU, how it is linked, and whether it is stripped? Why is
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p><code>ELF 64-bit LSB executable, x86-64 ... dynamically linked ... not stripped</code>:
 a Linux program (ELF), 64-bit, for x86-64 processors, little-endian.
@@ -7302,7 +7326,7 @@ you (and what does it not tell you)?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <p>Search for the <strong>SHA-256</strong> instead, without uploading
 the file. An upload shares the client’s file with every subscriber to
@@ -7347,7 +7371,7 @@ sends to its server? Which of these would you put on the card as
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <ul>
 <li>URL:
@@ -7399,7 +7423,7 @@ might the <code>H</code> be?)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
 <div class="accordion-body">
 <p>The path is built on the stack by instructions, not stored as one
 string. At <code>-O0</code> the compiler writes 8 characters at a time
@@ -7449,7 +7473,7 @@ each how you found it.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
 <div class="accordion-body">
 <ul>
 <li>
@@ -7488,7 +7512,7 @@ less?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
 <div class="accordion-body">
 <p>Possible reasons: the author wanted to hide that a second server
 exists (from quick scans, from users, or from security products that
@@ -7535,7 +7559,7 @@ What does that suggest it actually does with the network?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
 <div class="accordion-body">
 <ul>
 <li>
@@ -7588,7 +7612,7 @@ strings: does <code>updater</code> look packed?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
 <div class="accordion-body">
 <p><code>.text</code> starts at <code>0x401110</code>,
 <code>.rodata</code> at <code>0x402000</code>, <code>.data</code> at
@@ -7636,7 +7660,7 @@ report, and what does it mean in plain words?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
 <div class="accordion-body">
 <table class="table">
 <colgroup>
@@ -7706,7 +7730,7 @@ to a server” on the card?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
 <div class="accordion-body">
 <p><code>0x4013B0</code>. Before writing “connects to a server”, check
 in Ghidra that the code at that address really calls
@@ -7748,7 +7772,7 @@ to</strong>)?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
 <div class="accordion-body">
 <p><code>0x4013b0</code> is inside <code>server_reachable</code>. It
 calls <code>getaddrinfo</code> (look up the host name it was given, on
@@ -7797,7 +7821,7 @@ the <code>jbe</code> after it)?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
 <div class="accordion-body">
 <p>Each time round, it reads one byte from <code>0x4020a0</code> plus
 the counter (<code>licence_enc</code>, in <code>.rodata</code>), XORs it
@@ -7842,7 +7866,7 @@ loop and doing it yourself?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
   <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
 </button>
-<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
+<div id="collapseSolution15" class="accordion-collapse collapse" aria-labelledby="headingSolution15" data-bs-parent="#accordionSolution15">
 <div class="accordion-body">
 <p><code>licence.sysupdate.invalid</code>, the same as FLOSS’s decoded
 string. Doing it yourself turns “a tool said so” into evidence: you can
@@ -7882,7 +7906,7 @@ not tell you, that you would check by running it safely next week.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution16" aria-expanded="false" aria-controls="collapseSolution16">
   <h4 class="accordion-header" id="headingSolution16"> Show me the solution </h4>
 </button>
-<div id="collapseSolution16" class="accordion-collapse collapse" data-bs-parent="#accordionSolution16" aria-labelledby="headingSolution16">
+<div id="collapseSolution16" class="accordion-collapse collapse" aria-labelledby="headingSolution16" data-bs-parent="#accordionSolution16">
 <div class="accordion-body">
 <p>Example: “<code>updater</code> looks like a small update helper. It
 works out which Linux it is running on, then checks whether it can
@@ -9457,6 +9481,1414 @@ Show your tutor before the debrief.</p>
 <li>Three records of one run: the trace, the capture and the fake
 internet’s log.</li>
 <li>Some values never go on the wire: read them from memory.</li>
+<li>Never share flags or answers; explaining a tool is fine.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-08"><p>Content from <a href="week-08.html">Week 8: Case File 08 - Containment breach</a></p>
+<hr>
+<p>Last updated on 2026-12-15 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-08.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 55 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>How do I receive, store and hand over a sample so that nobody runs
+it by accident?</li>
+<li>How do I prove the file I analysed is the file I was given?</li>
+<li>Where is it safe to run a sample, and what can a bad container setup
+expose?</li>
+<li>How do I read a macro document without opening it?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Classify malware by type, delivery and family.</li>
+<li>Hash a sample and record it in a chain-of-custody log.</li>
+<li>Defuse and store a sample with chmod -x and an encrypted archive,
+and verify the round trip.</li>
+<li>Compare virtual machines, containers and sandbox services, including
+what each does not protect.</li>
+<li>Audit a Docker Compose file for settings that break
+containment.</li>
+<li>Read a macro document’s code and keywords with oleid and
+olevba.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Guided lab · 50 minutes · Work
+in pairs, write your own notes</strong></p>
+<section><h2 class="section-heading" id="fix-how-we-handle-it">Fix how we handle it<a class="anchor" aria-label="anchor" href="#fix-how-we-handle-it"></a>
+</h2>
+<hr class="half-width">
+<p>Sam has two emails from the client open.</p>
+<blockquote>
+<p>GhostBeacon got in through an emailed “invoice”. And the contractor
+who built their “malware sandbox” in Docker has left them the most
+dangerous machine on their network. Before we analyse anything else, we
+fix how we handle it. Every sample gets a hash, a custody log and a
+locked box. Then we audit that sandbox, and we read the invoice without
+opening it.</p>
+</blockquote>
+<p>Weeks 6 and 7 analysed GhostBeacon. This week is about everything
+<strong>around</strong> the analysis: how a sample arrives, how you
+prove it has not changed, how you store it so nobody runs it by
+accident, and where it is allowed to run. Nothing is run or debugged
+today. You will:</p>
+<ul>
+<li>sort malware into types, and place GhostBeacon and the invoice</li>
+<li>receive a sample: hash it, check its type, and write it into a
+<strong>chain-of-custody</strong> log</li>
+<li>defuse it and store it in an encrypted box, then prove nothing
+changed</li>
+<li>compare virtual machines, containers and sandbox services,
+honestly</li>
+<li>read a Docker Compose file the way an auditor does</li>
+<li>read a macro document with <code>oleid</code> and
+<code>olevba</code>, without ever opening it</li>
+</ul>
+<table class="table">
+<thead><tr>
+<th>Part</th>
+<th>What you do</th>
+<th>Time</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Start</td>
+<td>4 min</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Malware types</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Receive a sample</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Defuse and store</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Where samples run</td>
+<td>5 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Read a Compose file</td>
+<td>7 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Macro documents</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Assessment 2</td>
+<td>3 min</td>
+</tr>
+</tbody>
+</table></section><section><h2 class="section-heading" id="part-0-start-4-min">Part 0: Start (4 min)<a class="anchor" aria-label="anchor" href="#part-0-start-4-min"></a>
+</h2>
+<hr class="half-width">
+<p>Week 8 runs one small container, the workbench (about 1 GB of
+memory), on an internal network with no route out. There is no fake
+internet, no Ghidra and no debugger this week. Stop any other week
+first.</p>
+<p><strong>Windows (PowerShell, in the repository folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">POWERSHELL<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode powershell" tabindex="0"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="op">.</span>\re<span class="op">.</span><span class="fu">ps1</span> stop-all</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="op">.</span>\re<span class="op">.</span><span class="fu">ps1</span> run-week <span class="dv">8</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a>docker exec <span class="op">-</span>it week08-workbench bash</span></code></pre>
+</div>
+<p><strong>Mac or Linux (terminal, in the repository
+folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">make</span> run-week8</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="ex">docker</span> exec <span class="at">-it</span> week08-workbench bash</span></code></pre>
+</div>
+<p>Inside the workbench, make a folder for your own files and work
+there:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /workspace/week08-work</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="bu">cd</span> /workspace/week08-work</span></code></pre>
+</div>
+<p>The files are in <code>/workspace/week08</code> (read-only):
+<code>lesson/</code> for this worksheet, <code>ctf/</code> for the
+sprint, and <code>tools/</code> (<code>compose-check</code>,
+<code>audit-check</code>, <code>macro-check</code>, already on your
+PATH). Week 7’s lab file is there too, read-only, at
+<code>/workspace/week08-examples/week07-compose.yaml</code>.</p>
+<p>Two rules for the whole week:</p>
+<ul>
+<li>
+<strong>Never run</strong>
+<code>case08/docker-compose.unsafe.yaml</code> (the sprint file). It is
+evidence. Read it.</li>
+<li>
+<strong>Never open</strong> a <code>.docm</code> file in Word or
+LibreOffice. Read macros with <code>olevba</code>.</li>
+</ul>
+<div id="q1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q1" class="callout-inner">
+<h3 class="callout-title">Q1</h3>
+<div class="callout-content">
+<p>Last week’s workbench had the <code>SYS_PTRACE</code> permission and
+a fake internet next to it. This week’s has neither. Why does a week
+where nothing runs need fewer permissions? Give the general rule in one
+sentence (hint: “least privilege”).</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<p>The workbench needed <code>SYS_PTRACE</code> last week because
+<code>re-trace</code> (strace) and <code>re-debug</code> (gdb) attach to
+a running program, and the fake internet was there because the sample
+was going to run and look for its server. This week nothing runs or is
+debugged: we only read files, so neither is needed, and anything not
+needed is one less thing that can go wrong. The rule is <strong>least
+privilege</strong>: give a container (or a person, or a program) only
+the powers its job needs, and nothing “just in case”.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-1-malware-types-5-min">Part 1: Malware types (5 min)<a class="anchor" aria-label="anchor" href="#part-1-malware-types-5-min"></a>
+</h2>
+<hr class="half-width">
+<p>Malware is sorted by what it <strong>does</strong>. The words
+overlap, and most real samples are several things at once.</p>
+<table class="table">
+<colgroup>
+<col width="30%">
+<col width="70%">
+</colgroup>
+<thead><tr>
+<th>Type</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Virus</td>
+<td>Infects other files; spreads when an infected file is run</td>
+</tr>
+<tr>
+<td>Worm</td>
+<td>Spreads itself over a network, with no user action</td>
+</tr>
+<tr>
+<td>Trojan</td>
+<td>Pretends to be something useful; does not spread by itself</td>
+</tr>
+<tr>
+<td>Backdoor / RAT</td>
+<td>Gives an attacker remote access or control (RAT: remote access
+trojan)</td>
+</tr>
+<tr>
+<td>Bot</td>
+<td>One of many infected machines that check in with a
+command-and-control (C2) server and take orders</td>
+</tr>
+<tr>
+<td>Ransomware</td>
+<td>Encrypts or steals data and demands payment</td>
+</tr>
+<tr>
+<td>Dropper / downloader</td>
+<td>Saves or fetches a second program (the payload) and starts it</td>
+</tr>
+<tr>
+<td>Rootkit</td>
+<td>Hides itself and other malware from the system and its tools</td>
+</tr>
+</tbody>
+</table>
+<p>Three separate questions: the <strong>type</strong> (what it does),
+the <strong>delivery</strong> (how it arrived, for example an email
+attachment), and the <strong>family</strong> (the name analysts give
+related samples, such as Mirai or WannaCry).</p>
+<div id="q2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q2" class="callout-inner">
+<h3 class="callout-title">Q2</h3>
+<div class="callout-content">
+<p>Use what you found in Weeks 6 and 7. Which types fit GhostBeacon, and
+why? Which do not fit, and why not?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div class="accordion-body">
+<p>GhostBeacon is a <strong>backdoor</strong> that behaves like a
+<strong>bot</strong>: it checks in with a C2 server, sends the machine’s
+name and a campaign code, and reads orders from the reply (Week 7’s
+<code>sleep=</code> and <code>order=</code> lines). It also disguises
+itself (<code>kworker/0:1</code>) and plans persistence, which is
+trojan-like behaviour: it pretends to be something normal. It is not a
+<strong>virus</strong> (it does not infect other files) and not a
+<strong>worm</strong> (it has no code to spread to other machines). It
+is not ransomware: it does not encrypt anything. And as a training
+sample, it never actually installs itself.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="q3" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q3" class="callout-inner">
+<h3 class="callout-title">Q3</h3>
+<div class="callout-content">
+<p>The client says GhostBeacon arrived in an emailed “invoice” that “did
+something” when it was opened. Without reading it yet: what type would
+the invoice itself be, and what is its delivery method? Why is it useful
+to keep type, delivery and family apart in a report?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution3" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
+  <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
+</button>
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div class="accordion-body">
+<p>The invoice would be a <strong>dropper or downloader</strong>: its
+job is to get the next program (GhostBeacon) onto the machine. Its
+<strong>delivery</strong> method is an email attachment: a macro
+document that runs code when it is opened. Keeping the three apart makes
+a report clear and useful: “type” tells the reader what the program
+does, “delivery” tells them what to block (macro attachments, for
+example), and “family” lets them find other analysts’ reports. One
+sample can be several types, and the same family can arrive in different
+ways.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-2-receive-a-sample-8-min">Part 2: Receive a sample (8 min)<a class="anchor" aria-label="anchor" href="#part-2-receive-a-sample-8-min"></a>
+</h2>
+<hr class="half-width">
+<p>The client’s admin copied GhostBeacon off the server and sent it to
+us. It is in <code>lesson/incoming/</code>, exactly as it arrived.
+First, look before you touch:</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">ls</span> <span class="at">-l</span> /workspace/week08/lesson/incoming/</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="fu">sha256sum</span> /workspace/week08/lesson/incoming/ghostbeacon-v1</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1" aria-label="code-block-4-3"></a><span class="fu">file</span> /workspace/week08/lesson/incoming/ghostbeacon-v1</span></code></pre>
+</div>
+<figure><img src="../fig/safe-handling.png" alt="Seven boxes joined by arrows, left to right: 1 Receive (incoming/: as it arrived, do not run it, do not open it), 2 Hash (sha256sum: its ID, check it again after every move), 3 Log custody (custody-log.csv: who, when, from where, what changed), 4 Defuse (chmod -x: not executable, a speed bump, not a lock), 5 Encrypt and store (tar and openssl enc, password infected: stops accidents, not a secret), 6 Analyse in an isolated lab (highlighted; internal: true and a fake internet: no route out, never bridged, NAT or host), 7 Report (hashes, IOCs and the custody log: what you found and how you kept it safe). A bar underneath says the custody log has one line for every step that touches the sample, and the hash must match at every step. A red note says: nothing runs outside the isolated lab; never on your own machine, never on a bridged, NAT or host network, and never open a document in Office." class="figure mx-auto d-block"><div class="figcaption">The safe-handling path. Every sample takes the
+same steps in the same order, and the custody log and the hash follow it
+all the way. Nothing runs outside the isolated lab.</div>
+</figure><div id="q4" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q4" class="callout-inner">
+<h3 class="callout-title">Q4</h3>
+<div class="callout-content">
+<p>Look at the permissions at the start of the <code>ls -l</code> line.
+What do the three <code>x</code> letters mean, and why is that a problem
+for a sample sitting in an analyst’s folder? What does <code>file</code>
+say it is? Write down the SHA-256 hash: you will need it in Part 3. If
+your Week 6 card has the sample’s hash, compare: is this the same
+file?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution4" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
+  <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
+</button>
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div class="accordion-body">
+<p><code>-rwxr-xr-x</code>: the three <code>x</code> letters mean the
+owner, the group and everyone else may all <strong>run</strong> the
+file. A sample that arrives executable can be started by a double-click,
+a mistyped command or a script that runs everything in a folder.
+<code>file</code> says it is an
+<code>ELF 64-bit LSB executable, x86-64</code>, dynamically linked and
+stripped: a Linux program. Your hash is a 64-character hex string: copy
+it exactly. It should match the hash of the GhostBeacon v1 file from
+Week 6 (same file, byte for byte), if you recorded it then.</p>
+</div>
+</div>
+</div>
+</div>
+<p>A <strong>chain of custody</strong> is a record of everything that
+happened to a piece of evidence: who had it, when, where it came from,
+what was done to it, and where it is now. For samples, the hash is what
+ties each line of the log to the same file. Copy the empty log into your
+folder and look at its columns:</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="fu">cp</span> /workspace/week08/lesson/custody-log.csv .</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="fu">cat</span> custody-log.csv</span></code></pre>
+</div>
+<p>Now add the first line. The first command saves the hash in a
+variable called <code>h</code>. The second writes one line: the time in
+UTC, the item, the hash, who sent it, who received it
+(<code>whoami</code> prints your user name in the workbench), what
+happened, and where it is now:</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="va">h</span><span class="op">=</span><span class="st">"</span><span class="va">$(</span><span class="fu">sha256sum</span> /workspace/week08/lesson/incoming/ghostbeacon-v1 <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-d</span><span class="st">' '</span> <span class="at">-f1</span><span class="va">)</span><span class="st">"</span></span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$(</span><span class="fu">date</span> <span class="at">-u</span> +%Y-%m-%dT%H:%M:%SZ<span class="va">)</span><span class="st">,ghostbeacon-v1,</span><span class="va">$h</span><span class="st">,client admin,</span><span class="va">$(</span><span class="fu">whoami</span><span class="va">)</span><span class="st">,received,incoming/"</span> <span class="op">&gt;&gt;</span> custody-log.csv</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1" aria-label="code-block-6-3"></a><span class="fu">cat</span> custody-log.csv</span></code></pre>
+</div>
+<div id="q5" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q5" class="callout-inner">
+<h3 class="callout-title">Q5</h3>
+<div class="callout-content">
+<p>Why do we hash a sample <strong>before</strong> we do anything else
+with it? Why does the log use UTC rather than Perth time? What does
+<code>received_by</code> say, and what would you write there in a real
+case?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution5" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
+  <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
+</button>
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div class="accordion-body">
+<p>The hash is the sample’s fingerprint. Taken first, it proves that
+everything you do later was done to the file as it arrived: if any later
+copy has a different hash, something changed it, and you know when. UTC
+is the same everywhere, so your log lines up with the client’s logs,
+other analysts’ logs and the times in captures, with no time-zone or
+daylight-saving mix-ups. In the workbench, <code>received_by</code> is
+<code>analyst</code> (the user name inside the container). In a real
+case you would write your own name or staff ID, so someone could ask you
+about it later.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="q6" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q6" class="callout-inner">
+<h3 class="callout-title">Q6</h3>
+<div class="callout-content">
+<p>A month from now, a lawyer asks: “How do you know the file you
+analysed is the file that was on our server?” Which columns of your log
+answer that, and what else would you need from the client’s side?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution6" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
+  <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
+</button>
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div class="accordion-body">
+<p>The <code>sha256</code> column ties every line to the same exact
+file, and <code>date_time_utc</code>, <code>received_from</code>,
+<code>received_by</code> and <code>stored_at</code> say who had it,
+when, and where it went next. Together they show an unbroken chain from
+the moment you received it. From the client’s side you need the other
+end: who copied it off the server, when, from which path, and the hash
+they took at the time (ideally before it was sent). If their hash
+matches yours, the file you analysed is the file that was on the
+server.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-3-defuse-and-store-10-min">Part 3: Defuse and store (10 min)<a class="anchor" aria-label="anchor" href="#part-3-defuse-and-store-10-min"></a>
+</h2>
+<hr class="half-width">
+<p>Take a working copy, and make it not executable:</p>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="fu">cp</span> /workspace/week08/lesson/incoming/ghostbeacon-v1 .</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="fu">chmod</span> <span class="at">-x</span> ghostbeacon-v1</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a><span class="fu">ls</span> <span class="at">-l</span> ghostbeacon-v1</span></code></pre>
+</div>
+<div id="q7" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q7" class="callout-inner">
+<h3 class="callout-title">Q7</h3>
+<div class="callout-content">
+<p>What changed in the permissions? <code>chmod -x</code> stops a
+double-click or a <code>./ghostbeacon-v1</code> by mistake. Name two
+ways a file could still be run or read by a program, even without the
+<code>x</code> bits. So is <code>chmod -x</code> a lock or a speed
+bump?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution7" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
+  <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
+</button>
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div class="accordion-body">
+<p><code>-rwxr-xr-x</code> became <code>-rw-r--r--</code>: nobody may
+run it now, but everyone may still read it. Ways it can still be run or
+read: a program can be started through the loader
+(<code>/lib64/ld-linux-x86-64.so.2 ./file</code>) or an emulator, which
+only need to read it; a script is run by its interpreter
+(<code>bash file</code>, <code>python3 file</code>), which ignores the
+<code>x</code> bit; anyone with permission can <code>chmod +x</code> it
+straight back; and a document is never “run” anyway, it is opened by
+Word, which only needs to read it. So <code>chmod -x</code> is a
+<strong>speed bump</strong>, not a lock. Stronger steps: an encrypted
+box, a read-only folder mounted with <code>noexec</code>, and only ever
+running samples inside the lab.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Now put it in a locked box: pack it with <code>tar</code>, then
+encrypt the package with <code>openssl enc</code> (AES-256, with
+<code>-pbkdf2</code> to turn the password into a key slowly, and a
+random salt). The password is <code>infected</code>. That is the
+industry habit: vendors and researchers swap samples in archives
+(usually 7-Zip or zip with AES) protected with the word
+<code>infected</code>. Everyone knows it. It is not there to keep a
+secret. Then delete the loose copies:</p>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="fu">tar</span> <span class="at">-czf</span> ghostbeacon-v1.tgz ghostbeacon-v1</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="ex">openssl</span> enc <span class="at">-aes-256-cbc</span> <span class="at">-pbkdf2</span> <span class="at">-salt</span> <span class="at">-in</span> ghostbeacon-v1.tgz <span class="at">-out</span> ghostbeacon-v1.tgz.enc <span class="at">-pass</span> pass:infected</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="fu">rm</span> ghostbeacon-v1 ghostbeacon-v1.tgz</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1" aria-label="code-block-8-4"></a><span class="fu">file</span> ghostbeacon-v1.tgz.enc</span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1" aria-label="code-block-8-5"></a><span class="fu">strings</span> <span class="at">-n</span> 8 ghostbeacon-v1.tgz.enc <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-c</span> kworker</span></code></pre>
+</div>
+<p>In Week 6, <code>strings</code> found the <code>kworker/0:1</code>
+disguise in GhostBeacon. The last command counts how many lines of the
+box still contain <code>kworker</code>.</p>
+<div id="q8" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q8" class="callout-inner">
+<h3 class="callout-title">Q8</h3>
+<div class="callout-content">
+<p>What does <code>file</code> say the box is, and how many
+<code>kworker</code> lines are left? If everyone knows the password,
+what does the box protect against? (Think about antivirus on the laptop,
+an email gateway, a backup tool, and a person who double-clicks.) Why do
+we not use ZipCrypto (the old zip password option) for this?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution8" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
+  <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
+</button>
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div class="accordion-body">
+<p><code>openssl enc'd data with salted password</code>, and
+<code>0</code> lines with <code>kworker</code>: nothing readable is
+left. The box protects against <strong>accidents</strong>, not people:
+antivirus on the laptop will not quarantine or delete your evidence, an
+email gateway or backup tool will not scan it and flag (or open) it,
+search tools will not index it, and nobody can double-click it. That is
+why the password can be a word everyone knows. ZipCrypto, the old zip
+password option, is a weak cipher with known attacks, and it leaves the
+file names inside the archive readable. If you want a real secret (for
+example a client’s private file), use AES-256 with a strong password you
+share separately. Vendors use 7-Zip or AES zip with
+<code>infected</code>; our lab image has <code>openssl</code> and
+<code>tar</code>, so we use those.</p>
+</div>
+</div>
+</div>
+</div>
+<p>A box is only useful if what comes out is what went in. Open it into
+a separate folder and check:</p>
+<div class="codewrapper sourceCode" id="cb9">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> check</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1" aria-label="code-block-9-2"></a><span class="ex">openssl</span> enc <span class="at">-d</span> <span class="at">-aes-256-cbc</span> <span class="at">-pbkdf2</span> <span class="at">-in</span> ghostbeacon-v1.tgz.enc <span class="at">-pass</span> pass:infected <span class="kw">|</span> <span class="fu">tar</span> <span class="at">-xzf</span> <span class="at">-</span> <span class="at">-C</span> check</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1" aria-label="code-block-9-3"></a><span class="fu">sha256sum</span> check/ghostbeacon-v1</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1" aria-label="code-block-9-4"></a><span class="fu">ls</span> <span class="at">-l</span> check/ghostbeacon-v1</span></code></pre>
+</div>
+<div id="q9" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q9" class="callout-inner">
+<h3 class="callout-title">Q9</h3>
+<div class="callout-content">
+<p>Compare the hash with the one in your log. Is it the same? Is the
+copy that came out executable, and why (what does <code>tar</code>
+keep)? If the hash were different, what would that tell you, and what
+would you do?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution9" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
+  <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
+</button>
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div class="accordion-body">
+<p>The hash is the same as the one in your log: the round trip changed
+nothing. The copy in <code>check/</code> is still
+<code>-rw-r--r--</code>, because <code>tar</code> stores each file’s
+permissions and gives them back when it unpacks, and we packed it after
+<code>chmod -x</code>. If the hash were different, the file you have is
+not the file you received: a copy went wrong, or someone (or something)
+changed it. Stop, do not analyse it, write it in the log, and go back to
+the last copy whose hash matches.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Log what you did. This line leaves <code>received_from</code> empty
+(nobody sent it this time) and records the new place:</p>
+<div class="codewrapper sourceCode" id="cb10">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="bu">echo</span> <span class="st">"</span><span class="va">$(</span><span class="fu">date</span> <span class="at">-u</span> +%Y-%m-%dT%H:%M:%SZ<span class="va">)</span><span class="st">,ghostbeacon-v1,</span><span class="va">$h</span><span class="st">,,</span><span class="va">$(</span><span class="fu">whoami</span><span class="va">)</span><span class="st">,chmod -x and encrypted,week08-work/ghostbeacon-v1.tgz.enc"</span> <span class="op">&gt;&gt;</span> custody-log.csv</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1" aria-label="code-block-10-2"></a><span class="fu">tail</span> <span class="at">-n</span> 1 custody-log.csv</span></code></pre>
+</div>
+<div id="q10" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q10" class="callout-inner">
+<h3 class="callout-title">Q10</h3>
+<div class="callout-content">
+<p>The hash in the new line is the hash of what? (Not the box.) Why log
+the hash of the sample rather than of the box? Name one more event that
+should get its own line before this case is closed.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution10" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
+  <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
+</button>
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div class="accordion-body">
+<p>It is the hash of the <strong>sample</strong>,
+<code>ghostbeacon-v1</code> itself: the same <code>$h</code> as the
+first line. The sample is the evidence; the box is only packaging. The
+box’s hash changes every time you encrypt (the salt is random), but the
+sample’s hash must never change, so that is the one that links every
+line. Other events that need a line: every time the box is opened for
+analysis, copied to another machine or handed to another analyst, the
+analysis itself, and the end of the case (sample deleted or archived,
+and by whom).</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-4-where-samples-run-5-min">Part 4: Where samples run (5 min)<a class="anchor" aria-label="anchor" href="#part-4-where-samples-run-5-min"></a>
+</h2>
+<hr class="half-width">
+<p>When a sample does need to run (like Week 7), there are three common
+places. None of them is a perfect cage.</p>
+<table class="table">
+<colgroup>
+<col width="25%">
+<col width="25%">
+<col width="25%">
+<col width="25%">
+</colgroup>
+<thead><tr>
+<th></th>
+<th>Virtual machine (VM)</th>
+<th>Container (our labs)</th>
+<th>Sandbox service (online or in-house)</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Kernel</td>
+<td>Its own: the guest has a separate kernel on a hypervisor</td>
+<td>
+<strong>Shared with the host</strong>: the container is a fenced-off
+group of processes on your laptop’s kernel</td>
+<td>Usually a VM, run by someone else</td>
+</tr>
+<tr>
+<td>An escape lands on</td>
+<td>The hypervisor (a small, well-tested surface)</td>
+<td>Your laptop’s kernel and Docker</td>
+<td>The provider’s systems</td>
+</tr>
+<tr>
+<td>Runs Windows samples</td>
+<td>Yes, with a Windows guest</td>
+<td>No (a Linux container runs Linux programs)</td>
+<td>Usually yes</td>
+</tr>
+<tr>
+<td>Undo after a run</td>
+<td>Snapshot and revert</td>
+<td>Throw the container away</td>
+<td>Automatic</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Gigabytes of memory, slow to start</td>
+<td>Small and fast</td>
+<td>Free or paid; your sample leaves your hands</td>
+</tr>
+</tbody>
+</table>
+<p>Our labs use containers because they fit on every student laptop
+within 5 GB, and our samples are harmless training samples written for
+this unit. For unknown real malware, analysts use a VM (often on a
+dedicated machine), because a container shares your kernel: one kernel
+bug or one bad setting, and the sample is on your host.</p>
+<p>The network matters as much as the box:</p>
+<ul>
+<li>
+<strong>Internal network</strong> (<code>internal: true</code> in
+Compose; “host-only” in a VM): containers or VMs can talk to each other,
+with no route out. This is what our labs use.</li>
+<li>
+<strong>A fake internet</strong> on that network (Week 7): the
+sample finds “its” server, and we watch.</li>
+<li>
+<strong>Never bridged</strong> (the sample sits on your real
+network, next to your other devices), <strong>never NAT</strong> (the
+sample can reach the real internet through your laptop), <strong>never
+the host’s network</strong>.</li>
+<li>A VPN or Tor does not make a run safe. It only changes where the
+sample’s traffic comes out. The sample’s traffic should not leave the
+lab at all.</li>
+</ul>
+<div id="q11" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q11" class="callout-inner">
+<h3 class="callout-title">Q11</h3>
+<div class="callout-content">
+<p>For each case, pick a place and a network, and give one reason: (a)
+the GhostBeacon training samples in this unit; (b) a Windows sample from
+a real client incident; (c) a file you are not allowed to share outside
+your company. What does a public online sandbox do with what you
+upload?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution11" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
+  <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
+</button>
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div class="accordion-body">
+<ul>
+<li><ol style="list-style-type: lower-alpha">
+<li>GhostBeacon training samples: a <strong>container</strong> on an
+<strong>internal</strong> network with a fake internet, like our labs.
+They are harmless, written for this unit, and fit on a laptop.</li>
+</ol></li>
+<li>(b) A real Windows sample from an incident: a <strong>VM</strong>
+with a Windows guest, on a host-only or internal network with a fake
+internet, taken from a clean snapshot and reverted afterwards, ideally
+on a machine kept for analysis. A Linux container cannot run it, and a
+real sample may try to escape.</li>
+<li>(c) A file you may not share: your own <strong>VM or in-house
+sandbox</strong>. Not a public sandbox: anything you upload can be
+downloaded or read by other users of the service, it may hold the
+client’s own data, and the attacker may watch those services to see if
+they have been found. A hash search is fine; an upload is a decision to
+share.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-5-read-a-compose-file-7-min">Part 5: Read a Compose file (7 min)<a class="anchor" aria-label="anchor" href="#part-5-read-a-compose-file-7-min"></a>
+</h2>
+<hr class="half-width">
+<p>A Compose file says how containers run: what they can see, what
+powers they have, and which networks they join. Reading one is an audit
+skill. <code>compose-check</code> reads a Compose file (it never runs
+it) and reports settings that would let a sample escape, reach the real
+internet, or damage the evidence. Start with a file you trust, the one
+you used last week:</p>
+<div class="codewrapper sourceCode" id="cb11">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a><span class="ex">compose-check</span> /workspace/week08-examples/week07-compose.yaml</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a><span class="fu">grep</span> <span class="at">-nE</span> <span class="st">'internal|cap_add|dns:|:ro'</span> /workspace/week08-examples/week07-compose.yaml</span></code></pre>
+</div>
+<p>The <code>grep</code> shows the safety lines with their line numbers
+(<code>-n</code>). To read the whole file, <code>cat -n</code> it.</p>
+<div id="q12" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q12" class="callout-inner">
+<h3 class="callout-title">Q12</h3>
+<div class="callout-content">
+<p>What does <code>compose-check</code> say about the Week 7 lab, and
+what is its <code>NOTE</code> about? Using the <code>grep</code> lines,
+explain what each of these does for safety: <code>internal: true</code>,
+the <code>dns:</code> entry, <code>:ro</code> on <code>./bin</code>, and
+<code>cap_add</code> with <code>SYS_PTRACE</code>.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution12" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
+  <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
+</button>
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div class="accordion-body">
+<p><code>compose-check</code> prints one <code>NOTE</code> (the
+workbench runs with <code>seccomp=unconfined</code>, which is only
+acceptable together with <code>SYS_PTRACE</code> for debugging) and then
+<code>SAFE</code>. Seccomp is a filter on which system calls a container
+may make; Week 7 switched it off so ptrace works under emulation on
+Apple Silicon. The lines:</p>
+<ul>
+<li>
+<code>internal: true</code>: the lab network has no route to the
+internet, or to your home or campus network.</li>
+<li>
+<code>dns:</code> the fake internet’s address: every name the sample
+looks up goes to our own fake server, never to a real resolver.</li>
+<li>
+<code>./bin:/workspace/week07:ro</code>: the samples are mounted
+<strong>read-only</strong>, so nothing in the container can change or
+delete the evidence.</li>
+<li>
+<code>cap_add</code> with only <code>SYS_PTRACE</code>: one extra
+power, the one debugging needs, and nothing else.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="q13" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q13" class="callout-inner">
+<h3 class="callout-title">Q13</h3>
+<div class="callout-content">
+<p>A classmate’s network is “broken” in Week 7, so they change the
+workbench to <code>network_mode: host</code> “just for today”. Explain
+to them what that line does, what a sample could then reach, and what to
+do instead.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution13" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
+  <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
+</button>
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div class="accordion-body">
+<p><code>network_mode: host</code> puts the container straight onto the
+laptop’s own network: no internal network, no fake internet. A sample
+could reach the real internet (its real C2 server), every device on the
+home or campus network, and services on the laptop that only listen
+locally. It also bypasses the lab’s DNS, so the fake internet would see
+nothing. Instead: check the lab is really running
+(<code>docker ps</code> should show both Week 7 containers), restart the
+week with <code>make run-week7</code> or
+<code>.\re.ps1 run-week 7</code>, and ask for help. A “broken” lab is
+never fixed by opening it to the real network.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-6-macro-documents-8-min">Part 6: Macro documents (8 min)<a class="anchor" aria-label="anchor" href="#part-6-macro-documents-8-min"></a>
+</h2>
+<hr class="half-width">
+<p>A <code>.docm</code> file is a Word document with
+<strong>macros</strong>: small VBA programs saved inside it. Some macros
+run by themselves when the document is opened, which is why macro
+documents have been a favourite delivery method for malware. You will
+never open one in Office in this unit. <code>oleid</code> gives a quick
+summary, and <code>olevba</code> pulls out the macro source and flags
+what it can do, without running anything.</p>
+<p><code>lesson/timesheet.docm</code> is a harmless macro document
+written for this unit. Read it:</p>
+<div class="codewrapper sourceCode" id="cb12">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="ex">oleid</span> /workspace/week08/lesson/timesheet.docm</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1" aria-label="code-block-12-2"></a><span class="ex">olevba</span> /workspace/week08/lesson/timesheet.docm</span></code></pre>
+</div>
+<p><code>oleid</code> and <code>olevba</code> both print a warning about
+“VBA stomping” for files in memory: you can ignore it here.
+<code>olevba</code> prints each macro module (here an empty
+<code>ThisDocument</code> and one called <code>Timesheet</code>), then a
+table: <strong>AutoExec</strong> rows are ways the macro starts by
+itself, <strong>Suspicious</strong> rows are things malware often does,
+and <strong>IOC</strong> rows are indicators of compromise it can see
+(web addresses, IP addresses, file names).</p>
+<div id="q14" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q14" class="callout-inner">
+<h3 class="callout-title">Q14</h3>
+<div class="callout-content">
+<p>What would make this macro run, and what does it do? Which row says
+it reads the system, and what does it read? Are there any IOC rows?
+<code>olevba</code> also flags “Base64 Strings”: look at the source. Is
+there any Base64 there? What does that tell you about keyword hits?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution14" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
+  <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
+</button>
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div class="accordion-body">
+<p>It would run by itself when the document is opened
+(<code>|AutoExec  |AutoOpen</code>). It reads the user name with
+<code>Environ("USERNAME")</code> (the <code>|Suspicious|Environ</code>
+row) and shows a message box: “Hello” and the name, then “Timesheets are
+due on Friday.” There are no IOC rows: no web address, IP address or
+file name. There is no Base64 in the source: <code>olevba</code> saw the
+word <code>USERNAME</code> (which happens to be valid Base64) and
+flagged it; <code>olevba --decode</code> shows it decodes to junk.
+Keyword hits are clues, not verdicts: you read the code to decide what
+they mean.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="q15" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q15" class="callout-inner">
+<h3 class="callout-title">Q15</h3>
+<div class="callout-content">
+<p>Why do we read macros with <code>olevba</code> instead of opening the
+document in Word with macros switched off? Name two things that can
+still go wrong if someone opens a malicious document “just to look”.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution15" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
+  <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
+</button>
+<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
+<div class="accordion-body">
+<p><code>olevba</code> reads the file as data: it unpacks the document,
+finds the VBA project and decompresses the source, and nothing in the
+file ever gets the chance to run. Opening the document in Word is
+running the program that the attacker built the file for. Things that
+can still go wrong: someone clicks “Enable Content” (the message in the
+document is written to make them do it); the security setting is not
+what you think (a trusted folder, or a policy that allows macros); a bug
+in Word itself or in a viewer is exploited without any macro; the
+document loads a remote template or object from the internet; and it
+tells the attacker that someone opened it.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Real macros hide their strings. You will meet two tricks in the
+sprint, and both are easy to undo once you spot them.
+<code>Chr(72)</code> is the character with code 72 (<code>H</code>), so
+a list of codes spells a word; and <code>StrReverse("olleh")</code> is
+<code>hello</code>. Here is a made-up example (not from any file in this
+lab), decoded in Python:</p>
+<div class="codewrapper sourceCode" id="cb13">
+<h3 class="code-label">PYTHON<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode python" tabindex="0"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a>codes <span class="op">=</span> <span class="st">"72,105,33"</span>                                   <span class="co"># a list of character codes</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1" aria-label="code-block-13-2"></a><span class="bu">print</span>(<span class="st">""</span>.join(<span class="bu">chr</span>(<span class="bu">int</span>(c)) <span class="cf">for</span> c <span class="kw">in</span> codes.split(<span class="st">","</span>)))  <span class="co"># -&gt; Hi!</span></span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1" aria-label="code-block-13-3"></a><span class="bu">print</span>(<span class="st">"olleh"</span>[::<span class="op">-</span><span class="dv">1</span>])                                   <span class="co"># StrReverse -&gt; hello</span></span></code></pre>
+</div>
+<p>CyberChef does the same with <strong>From Decimal</strong>
+(delimiter: comma) and <strong>Reverse</strong>. You can also do it by
+hand with an ASCII table.</p>
+</section><section><h2 class="section-heading" id="part-7-assessment-2-3-min">Part 7: Assessment 2 (3 min)<a class="anchor" aria-label="anchor" href="#part-7-assessment-2-3-min"></a>
+</h2>
+<hr class="half-width">
+<p>Assessment 2, <strong>Case File 307</strong> (40%), is released on
+the LMS this week. You get your own GhostBeacon variant as its own
+Compose stack, and analyse it over Weeks 6 to 10: static, dynamic,
+unpacking and de-obfuscation. You hand in a technical report, a one-page
+executive brief, a YARA rule and IOC list, <strong>containment
+evidence</strong> (your Compose file and screenshots), and a Gen-AI
+declaration, then walk through one finding live in a short viva. Read
+the brief on the LMS for the details and dates.</p>
+<div id="q16" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q16" class="callout-inner">
+<h3 class="callout-title">Q16</h3>
+<div class="callout-content">
+<p>Which of today’s habits belong in your A2 report and containment
+evidence? List at least four, and for each say what it proves to the
+marker.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution16" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution16" aria-expanded="false" aria-controls="collapseSolution16">
+  <h4 class="accordion-header" id="headingSolution16"> Show me the solution </h4>
+</button>
+<div id="collapseSolution16" class="accordion-collapse collapse" data-bs-parent="#accordionSolution16" aria-labelledby="headingSolution16">
+<div class="accordion-body">
+<ul>
+<li>
+<strong>Hashes</strong> of the sample and of anything you extract:
+prove which file you analysed, and let the reader find it again.</li>
+<li>
+<strong>A custody log</strong>: shows the sample was received,
+stored and handled safely, and that the hash never changed.</li>
+<li>
+<strong>chmod -x and an encrypted box</strong> for storage: shows
+the sample could not be run by accident outside the lab.</li>
+<li>
+<strong>Your Compose file, checked</strong> (internal network, no
+extra powers beyond what the job needs, samples read-only, no host
+mounts, no published ports): the core of your containment evidence.</li>
+<li>
+<strong>Screenshots</strong> of the lab running with no route out
+and of the fake internet’s log: show where and how the sample ran.</li>
+<li>
+<strong>olevba-style reading</strong> of anything that should not be
+opened: shows you analysed without running.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="ready-for-the-sprint">Ready for the sprint?<a class="anchor" aria-label="anchor" href="#ready-for-the-sprint"></a>
+</h2>
+<hr class="half-width">
+<p>The sprint is <strong>Containment breach</strong>. Read
+<code>/workspace/week08/ctf/README.txt</code> first. You will need:</p>
+<ul>
+<li>
+<code>cat -n</code> to read the unsafe sandbox’s Compose file with
+line numbers (never run it)</li>
+<li>what you learned in Parts 4 and 5 about networks, powers and
+mounts</li>
+<li>
+<code>compose-check</code> to test your own safe copy</li>
+<li>
+<code>olevba</code> to read the invoice’s macro, and Python or
+CyberChef to decode its strings</li>
+<li>
+<code>audit-check</code> and <code>macro-check</code> to turn each
+finding into a flag</li>
+</ul></section><section><h2 class="section-heading" id="field-notes">Field notes<a class="anchor" aria-label="anchor" href="#field-notes"></a>
+</h2>
+<hr class="half-width">
+<p>For each finding, write:</p>
+<ul>
+<li>what you saw, the command that showed it, and the line that proves
+it</li>
+<li>what it would let a sample do, and the fix</li>
+<li>one dead end, if you had one</li>
+</ul>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>Hash first. The hash ties every line of the custody log to the same
+file.</li>
+<li>chmod -x is a speed bump; the encrypted box (password infected)
+stops accidents, not people.</li>
+<li>A container shares your kernel: one bad setting and the sample is on
+your host.</li>
+<li>Internal network and a fake internet. Never bridged, NAT or
+host.</li>
+<li>Never open a macro document in Office: read it with olevba.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-08-ctf"><p>Content from <a href="week-08-ctf.html">Week 8 CTF: Containment breach</a></p>
+<hr>
+<p>Last updated on 2026-12-15 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-08-ctf.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<p>Estimated time: <i aria-hidden="true" data-feather="clock"></i> 60 minutes</p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>Can I find every way a container setup could let a sample out, and
+fix it?</li>
+<li>Can I tell what a macro would download, without running it?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Audit an unsafe Compose file line by line and sort its problems by
+risk.</li>
+<li>Write a safe Compose file that still does its job.</li>
+<li>Decode a macro’s hidden download address and file name from olevba’s
+output.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Challenge sprint · 60 minutes ·
+Teams of 2 or 3</strong></p>
+<section><h2 class="section-heading" id="the-brief">The brief<a class="anchor" aria-label="anchor" href="#the-brief"></a>
+</h2>
+<hr class="half-width">
+<p>Sam forwards two files from the client.</p>
+<blockquote>
+<p>First, the “malware sandbox” their contractor built on a shared
+laptop. They want to start using it on Monday. I want to know every way
+it could hurt them before anyone types <code>docker compose up</code>.
+Second, the “invoice” that started all this. Their mail filter kept a
+copy. Tell me where it would have downloaded from and what it would have
+saved, without opening it.</p>
+</blockquote>
+<p>Both files are in <code>/workspace/week08/ctf</code>. Both are
+harmless: the sandbox file uses fake image names, so it could not start
+even if someone tried, and the invoice is a <strong>training
+sample</strong> written for this unit, whose download address ends in
+<code>.invalid</code> and can never be reached. Treat them as real
+anyway. That habit is the point.</p>
+<p>Two rules:</p>
+<ul>
+<li>
+<strong>Do not run</strong>
+<code>case08/docker-compose.unsafe.yaml</code>. Read it. It is
+evidence.</li>
+<li>
+<strong>Never open</strong> <code>invoice-0815.docm</code> in Word
+or LibreOffice. Read its macro with <code>olevba</code>.</li>
+</ul>
+<p>Five flags. Every flag goes on the scoreboard.</p>
+</section><section><h2 class="section-heading" id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>
+<strong>Flag format:</strong> <code>CYB307{...}</code>.</li>
+<li>
+<strong>Scoreboard:</strong> [CTFd address: ask your lecturer] (on
+the campus network). One account per team; pick a clean team name. The
+scoreboard is just for fun and is not graded.</li>
+<li>
+<strong>Where to work:</strong> inside the Week 8 workbench. The
+case files are read-only in <code>/workspace/week08/ctf</code>; your own
+files go in <code>/workspace/week08-work</code>.</li>
+</ul>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">docker</span> exec <span class="at">-it</span> week08-workbench bash</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="bu">cd</span> /workspace/week08/ctf</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="fu">cat</span> README.txt</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="ex">audit-check</span> <span class="at">--help</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1" aria-label="code-block-1-5"></a><span class="ex">macro-check</span> <span class="at">--help</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1" aria-label="code-block-1-6"></a><span class="ex">compose-check</span> <span class="at">--help</span></span></code></pre>
+</div>
+</section><section><h2 class="section-heading" id="part-a-the-sandbox-600-points">Part A: the sandbox (600 points)<a class="anchor" aria-label="anchor" href="#part-a-the-sandbox-600-points"></a>
+</h2>
+<hr class="half-width">
+<p>Read the file with line numbers. It is 30 lines long:</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">cat</span> <span class="at">-n</span> case08/docker-compose.unsafe.yaml</span></code></pre>
+</div>
+<p>Then see what <code>compose-check</code> thinks of it:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="ex">compose-check</span> case08/docker-compose.unsafe.yaml</span></code></pre>
+</div>
+<p><code>compose-check</code> lists problems by setting, not by line,
+and some lines cause more than one problem. Your job is to read every
+line yourself and sort the dangerous ones into three groups. Each line
+belongs to one group only.</p>
+<table class="table">
+<colgroup>
+<col width="11%">
+<col width="15%">
+<col width="13%">
+<col width="37%">
+<col width="22%">
+</colgroup>
+<thead><tr>
+<th>Flag</th>
+<th>Points</th>
+<th>Group</th>
+<th>What belongs in it</th>
+<th>Check with</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Containment breach: way out</td>
+<td>100</td>
+<td><code>network</code></td>
+<td>lines that connect samples to the real internet or open the sandbox
+to others</td>
+<td><code>audit-check network LINES</code></td>
+</tr>
+<tr>
+<td>Containment breach: evidence</td>
+<td>200</td>
+<td><code>handling</code></td>
+<td>lines that damage the evidence or run samples with nobody
+watching</td>
+<td><code>audit-check handling LINES</code></td>
+</tr>
+<tr>
+<td>Containment breach: jailbreak</td>
+<td>300</td>
+<td><code>escape</code></td>
+<td>lines that give a sample power over the host machine</td>
+<td><code>audit-check escape LINES</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>LINES</code> is a comma-separated list of line numbers as
+<code>cat -n</code> shows them, in any order, for example:</p>
+<pre class="text"><code>audit-check network 4,9</code></pre>
+<p>Every answer gives a flag, but only the exact set of lines scores. A
+wrong flag just means “look again”: a line is missing, or one is in the
+wrong group.</p>
+<p>Intel from the case team:</p>
+<ul>
+<li>“For each line ask: if the sample ran here, what could it reach,
+change or control? The host, the internet, or the evidence?”</li>
+<li>“Comments and names are not problems. Settings are.”</li>
+<li>“A line can look harmless on its own. <code>dns:</code> and
+<code>ports:</code> are both worth a second look.”</li>
+</ul>
+<div class="section level3">
+<h3 id="unscored-write-a-safe-copy">Unscored: write a safe copy<a class="anchor" aria-label="anchor" href="#unscored-write-a-safe-copy"></a>
+</h3>
+<p>Make your own fixed version, <code>safe-compose.yaml</code>, in your
+work folder. There is no editor in the workbench, but
+<code>/workspace</code> is the repository’s <code>workspace</code>
+folder on your laptop, so you can edit the file there with any text
+editor (VS Code, Notepad, TextEdit) and check it in the workbench:</p>
+<pre class="text"><code><span><span class="va">cp</span> <span class="op">/</span><span class="va">workspace</span><span class="op">/</span><span class="va">week08</span><span class="op">/</span><span class="va">ctf</span><span class="op">/</span><span class="va">case08</span><span class="op">/</span><span class="va">docker</span><span class="op">-</span><span class="va">compose.unsafe.yaml</span> <span class="op">/</span><span class="va">workspace</span><span class="op">/</span><span class="va">week08</span><span class="op">-</span><span class="va">work</span><span class="op">/</span><span class="va">safe</span><span class="op">-</span><span class="va">compose.yaml</span></span>
+<span><span class="va">compose</span><span class="op">-</span><span class="va">check</span> <span class="op">/</span><span class="va">workspace</span><span class="op">/</span><span class="va">week08</span><span class="op">-</span><span class="va">work</span><span class="op">/</span><span class="va">safe</span><span class="op">-</span><span class="va">compose.yaml</span></span></code></pre>
+<p>Keep <code>name: case08</code>. The sandbox must still do its job: it
+needs the samples (read-only) and somewhere to write reports, and the
+dashboard may still show reports, but only to your own laptop. Fix until
+<code>compose-check</code> says <code>SAFE</code>, and bring it to the
+debrief. Still never run it.</p>
+</div>
+</section><section><h2 class="section-heading" id="part-b-the-invoice-400-points">Part B: the invoice (400 points)<a class="anchor" aria-label="anchor" href="#part-b-the-invoice-400-points"></a>
+</h2>
+<hr class="half-width">
+<p>Read the macro without opening the document:</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">olevba</span> invoice-0815.docm</span></code></pre>
+</div>
+<p><code>olevba -c</code> prints only the code, which is easier to save
+and search:</p>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="ex">olevba</span> <span class="at">-c</span> invoice-0815.docm</span></code></pre>
+</div>
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="22%">
+<col width="27%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Flag</th>
+<th>Points</th>
+<th>Question</th>
+<th>Check with</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>The invoice: download</td>
+<td>200</td>
+<td>Where would the macro download from? Give the full address.</td>
+<td><code>macro-check url ADDRESS</code></td>
+</tr>
+<tr>
+<td>The invoice: dropped file</td>
+<td>200</td>
+<td>What file name would it save the download as? Name only, no
+folder.</td>
+<td><code>macro-check drop NAME</code></td>
+</tr>
+</tbody>
+</table>
+<p>Intel from the case team:</p>
+<ul>
+<li>“Start with the table at the end: what makes it run, and what does
+it reach for?”</li>
+<li>“The address is built in pieces and glued together with
+<code>&amp;</code>. Find where each piece comes from.”</li>
+<li>“<code>olevba --deobf</code> will not undo all of it: this macro has
+its own little helper function. Read what it does, then do the same by
+hand, in Python or in CyberChef (worksheet Part 6).”</li>
+<li>“<code>Chr(46)</code> is one character too. Look it up.”</li>
+</ul>
+<p><code>macro-check</code> ignores upper and lower case in the host and
+the file name, and ignores a folder in front of the file name.</p>
+</section><section><h2 class="section-heading" id="your-containment-report">Your containment report<a class="anchor" aria-label="anchor" href="#your-containment-report"></a>
+</h2>
+<hr class="half-width">
+<p>Write it as if the client will read it on Monday:</p>
+<ul>
+<li>every dangerous line, its group, what it would let a sample do, and
+your fix</li>
+<li>your <code>safe-compose.yaml</code> and <code>compose-check</code>’s
+verdict on it</li>
+<li>the invoice: how it starts, what it would download, where it would
+save it, and which <code>olevba</code> rows told you</li>
+<li>the IOCs you would give the client’s mail and web filters</li>
+</ul></section><section><h2 class="section-heading" id="rules">Rules<a class="anchor" aria-label="anchor" href="#rules"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>Do not run the unsafe Compose file. Never open the
+<code>.docm</code> files in Office.</li>
+<li>Share ideas and commands, not flags or answers.</li>
+<li>Stuck for ten minutes? Ask your tutor for a hint. A hint costs
+nothing.</li>
+</ul></section><section><h2 class="section-heading" id="field-notes">Field notes<a class="anchor" aria-label="anchor" href="#field-notes"></a>
+</h2>
+<hr class="half-width">
+<p>For each flag, write:</p>
+<ul>
+<li>the command that showed it, and the line of output that proves
+it</li>
+<li>for each audit line: what it allows, and the safe replacement</li>
+<li>one dead end, if you had one</li>
+</ul>
+<p>Ties on the scoreboard are broken by field notes. In 3 to 5
+sentences, explain which single line of the unsafe file you would fix
+first, and why. Show your tutor before the debrief.</p>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>Read a Compose file before you run it, every time.</li>
+<li>Keyword tables point; the code decides.</li>
 <li>Never share flags or answers; explaining a tool is fine.</li>
 </ul>
 </div>

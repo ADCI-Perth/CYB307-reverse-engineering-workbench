@@ -430,6 +430,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush18">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading18">
+        <a href="week-08.html">17. Week 8: Case File 08 - Containment breach</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush19">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading19">
+        <a href="week-08-ctf.html">18. Week 8 CTF: Containment breach</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -620,6 +644,14 @@ internet share an internal network with no route out. Every name a
 sample looks up leads to the fake internet, which answers and logs
 everything it sees.</div>
 </figure><hr></section><section id="week-07-ctf"><h2 class="section-heading"><a href="week-07-ctf.html">Week 7 CTF: Live fire</a></h2>
+<hr class="half-width"></section><section id="week-08"><h2 class="section-heading"><a href="week-08.html">Week 8: Case File 08 - Containment breach</a></h2>
+<hr class="half-width">
+<h3 id="week-08-figure-1">Figure 1</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Seven boxes joined by arrows, left to right: 1 Receive (incoming/: as it arrived, do not run it, do not open it), 2 Hash (sha256sum: its ID, check it again after every move), 3 Log custody (custody-log.csv: who, when, from where, what changed), 4 Defuse (chmod -x: not executable, a speed bump, not a lock), 5 Encrypt and store (tar and openssl enc, password infected: stops accidents, not a secret), 6 Analyse in an isolated lab (highlighted; internal: true and a fake internet: no route out, never bridged, NAT or host), 7 Report (hashes, IOCs and the custody log: what you found and how you kept it safe). A bar underneath says the custody log has one line for every step that touches the sample, and the hash must match at every step. A red note says: nothing runs outside the isolated lab; never on your own machine, never on a bridged, NAT or host network, and never open a document in Office.’</p>
+<figure><img src="fig/safe-handling.png" alt="Seven boxes joined by arrows, left to right: 1 Receive (incoming/: as it arrived, do not run it, do not open it), 2 Hash (sha256sum: its ID, check it again after every move), 3 Log custody (custody-log.csv: who, when, from where, what changed), 4 Defuse (chmod -x: not executable, a speed bump, not a lock), 5 Encrypt and store (tar and openssl enc, password infected: stops accidents, not a secret), 6 Analyse in an isolated lab (highlighted; internal: true and a fake internet: no route out, never bridged, NAT or host), 7 Report (hashes, IOCs and the custody log: what you found and how you kept it safe). A bar underneath says the custody log has one line for every step that touches the sample, and the hash must match at every step. A red note says: nothing runs outside the isolated lab; never on your own machine, never on a bridged, NAT or host network, and never open a document in Office." class="figure mx-auto d-block"><div class="figcaption">The safe-handling path. Every sample takes the
+same steps in the same order, and the custody log and the hash follow it
+all the way. Nothing runs outside the isolated lab.</div>
+</figure><hr></section><section id="week-08-ctf"><h2 class="section-heading"><a href="week-08-ctf.html">Week 8 CTF: Containment breach</a></h2>
 <hr class="half-width"></section>
 </div>
     </main>
