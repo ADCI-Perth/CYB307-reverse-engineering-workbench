@@ -4,7 +4,7 @@ This is the website version of the CYB307 Reverse Engineering practical labs. Th
 
 ### Making changes
 
-- **Week pages** (`episodes/week-NN.md`, `episodes/week-NN-ctf.md`): change the sheet in the instructor repository, then publish the week again (see the README). Edits made here directly are overwritten by the next publish.
+- **Week pages** (`episodes/week-NN.md`, worksheet plus CTF): change the sheet in the instructor repository, then publish the week again (see the README). Edits made here directly are overwritten by the next publish.
 - **Pages written only for this site** (`index.md`, `learners/setup.md`, `instructors/instructor-notes.md`, `profiles/learner-profiles.md`, `config.yaml`): edit them here.
 - **Never add** answers, passwords, flags, walkthroughs, tutor guides, slides or Word/PDF files. This site is public.
 
