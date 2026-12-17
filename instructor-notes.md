@@ -11,7 +11,7 @@ title: 'Instructor Notes'
 ## Updating the site
 
 1. Edit the week's sheet (`worksheet.md` or `ctf-challenge.md`) in the private instructor repository, under `content/weekNN/`.
-2. Run `python tools/publish_week.py N` there. It rewrites the Word and PDF sheets and this site's `episodes/week-NN.md` and `episodes/week-NN-ctf.md`, and lists them in `config.yaml`.
+2. Run `python tools/publish_week.py N` there. It rewrites the Word and PDF sheets and this site's `episodes/week-NN.md` (the worksheet with the CTF challenge as its last section), lists it in `config.yaml` and updates the Weeks table on the home page.
 3. Run the instructor repository's hygiene test, which scans this site for flags and passwords.
 4. Commit and push this repository. GitHub Actions rebuilds the site in a few minutes.
 

@@ -38,32 +38,24 @@ contact: 'FIXME-course-contact@adci.edu.au'
 
 # Navigation ------------------------------------------------
 #
-# Each week has two pages: its worksheet (week-NN.md) and its CTF challenge sheet
-# (week-NN-ctf.md). Both are generated from the instructor repo by tools/publish_week.py,
-# which also keeps this list in order. Do not edit the generated pages here.
+# Each week has one page (week-NN.md): its worksheet, then its CTF challenge as the last
+# section (anchor #ctf). Week 2 also has a pre-class page (week-02-prep.md). They are generated
+# from the instructor repo by tools/publish_week.py, which also keeps this list in order.
+# Do not edit the generated pages here.
 
 # Order of episodes in your lesson
 episodes:
 - ghidra-basics.md
 - week-01.md
-- week-01-ctf.md
 - week-02-prep.md
 - week-02.md
-- week-02-ctf.md
 - week-03.md
-- week-03-ctf.md
 - week-04.md
-- week-04-ctf.md
 - week-05.md
-- week-05-ctf.md
 - week-06.md
-- week-06-ctf.md
 - week-07.md
-- week-07-ctf.md
 - week-08.md
-- week-08-ctf.md
 - week-09.md
-- week-09-ctf.md
 
 # Information for Learners
 learners:

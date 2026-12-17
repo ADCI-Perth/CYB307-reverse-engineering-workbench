@@ -17,9 +17,17 @@ The labs run on your own laptop in Docker. One command starts a workbench with t
 
 ## Weeks
 
-| Week | Case file | Worksheet | CTF |
-|---|---|---|---|
-| 1 | Recruitment: three password vaults | [Week 1 worksheet](episodes/week-01.md) | [Week 1 CTF](episodes/week-01-ctf.md) |
+| Week | Case file | Page |
+|---|---|---|
+| 1 | Case File 01 - Recruitment | [Week 1](episodes/week-01.md) (worksheet, then the CTF challenge at the end) |
+| 2 | Case File 02 - Evidence locker | [Week 2](episodes/week-02.md) (worksheet, then the CTF challenge at the end) |
+| 3 | Case File 03 - Learn the language | [Week 3](episodes/week-03.md) (worksheet, then the CTF challenge at the end) |
+| 4 | Case File 04 - Vault 307 | [Week 4](episodes/week-04.md) (worksheet, then the CTF challenge at the end) |
+| 5 | Case File 05 - Cheat codes | [Week 5](episodes/week-05.md) (worksheet, then the CTF challenge at the end) |
+| 6 | Case File 06 - First contact | [Week 6](episodes/week-06.md) (worksheet, then the CTF challenge at the end) |
+| 7 | Case File 07 - Live fire | [Week 7](episodes/week-07.md) (worksheet, then the CTF challenge at the end) |
+| 8 | Case File 08 - Containment breach | [Week 8](episodes/week-08.md) (worksheet, then the CTF challenge at the end) |
+| 9 | Case File 09 - Shrink-wrapped | [Week 9](episodes/week-09.md) (worksheet, then the CTF challenge at the end) |
 
 More weeks are added as the unit runs.
 
