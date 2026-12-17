@@ -454,6 +454,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush20">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading20">
+        <a href="week-09.html">19. Week 9: Case File 09 - Shrink-wrapped</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush21">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading21">
+        <a href="week-09-ctf.html">20. Week 9 CTF: Shrink-wrapped</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -961,7 +985,7 @@ that tell you about how the vault programs will run on your machine?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>Windows laptops and Intel Macs show <code>mode=native</code>: the
 x86-64 vaults run directly on your CPU. Apple-silicon Macs show
@@ -1001,7 +1025,7 @@ vaults built for, and are they statically or dynamically linked?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p>The vaults are built for <strong>x86-64</strong> (64-bit Intel/AMD)
 and are <strong>dynamically linked</strong>: <code>file</code> names the
@@ -1033,7 +1057,7 @@ one out? What do you think “stripped” takes away from an analyst?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p><code>vault_gold</code> is the odd one out: it is “not stripped”.
 Stripping removes the symbol table, which holds the names of functions
@@ -1080,7 +1104,7 @@ lines around it?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <p>The password is the only line that looks like a human-chosen
 <strong>word pair</strong>. The lines around it are library names, the
@@ -1111,7 +1135,7 @@ constant strings are stored (the <code>.rodata</code> section).</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
 <div class="accordion-body">
 <p>The vault prints an evidence code in the format
 <code>CYB307{...}</code> when you type the right password. Copy it
@@ -1138,7 +1162,7 @@ without ever running the program?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
 <div class="accordion-body">
 <p>The password is stored in the file as plain readable bytes (a string
 constant), so any tool that reads the file can see it. The program never
@@ -1176,7 +1200,7 @@ password in disguise?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
 <div class="accordion-body">
 <p>No, the password does not appear as a readable line this time. The
 suspicious line is a short run of printable “gibberish” sitting next to
@@ -1248,7 +1272,7 @@ have a made-up name instead of <code>main</code>?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
 <div class="accordion-body">
 <p><code>FUN_004011d5</code>. The binary is stripped, so Ghidra has no
 name for the function and makes one up from its address. Another way to
@@ -1282,7 +1306,7 @@ and with which key (in hex)?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
 <div class="accordion-body">
 <p>The loop body is:</p>
 <pre class="text"><code>local_a7[local_10] = (&amp;DAT_00402010)[local_10] ^ 0x5d;</code></pre>
@@ -1312,7 +1336,7 @@ bytes from, and how many bytes does the loop process?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
 <div class="accordion-body">
 <p>The encoded bytes are read from <code>DAT_00402010</code>. The loop
 runs <code>0xf</code> = <strong>15</strong> times: 14 password
@@ -1343,7 +1367,7 @@ compare, and which of them is the decoded password?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
 <div class="accordion-body">
 <p><code>strcmp(local_98, local_a7)</code>. <code>local_98</code> is
 your input (read by <code>fgets</code>); <code>local_a7</code> is the
@@ -1447,7 +1471,7 @@ which holds the real password?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
 <div class="accordion-body">
 <p>The last two lines look like this (the first address differs between
 laptops):</p>
@@ -1484,7 +1508,7 @@ dynamic way would work.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
 <div class="accordion-body">
 <p><code>strings</code> was <strong>static</strong> analysis: you
 examined the file without running it. The debugger was
@@ -1536,7 +1560,7 @@ is missing: the owner’s permission, a legitimate purpose, or both?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
 <div class="accordion-body">
 <p>There is no single right answer: what matters is your reasoning.
 Scenario 2 is the clearest “not okay”: the tool belongs to the employer,
@@ -1567,7 +1591,7 @@ offence laws?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
   <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
 </button>
-<div id="collapseSolution15" class="accordion-collapse collapse" aria-labelledby="headingSolution15" data-bs-parent="#accordionSolution15">
+<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
 <div class="accordion-body">
 <p>Australia’s computer offence laws (Part 10.7 of the <em>Criminal Code
 Act 1995</em>) are about <strong>unauthorised</strong> access to, or
@@ -1997,7 +2021,7 @@ which bytes are the <code>é</code>?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p><code>43</code> = C, <code>59</code> = Y, <code>42</code> = B,
 <code>33</code> = 3, <code>30</code> = 0, <code>37</code> = 7: the text
@@ -2094,7 +2118,7 @@ program how to cut this run of bits into rows?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>The 1s spell <strong>HI</strong>. Here are the same rows with every 1
 drawn as a dark square:</p>
@@ -2138,7 +2162,7 @@ colour is each of the four pixels?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p>The four pixels are <code>ff 00 00</code> (red),
 <code>00 ff 00</code> (green), <code>00 00 ff</code> (blue) and
@@ -2183,7 +2207,7 @@ second row, stored as four-byte numbers (<code>0000 0010</code> and
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <p><code>0x10</code> = 16 and <code>0x09</code> = 9: the same 16 x 9 as
 <code>hi.pbm</code>. PNG stores the pixel data compressed (it starts
@@ -2235,7 +2259,7 @@ decimal?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <p>The binary version is smaller: 2 bytes against 5 for the text.</p>
 <p>Little-endian means the first byte is the lowest, so
@@ -2595,7 +2619,7 @@ names, what would a normal user expect each one to be?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <p>The eight files are <code>invoice.pdf</code>, <code>setup.exe</code>,
 <code>holiday.jpg</code>, <code>notes.txt</code>,
@@ -2747,7 +2771,7 @@ colleague double-clicked the file on a Windows laptop, and why?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <table class="table">
 <colgroup>
@@ -2848,7 +2872,7 @@ document?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p>A <code>.docx</code> file is a ZIP archive of XML files.
 <code>python3 -m zipfile -l</code> lists
@@ -2889,7 +2913,7 @@ line name?)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <p><code>backup.png</code> is a shell script: plain text. Text formats
 have no fixed signature, so <code>file</code> guesses from the content.
@@ -2920,7 +2944,7 @@ attacker could use that, plus a renamed file like
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
 <div class="accordion-body">
 <p>Windows hides “known” extensions, so a program called
 <code>invoice.pdf.exe</code> is shown as <code>invoice.pdf</code>. If it
@@ -2965,7 +2989,7 @@ own words, what does the entry point tell the operating system?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
 <div class="accordion-body">
 <pre class="text"><code>Class:                             ELF64
 Machine:                           Advanced Micro Devices X86-64
@@ -3011,7 +3035,7 @@ give, in hex?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
 <div class="accordion-body">
 <p>The four bytes at <code>0x3c</code> are <code>80 00 00 00</code>.
 Read little-endian (lowest byte first) they give
@@ -3048,7 +3072,7 @@ Which CPU is it? (<code>0x8664</code> = x86-64, <code>0x014c</code> =
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
 <div class="accordion-body">
 <p>The Windows header starts with <code>50 45 00 00</code>: the letters
 <code>PE</code> and two zero bytes. The next two bytes are
@@ -3084,7 +3108,7 @@ might every Windows program still carry it?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
 <div class="accordion-body">
 <p>The stub prints <code>This program cannot be run in DOS mode.</code>
 Every PE file keeps an MS-DOS header and this tiny stub for backward
@@ -3121,7 +3145,7 @@ What does that tell you about the CPU each program needs?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
 <div class="accordion-body">
 <p><code>bintype</code> (<code>elf</code> or <code>pe</code>) and
 <code>os</code> (<code>linux</code> or <code>windows</code>) differ.
@@ -3165,7 +3189,7 @@ would <code>strings</code> find anything useful, and why?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
 <div class="accordion-body">
 <p>Lowest to highest: <code>ledger.csv</code> (about 5), then
 <code>ledger.csv.gz</code> (just under 8), then <code>ledger.enc</code>
@@ -3202,7 +3226,7 @@ lack of any signature suggest about the other file?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
 <div class="accordion-body">
 <p><code>ledger.csv.gz</code> starts with <code>1f 8b</code>, the gzip
 signature: it is compressed. <code>ledger.enc</code> matches no
@@ -3237,7 +3261,7 @@ size compared with <code>ledger.csv</code>.)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
 <div class="accordion-body">
 <p>It is the CSV ledger: a header line
 (<code>date,payee,amount_aud,reference</code>) and rows of payments. For
@@ -3278,7 +3302,7 @@ website. Today’s lab runs CyberChef locally at
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
 <div class="accordion-body">
 <p>Uploading evidence to a public website can leak confidential data to
 a third party, can warn an attacker who watches those sites that their
@@ -3684,7 +3708,7 @@ that produced it.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <table class="table">
 <colgroup>
@@ -3762,7 +3786,7 @@ guess what it is for.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p><code>lesson.s</code> has about 215 lines, and about 98 of them start
 with a dot. Your numbers can differ a little with another gcc version.
@@ -3869,7 +3893,7 @@ brings in <code>b</code>, and which holds the answer when
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p><code>a</code> arrives in <code>edi</code> and <code>b</code> in
 <code>esi</code>. The answer is in <code>eax</code> when
@@ -3903,7 +3927,7 @@ needs to show you.)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <p>With no optimisation, gcc gives every variable a home in memory and
 keeps it up to date after every line of C. A debugger can then stop on
@@ -3978,7 +4002,7 @@ compiler test the opposite of what the C says?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <p><code>cmp eax, DWORD PTR [rbp-8]</code> compares <code>a</code> (in
 <code>eax</code>) with <code>b</code> (in memory). The jump is
@@ -4024,7 +4048,7 @@ before running the loop body the first time?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
 <div class="accordion-body">
 <ul>
 <li>Start: <code>mov DWORD PTR [rbp-8], 1</code> sets <code>i</code> to
@@ -4072,7 +4096,7 @@ back? What does <code>add eax, 1</code> do?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
 <div class="accordion-body">
 <p><code>call square</code> does the call. Before it,
 <code>mov edi, eax</code> puts <code>x</code> into <code>edi</code>, the
@@ -4117,7 +4141,7 @@ equal”.)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
 <div class="accordion-body">
 <p>About 100 instructions at <code>-O0</code> and about 60 at
 <code>-O2</code> (your numbers can differ a little).</p>
@@ -4155,7 +4179,7 @@ harder?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
 <div class="accordion-body">
 <p>The compiler copied the body of <code>square</code>
 (<code>imul edi, edi</code>, a multiply) straight into
@@ -4194,7 +4218,7 @@ program, what might you find?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
 <div class="accordion-body">
 <p>The compiler worked out <code>add(2, 3)</code> while compiling: the
 arguments never change, so the answer is always 5. This is called
@@ -4238,7 +4262,7 @@ output show that a program is too?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
 <div class="accordion-body">
 <p><code>c3</code> is <code>ret</code>. <code>add</code> starts at
 <code>401126</code> and its <code>ret</code> is at <code>401139</code>,
@@ -4277,7 +4301,7 @@ think it comes from when the program runs?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
 <div class="accordion-body">
 <p><code>add</code>, <code>max</code>, <code>sum_to</code>,
 <code>is_even</code> and <code>square_plus</code>, with a call to
@@ -4322,7 +4346,7 @@ put 5 in <code>edx</code> instead of <code>len</code>?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
 <div class="accordion-body">
 <p><code>eax</code> picks the request: its number is the system call.
 The two requests are <code>1</code> = <strong>write</strong>
@@ -4373,7 +4397,7 @@ idea.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
 <div class="accordion-body">
 <table class="table">
 <thead><tr>
@@ -4879,7 +4903,7 @@ practice program, and run it:</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <pre class="text"><code>area(6, 7) = 42
 weigh(1, 2, 3, 4, 5, 6, 7) = 721
@@ -4968,7 +4992,7 @@ starts? Which line of <code>frames.c</code> put them there?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p><code>rdi</code> is 6 and <code>rsi</code> is 7. They come from
 <code>area(6, 7)</code> in <code>main</code>: the first argument goes in
@@ -4996,7 +5020,7 @@ for the answer?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p>You are back in <code>main</code> (gdb prints the address just after
 the call, <code>in main ()</code>), and <code>rax</code> is 42. A
@@ -5033,7 +5057,7 @@ slot. Give the three slots (<code>[rbp-0x..]</code>) for <code>w</code>,
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <table class="table">
 <thead><tr>
@@ -5096,7 +5120,7 @@ there? What is the address of the instruction straight
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <p>The values 1 to 6 are loaded into <code>edi</code>, <code>esi</code>,
 <code>edx</code>, <code>ecx</code>, <code>r8d</code> and
@@ -5146,7 +5170,7 @@ answer to Q5?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
 <div class="accordion-body">
 <p>From the lowest address up:</p>
 <ol style="list-style-type: decimal">
@@ -5191,7 +5215,7 @@ this slot?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
 <div class="accordion-body">
 <p><code>ret</code> pops this slot into <code>rip</code>, so the CPU
 carries on at <code>0x40127c</code> in <code>main</code>, the
@@ -5235,7 +5259,7 @@ which function sits at the bottom? Why does the condition say
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
 <div class="accordion-body">
 <p>Five <code>fact</code> frames (for n = 5, 4, 3, 2 and 1), with
 <code>main</code> at the bottom. The program was built without debug
@@ -5265,7 +5289,7 @@ only knows registers and addresses, and the first argument is in
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
 <div class="accordion-body">
 <p>This call to <code>fact</code> was made by another <code>fact</code>
 (the one working on n = 2), so its return address points back into
@@ -5309,7 +5333,7 @@ the instruction just after the call to <code>snprintf</code>.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
 <div class="accordion-body">
 <p><code>x/s $rdi</code> shows <code>"analyst"</code>. <code>rdi</code>
 does not hold the text: it holds the address where the text starts (here
@@ -5341,7 +5365,7 @@ name do if it used a copy with no limit?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
 <div class="accordion-body">
 <p><code>0x20 + 8 = 0x28</code>, which is 40 bytes from the start of the
 buffer to the return address (32 bytes of buffer, then the 8-byte saved
@@ -5386,7 +5410,7 @@ it good practice for the log <em>not</em> to keep the guess?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
 <div class="accordion-body">
 <p>The vault printed <code>ALARM! Lock 1 did not open.</code> and
 stopped (exit code 1). <code>alarms.log</code> holds one line: the date,
@@ -5417,7 +5441,7 @@ sprint.)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
 <div class="accordion-body">
 <p><code>lock_1</code> calls <code>strcmp</code> (to compare), then
 <code>alarm_bell</code> if they differ, or <code>open_lock</code> if
@@ -5465,7 +5489,7 @@ does?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
 <div class="accordion-body">
 <p>Seven parameters, <code>param_1</code> to <code>param_7</code>.
 <code>param_7</code> is the one you found on the stack at
@@ -6001,7 +6025,7 @@ function prints the last line, and can you find that text anywhere in
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
 <div class="accordion-body">
 <pre class="text"><code>sum_scores = 480
 rank_name(3) = captain
@@ -6047,7 +6071,7 @@ and what does the <code>cmp</code> just before it compare?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
 <div class="accordion-body">
 <p><code>i</code> is at <code>[rbp-0x8]</code> (it starts at 0 and
 <code>add DWORD PTR [rbp-0x8],0x1</code> adds 1 each time round).
@@ -6088,7 +6112,7 @@ does it know when to stop?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
 <div class="accordion-body">
 <p>It walks a <strong>pointer</strong> through the array.
 <code>rdi</code> starts at <code>scores[0]</code> and moves on 4 bytes
@@ -6152,7 +6176,7 @@ like.)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
 <div class="accordion-body">
 <p>It stops the program from reading past the end of the table. Only 0
 to 5 have entries; any larger number jumps (<code>ja</code>) to the
@@ -6187,7 +6211,7 @@ it match what <code>patterns</code> printed for
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
 <div class="accordion-body">
 <p>At <code>rank_name+47</code> the code is
 <code>mov eax,0x40201c</code>, then a jump to the end of the function.
@@ -6230,7 +6254,7 @@ fields are they? Why does <code>lives</code> sit at offset
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
 <div class="accordion-body">
 <p><code>level_up</code> reads and writes <code>[rax+0x14]</code>
 (<code>level</code>) and <code>[rax+0x18]</code> (<code>score</code>);
@@ -6272,7 +6296,7 @@ minute it takes?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
 <div class="accordion-body">
 <p>Before, every field access was pointer arithmetic with a cast, like
 <code>*(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + -1</code>.
@@ -6318,7 +6342,7 @@ subtracting 32 make a letter upper case, and what does
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
 <div class="accordion-body">
 <p><code>0x60</code> is the backtick, the character just before
 <code>a</code> (<code>0x61</code>), and <code>0x7a</code> is
@@ -6369,7 +6393,7 @@ is <code>m</code>.)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
 <div class="accordion-body">
 <p>They build the message on the stack one byte at a time:
 <code>0x6d</code> is <code>m</code>, <code>0x65</code> is
@@ -6410,7 +6434,7 @@ the result is 2 more than a multiple of 4. Why is that never true?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
 <div class="accordion-body">
 <p>Junk: the value at <code>[rbp-0x14]</code> (starts as 307) is loaded
 twice and <code>xor</code>ed with itself, which always gives 0. Later it
@@ -6447,7 +6471,7 @@ that tell you about tools versus obfuscation?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
 <div class="accordion-body">
 <p>Ghidra shows almost nothing: a single
 <code>builtin_strncpy(local_18,"meet at dock 7",0xf)</code>, then
@@ -6503,7 +6527,7 @@ the other byte?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
 <div class="accordion-body">
 <p>The <code>je 0x40124f</code> at <code>0x40123c</code>, bytes
 <code>74 11</code>. After <code>call sym.check_pin</code>,
@@ -6545,7 +6569,7 @@ and what would go wrong if you wrote it over the 2-byte
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
 <div class="accordion-body">
 <p>The far <code>jmp</code> is 5 bytes (<code>e9</code> and a 4-byte
 distance). Written over the 2-byte <code>je</code>, it would also
@@ -6593,7 +6617,7 @@ in decimal, and prints the bytes in octal). Now the door opens for
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
 <div class="accordion-body">
 <p><code>cmp -l</code> counts from 1, in decimal: byte 4669 is offset
 4668 counting from 0, and 4668 is <code>0x123c</code>. It prints the
@@ -6670,7 +6694,7 @@ files made by a discontinued one.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
   <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
 </button>
-<div id="collapseSolution15" class="accordion-collapse collapse" aria-labelledby="headingSolution15" data-bs-parent="#accordionSolution15">
+<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
 <div class="accordion-body">
 <ol style="list-style-type: lower-alpha">
 <li>Sounds allowed under <strong>s47F</strong>: security testing, done
@@ -8373,7 +8397,7 @@ running on your computer, inside a container).</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
   <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
 </button>
-<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div id="collapseSolution1" class="accordion-collapse collapse" aria-labelledby="headingSolution1" data-bs-parent="#accordionSolution1">
 <div class="accordion-body">
 <p>On your own laptop a real backdoor could: reach its real server and
 take orders (download more tools, send your files out); install itself
@@ -8437,7 +8461,7 @@ internet?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
   <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
 </button>
-<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div id="collapseSolution2" class="accordion-collapse collapse" aria-labelledby="headingSolution2" data-bs-parent="#accordionSolution2">
 <div class="accordion-body">
 <p>Both names got <code>10.30.7.53</code>, the fake internet’s own
 address. In this lab <strong>every</strong> name resolves, to the fake
@@ -8470,7 +8494,7 @@ machine from the one running the sample?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
   <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
 </button>
-<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div id="collapseSolution3" class="accordion-collapse collapse" aria-labelledby="headingSolution3" data-bs-parent="#accordionSolution3">
 <div class="accordion-body">
 <p>The questions came from <code>10.30.7.10</code>, the workbench, where
 you ran <code>getent</code>. A second record from a different machine is
@@ -8521,7 +8545,7 @@ program, or the program in this particular place?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
   <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
 </button>
-<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div id="collapseSolution4" class="accordion-collapse collapse" aria-labelledby="headingSolution4" data-bs-parent="#accordionSolution4">
 <div class="accordion-body">
 <p>It did not print the offline message because both names resolved (to
 the fake internet) and port 443 accepted the connection, so
@@ -8581,7 +8605,7 @@ which passes the questions on to the fake internet. How many times does
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
   <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
 </button>
-<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div id="collapseSolution5" class="accordion-collapse collapse" aria-labelledby="headingSolution5" data-bs-parent="#accordionSolution5">
 <div class="accordion-body">
 <p><code>updater</code> opens <code>/etc/os-release</code> (read only):
 it is finding out which Linux it runs on, which is capa’s “get Linux
@@ -8626,7 +8650,7 @@ the calls they care about instead of reading it top to bottom?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
   <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
 </button>
-<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div id="collapseSolution6" class="accordion-collapse collapse" aria-labelledby="headingSolution6" data-bs-parent="#accordionSolution6">
 <div class="accordion-body">
 <p>About 110 to 120 lines natively (more under qemu). Most come from the
 loader mapping the C library into memory, the C library setting itself
@@ -8668,7 +8692,7 @@ stronger than the string alone?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
   <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
 </button>
-<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div id="collapseSolution7" class="accordion-collapse collapse" aria-labelledby="headingSolution7" data-bs-parent="#accordionSolution7">
 <div class="accordion-body">
 <p>Nothing. No file was opened for writing or created, so
 <code>updater</code> never wrote <code>/tmp/.sysupd.log</code>: it only
@@ -8742,7 +8766,7 @@ appear twice? (Hint: look back at the <code>A</code> and
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
   <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
 </button>
-<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div id="collapseSolution8" class="accordion-collapse collapse" aria-labelledby="headingSolution8" data-bs-parent="#accordionSolution8">
 <div class="accordion-body">
 <p><code>updates.sysupdate.invalid</code> and
 <code>licence.sysupdate.invalid</code>. In Week 6 <code>strings</code>
@@ -8786,7 +8810,7 @@ would you expect to see in the capture if it had sent a request?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
   <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
 </button>
-<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div id="collapseSolution9" class="accordion-collapse collapse" aria-labelledby="headingSolution9" data-bs-parent="#accordionSolution9">
 <div class="accordion-body">
 <p>Two connections, both to <code>10.30.7.53</code> port 443. The fake
 internet’s log has a
@@ -8853,7 +8877,7 @@ write its answer?)</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
   <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
 </button>
-<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div id="collapseSolution10" class="accordion-collapse collapse" aria-labelledby="headingSolution10" data-bs-parent="#accordionSolution10">
 <div class="accordion-body">
 <p>First stop: <code>"updates.sysupdate.invalid"</code>, at an address
 starting <code>0x402...</code>. Second stop:
@@ -8888,7 +8912,7 @@ you the answer, but reading the code would.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
   <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
 </button>
-<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div id="collapseSolution11" class="accordion-collapse collapse" aria-labelledby="headingSolution11" data-bs-parent="#accordionSolution11">
 <div class="accordion-body">
 <p>The debugger let you skip finding the decoding loop, working out the
 key and the byte count, copying the scrambled bytes and building a
@@ -8950,7 +8974,7 @@ time?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
   <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
 </button>
-<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div id="collapseSolution12" class="accordion-collapse collapse" aria-labelledby="headingSolution12" data-bs-parent="#accordionSolution12">
 <div class="accordion-body">
 <p>It renames itself <code>kworker/0:1</code>
 (<code>prctl(PR_SET_NAME, ...)</code>), the disguise your Week 6 card
@@ -8995,7 +9019,7 @@ the interval on your card?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
   <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
 </button>
-<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div id="collapseSolution13" class="accordion-collapse collapse" aria-labelledby="headingSolution13" data-bs-parent="#accordionSolution13">
 <div class="accordion-body">
 <p>Three check-ins. The host, the path and the <code>c=</code> value
 should match the config you decrypted in Week 6 (if they do not, check
@@ -9038,7 +9062,7 @@ never have told you?</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
   <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
 </button>
-<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div id="collapseSolution14" class="accordion-collapse collapse" aria-labelledby="headingSolution14" data-bs-parent="#accordionSolution14">
 <div class="accordion-body">
 <p><code>ok</code>, <code>sleep=5</code>, and an <code>order=</code>
 line. GhostBeacon reads <code>sleep=</code> in the reply and uses the
@@ -9081,7 +9105,7 @@ showed.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
   <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
 </button>
-<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
+<div id="collapseSolution15" class="accordion-collapse collapse" aria-labelledby="headingSolution15" data-bs-parent="#accordionSolution15">
 <div class="accordion-body">
 <p>An example for GhostBeacon v1:</p>
 <table class="table">
@@ -9159,7 +9183,7 @@ do about it.</p>
 <button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution16" aria-expanded="false" aria-controls="collapseSolution16">
   <h4 class="accordion-header" id="headingSolution16"> Show me the solution </h4>
 </button>
-<div id="collapseSolution16" class="accordion-collapse collapse" data-bs-parent="#accordionSolution16" aria-labelledby="headingSolution16">
+<div id="collapseSolution16" class="accordion-collapse collapse" aria-labelledby="headingSolution16" data-bs-parent="#accordionSolution16">
 <div class="accordion-body">
 <ul>
 <li>
@@ -10876,6 +10900,1367 @@ first, and why. Show your tutor before the debrief.</p>
 </div>
 </div>
 </div>
+</section></section><section id="aio-week-09"><p>Content from <a href="week-09.html">Week 9: Case File 09 - Shrink-wrapped</a></p>
+<hr>
+<p>Last updated on 2026-12-17 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-09.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>How can I tell that a program is packed, when the tools say nothing
+about it?</li>
+<li>How do I unpack UPX and prove I got the original back?</li>
+<li>What can I do when upx refuses a file that is really UPX?</li>
+<li>How do I peel strings hidden in layers of base64 and XOR?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Explain the difference between packing and obfuscation, and why
+authors use them.</li>
+<li>Gather evidence that an ELF is packed from its size, headers,
+entropy and strings.</li>
+<li>Unpack a UPX file and verify the result with a hash.</li>
+<li>Compare a packed and an unpacked program in Ghidra.</li>
+<li>Repair damaged UPX markers by offset, using upx -t’s messages as a
+guide.</li>
+<li>Decode base64 and XOR string layers with strings, FLOSS and
+CyberChef, in the right order.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Guided lab · 50 minutes · Work
+in pairs, write your own notes</strong></p>
+<section><h2 class="section-heading" id="the-scanner-said-it-was-clean">The scanner said it was clean<a class="anchor" aria-label="anchor" href="#the-scanner-said-it-was-clean"></a>
+</h2>
+<hr class="half-width">
+<p>Sam has the client’s scanner report open.</p>
+<blockquote>
+<p>Their scanner opened <code>/var/tmp/.kworker-update</code>, found
+nothing, and passed it. It found nothing because there was nothing
+readable to find: the program was <strong>shrink-wrapped</strong>. It
+was packed, and the packer’s label was filed off so the scanner’s
+unpacker would not touch it. Before we unwrap the real thing, learn the
+wrapping on something harmless.</p>
+</blockquote>
+<p>A <strong>packer</strong> squeezes a program and wraps it in a small
+<strong>stub</strong>. When the packed file runs, the stub rebuilds the
+real program in memory and jumps to it. On disk you see only the stub
+and a block of compressed bytes, so <code>strings</code>, FLOSS, capa
+and Ghidra all see very little. Today you will:</p>
+<ul>
+<li>spot a packed file from its size, headers, entropy and strings</li>
+<li>unpack UPX, the most common packer, and prove you got the original
+back</li>
+<li>see what Ghidra makes of a packed file</li>
+<li>repair a UPX file whose markers were damaged on purpose, so
+<code>upx -d</code> refuses it</li>
+<li>peel string layers (base64, XOR, both) with <code>strings</code>,
+FLOSS and CyberChef</li>
+</ul>
+<p>Everything today is <strong>static</strong>: you read files, you do
+not run anything except the harmless lesson programs. Next week (Week
+10) unpacks a custom packer that <code>upx</code> cannot touch, by
+running it under a debugger.</p>
+<table class="table">
+<thead><tr>
+<th>Part</th>
+<th>What you do</th>
+<th>Time</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Start</td>
+<td>4 min</td>
+</tr>
+<tr>
+<td>1</td>
+<td>What packers do</td>
+<td>4 min</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Spot a packed file</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Unpack UPX</td>
+<td>6 min</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Packed code in Ghidra</td>
+<td>6 min</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A broken label</td>
+<td>10 min</td>
+</tr>
+<tr>
+<td>6</td>
+<td>String layers</td>
+<td>8 min</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Assessment 2</td>
+<td>2 min</td>
+</tr>
+</tbody>
+</table></section><section><h2 class="section-heading" id="part-0-start-4-min">Part 0: Start (4 min)<a class="anchor" aria-label="anchor" href="#part-0-start-4-min"></a>
+</h2>
+<hr class="half-width">
+<p>Week 9 runs the workbench (about 1 GB), Ghidra (about 3 GB) and
+CyberChef (small), the same three as Week 6. The workbench is on an
+internal network with no route out. Stop any other week first.</p>
+<p><strong>Windows (PowerShell, in the repository folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">POWERSHELL<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode powershell" tabindex="0"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="op">.</span>\re<span class="op">.</span><span class="fu">ps1</span> stop-all</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="op">.</span>\re<span class="op">.</span><span class="fu">ps1</span> run-week <span class="dv">9</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a>docker exec <span class="op">-</span>it week09-workbench bash</span></code></pre>
+</div>
+<p><strong>Mac or Linux (terminal, in the repository
+folder):</strong></p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">make</span> run-week9</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="ex">docker</span> exec <span class="at">-it</span> week09-workbench bash</span></code></pre>
+</div>
+<p>Ghidra is at <a href="http://localhost:3070" class="external-link uri">http://localhost:3070</a> and CyberChef at <a href="http://localhost:3071" class="external-link uri">http://localhost:3071</a>, both
+on this laptop only.</p>
+<p>Inside the workbench, make a folder for your own files, then go to
+the lesson files:</p>
+<div class="codewrapper sourceCode" id="cb3">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" tabindex="-1" aria-label="code-block-3-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /workspace/week09-work</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1" aria-label="code-block-3-2"></a><span class="bu">cd</span> /workspace/week09/lesson</span></code></pre>
+</div>
+<p><code>/workspace/week09</code> is read-only: <code>lesson/</code> for
+this worksheet, <code>ctf/</code> for the sprint and <code>tools/</code>
+(<code>entropy.py</code>, already on your PATH). Anything you make goes
+in <code>/workspace/week09-work</code>.</p>
+<p>The four lesson files are harmless programs written for this
+unit:</p>
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="66%">
+</colgroup>
+<thead><tr>
+<th>File</th>
+<th>What it is</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>notes</code></td>
+<td>a tiny to-do list program, not packed</td>
+</tr>
+<tr>
+<td><code>notes.upx</code></td>
+<td>the same program, packed with UPX</td>
+</tr>
+<tr>
+<td><code>notes-broken</code></td>
+<td>the same packed program, with its UPX markers damaged</td>
+</tr>
+<tr>
+<td><code>layers</code></td>
+<td>a program that hides three short notes in three different ways</td>
+</tr>
+</tbody>
+</table></section><section><h2 class="section-heading" id="part-1-what-packers-do-4-min">Part 1: What packers do (4 min)<a class="anchor" aria-label="anchor" href="#part-1-what-packers-do-4-min"></a>
+</h2>
+<hr class="half-width">
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th></th>
+<th>Packer</th>
+<th>Obfuscation</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>What changes</td>
+<td>the whole file is compressed or encrypted and wrapped in a stub</td>
+<td>the code or its strings are made hard to read, but stay in the
+file</td>
+</tr>
+<tr>
+<td>What you see on disk</td>
+<td>a stub, a block of random-looking bytes, almost no strings</td>
+<td>the real program, with scrambled strings or confusing code</td>
+</tr>
+<tr>
+<td>How you undo it</td>
+<td>unpack: a tool (<code>upx -d</code>), or let it unpack itself in
+memory and copy it out (Week 10)</td>
+<td>decode each piece: CyberChef, FLOSS, Ghidra</td>
+</tr>
+</tbody>
+</table>
+<p><strong>UPX</strong> is free, open source and honest: it writes its
+name into the file and can undo its own work with <code>upx -d</code>.
+Many legitimate programs use it to save space. Malware authors use it
+too, and often damage its markers so that <code>upx -d</code> (and any
+scanner that relies on it) refuses the file. <strong>Custom
+packers</strong> written by the malware author have no <code>-d</code>
+at all.</p>
+<div id="q1" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q1" class="callout-inner">
+<h3 class="callout-title">Q1</h3>
+<div class="callout-content">
+<p>Give two reasons a malware author packs a program, and one reason a
+legitimate developer might. Why does “it is packed” alone not prove a
+file is malicious?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution1" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution1" aria-expanded="false" aria-controls="collapseSolution1">
+  <h4 class="accordion-header" id="headingSolution1"> Show me the solution </h4>
+</button>
+<div id="collapseSolution1" class="accordion-collapse collapse" data-bs-parent="#accordionSolution1" aria-labelledby="headingSolution1">
+<div class="accordion-body">
+<p>Malware authors pack a program to hide its strings and code from
+scanners and signatures (on disk there is only a stub and a block of
+compressed bytes), and to slow down analysts, who can read almost
+nothing until it is unpacked. A freshly packed copy can also look
+different to a scanner from the last one. A legitimate developer might
+pack to make a program smaller to download or to fit on a small device,
+or to make their code harder to copy. Because honest programs are packed
+too, “it is packed” is a clue that makes you look harder, not proof that
+a file is malicious. You decide that from what the program does once it
+is unpacked.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-2-spot-a-packed-file-10-min">Part 2: Spot a packed file (10 min)<a class="anchor" aria-label="anchor" href="#part-2-spot-a-packed-file-10-min"></a>
+</h2>
+<hr class="half-width">
+<p>Start with what you always do first: size and type.</p>
+<div class="codewrapper sourceCode" id="cb4">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" tabindex="-1" aria-label="code-block-4-1"></a><span class="fu">ls</span> <span class="at">-l</span> notes notes.upx</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1" aria-label="code-block-4-2"></a><span class="fu">file</span> notes notes.upx</span></code></pre>
+</div>
+<div id="q2" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q2" class="callout-inner">
+<h3 class="callout-title">Q2</h3>
+<div class="callout-content">
+<p>How much smaller is <code>notes.upx</code>, as a percentage?
+<code>file</code> describes both as x86-64 ELF programs, but two things
+are different for <code>notes.upx</code>. Which two? Does
+<code>file</code> say anything about UPX?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution2" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution2" aria-expanded="false" aria-controls="collapseSolution2">
+  <h4 class="accordion-header" id="headingSolution2"> Show me the solution </h4>
+</button>
+<div id="collapseSolution2" class="accordion-collapse collapse" data-bs-parent="#accordionSolution2" aria-labelledby="headingSolution2">
+<div class="accordion-body">
+<p><code>notes</code> is 14248 bytes and <code>notes.upx</code> is 5384
+bytes: the packed file is about 38% of the original, so it is about 62%
+smaller. <code>file</code> calls <code>notes</code> dynamically linked
+(with an interpreter) and stripped, but calls <code>notes.upx</code>
+<strong>statically linked</strong> with <strong>no section
+header</strong>. The packed file does not need the system’s shared
+libraries to start, because the stub does its own loading, and it has no
+section table at all. <code>file</code> never says UPX.</p>
+</div>
+</div>
+</div>
+</div>
+<p>A normal program has <strong>sections</strong> (<code>.text</code>,
+<code>.rodata</code> and the rest), which tools use to find things, and
+<strong>program headers</strong> (segments), which the kernel uses to
+load it. A packer only needs the second.</p>
+<div class="codewrapper sourceCode" id="cb5">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" tabindex="-1" aria-label="code-block-5-1"></a><span class="ex">readelf</span> <span class="at">-S</span> notes.upx</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1" aria-label="code-block-5-2"></a><span class="ex">readelf</span> <span class="at">-lW</span> notes.upx</span></code></pre>
+</div>
+<div id="q3" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q3" class="callout-inner">
+<h3 class="callout-title">Q3</h3>
+<div class="callout-content">
+<p>What does <code>readelf -S</code> say about <code>notes.upx</code>?
+In <code>readelf -lW</code>, how many <code>LOAD</code> segments are
+there? For the first one, compare <code>FileSiz</code> with
+<code>MemSiz</code>. Why does the stub need memory that is much bigger
+than what is in the file?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution3" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution3" aria-expanded="false" aria-controls="collapseSolution3">
+  <h4 class="accordion-header" id="headingSolution3"> Show me the solution </h4>
+</button>
+<div id="collapseSolution3" class="accordion-collapse collapse" data-bs-parent="#accordionSolution3" aria-labelledby="headingSolution3">
+<div class="accordion-body">
+<p><code>readelf -S</code> prints
+<code>There are no sections in this file.</code>
+<code>readelf -lW</code> shows three program headers: two
+<code>LOAD</code> segments and a <code>GNU_STACK</code>. The first
+<code>LOAD</code> has a <code>FileSiz</code> of 0x001000 (4 KB) but a
+<code>MemSiz</code> of 0x004018 (about 16 KB). The file only holds the
+compressed program, but when it runs, the stub must write the full,
+decompressed program into memory. That needs much more room than the
+compressed bytes take on disk, so the stub asks the loader for memory
+that is not in the file.</p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Entropy</strong> (Week 2) measures how random the bytes are:
+text and code sit well below 7 bits per byte, and compressed or
+encrypted data sits near 8.</p>
+<div class="codewrapper sourceCode" id="cb6">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" tabindex="-1" aria-label="code-block-6-1"></a><span class="ex">entropy.py</span> notes notes.upx</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1" aria-label="code-block-6-2"></a><span class="ex">entropy.py</span> <span class="at">--blocks</span> 1024 notes.upx</span></code></pre>
+</div>
+<div id="q4" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q4" class="callout-inner">
+<h3 class="callout-title">Q4</h3>
+<div class="callout-content">
+<p>Write down both whole-file values. With <code>--blocks 1024</code>,
+which part of <code>notes.upx</code> has the highest entropy: the start,
+the middle or the end? What is probably in that part, and what is in the
+first block?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution4" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution4" aria-expanded="false" aria-controls="collapseSolution4">
+  <h4 class="accordion-header" id="headingSolution4"> Show me the solution </h4>
+</button>
+<div id="collapseSolution4" class="accordion-collapse collapse" data-bs-parent="#accordionSolution4" aria-labelledby="headingSolution4">
+<div class="accordion-body">
+<p><code>notes</code> has an entropy of 1.25 and <code>notes.upx</code>
+7.17 bits per byte. <code>notes</code> is low partly because much of it
+is zero padding; the packed file is close to random. With
+<code>--blocks 1024</code>, the highest block is in the
+<strong>middle</strong> (offset 0x000c00, 7.59): that is the compressed
+program. The first block is lower (5.55) because it holds the ELF header
+and program headers, which have many zero bytes, before the packed data
+starts. The last block, with the stub’s code, is lower too.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Now the strings. The program’s to-do list includes “Water the
+tomatoes”.</p>
+<div class="codewrapper sourceCode" id="cb7">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" tabindex="-1" aria-label="code-block-7-1"></a><span class="fu">strings</span> notes <span class="kw">|</span> <span class="fu">grep</span> Water</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1" aria-label="code-block-7-2"></a><span class="fu">strings</span> notes.upx <span class="kw">|</span> <span class="fu">grep</span> Water</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1" aria-label="code-block-7-3"></a><span class="fu">strings</span> notes.upx <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> upx</span></code></pre>
+</div>
+<div id="q5" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q5" class="callout-inner">
+<h3 class="callout-title">Q5</h3>
+<div class="callout-content">
+<p>Where did “Water the tomatoes” go in <code>notes.upx</code>?
+<code>strings notes.upx | grep -i upx</code> finds two long lines and
+some <code>UPX!</code> lines. What do the long lines say? Why are these
+lines a gift to an analyst, and why would a malware author want them
+gone?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution5" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution5" aria-expanded="false" aria-controls="collapseSolution5">
+  <h4 class="accordion-header" id="headingSolution5"> Show me the solution </h4>
+</button>
+<div id="collapseSolution5" class="accordion-collapse collapse" data-bs-parent="#accordionSolution5" aria-labelledby="headingSolution5">
+<div class="accordion-body">
+<p>The text is still in the file, but compressed inside the packed data,
+so <code>strings</code> cannot see it: the second <code>grep</code>
+prints nothing. The two long lines are the UPX banner. One says
+<code>$Info: This file is packed with the UPX executable packer http://upx.sf.net $</code>;
+the other gives the UPX version and copyright
+(<code>$Id: UPX 4.24 ...</code>). They are a gift because they name the
+packer and its version, so you know which tool will unpack it
+(<code>upx -d</code>). A malware author wants them gone for the same
+reason: without them, an analyst or a scanner has to work out what the
+packer is.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-3-unpack-upx-6-min">Part 3: Unpack UPX (6 min)<a class="anchor" aria-label="anchor" href="#part-3-unpack-upx-6-min"></a>
+</h2>
+<hr class="half-width">
+<p>UPX lists, tests and unpacks its own files:</p>
+<div class="codewrapper sourceCode" id="cb8">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" tabindex="-1" aria-label="code-block-8-1"></a><span class="ex">upx</span> <span class="at">-l</span> notes.upx</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1" aria-label="code-block-8-2"></a><span class="ex">upx</span> <span class="at">-t</span> notes.upx</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1" aria-label="code-block-8-3"></a><span class="ex">upx</span> <span class="at">-d</span> notes.upx <span class="at">-o</span> /workspace/week09-work/notes.unpacked</span></code></pre>
+</div>
+<p>Did you get the original back, byte for byte? Compare the two files
+and their hashes:</p>
+<div class="codewrapper sourceCode" id="cb9">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" tabindex="-1" aria-label="code-block-9-1"></a><span class="fu">cmp</span> notes /workspace/week09-work/notes.unpacked <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> identical</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1" aria-label="code-block-9-2"></a><span class="fu">sha256sum</span> notes /workspace/week09-work/notes.unpacked</span></code></pre>
+</div>
+<p>And a packed program still works. Run both (they are harmless):</p>
+<div class="codewrapper sourceCode" id="cb10">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" tabindex="-1" aria-label="code-block-10-1"></a><span class="ex">./notes</span></span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1" aria-label="code-block-10-2"></a><span class="ex">./notes.upx</span> <span class="at">--count</span></span></code></pre>
+</div>
+<div id="q6" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q6" class="callout-inner">
+<h3 class="callout-title">Q6</h3>
+<div class="callout-content">
+<p>What format does <code>upx -l</code> report, and what ratio? Is
+<code>notes.unpacked</code> identical to <code>notes</code>? Why is
+“same hash” the best proof that an unpack worked? Both programs print
+the same list: what does that tell you about where the unpacking
+happens?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution6" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution6" aria-expanded="false" aria-controls="collapseSolution6">
+  <h4 class="accordion-header" id="headingSolution6"> Show me the solution </h4>
+</button>
+<div id="collapseSolution6" class="accordion-collapse collapse" data-bs-parent="#accordionSolution6" aria-labelledby="headingSolution6">
+<div class="accordion-body">
+<p><code>upx -l</code> reports the format <code>linux/amd64</code> and a
+ratio of 37.79% (14248 bytes became 5384). <code>cmp</code> prints
+<code>identical</code>, and <code>sha256sum</code> prints the same hash
+for both files. A hash covers every single byte, so the same hash means
+nothing at all is different: the unpack gave back the original exactly.
+Both programs print the same list because the unpacking happens in
+<strong>memory</strong> when the packed program starts: the stub
+rebuilds the real program and jumps to it. The file on disk stays
+packed.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-4-packed-code-in-ghidra-6-min">Part 4: Packed code in Ghidra (6 min)<a class="anchor" aria-label="anchor" href="#part-4-packed-code-in-ghidra-6-min"></a>
+</h2>
+<hr class="half-width">
+<p>Open Ghidra (<a href="http://localhost:3070" class="external-link uri">http://localhost:3070</a>). Make a new project
+<code>week09</code>, then <strong>File → Import File</strong> for both
+<code>/workspace/week09/lesson/notes</code> and
+<code>/workspace/week09/lesson/notes.upx</code>. Open each one, let
+auto-analysis run with the default options, and look at:</p>
+<ul>
+<li>
+<strong>Symbol Tree → Functions</strong>: how many functions did
+Ghidra find?</li>
+<li>
+<strong>Window → Memory Map</strong>: what are the blocks
+called?</li>
+<li>the decompiled entry point (<strong>Symbol Tree → Functions →
+entry</strong>)</li>
+</ul>
+<div id="q7" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q7" class="callout-inner">
+<h3 class="callout-title">Q7</h3>
+<div class="callout-content">
+<p>Fill in for both files: number of functions, and the names of the
+memory blocks (for <code>notes</code>, just give three). Ghidra found
+about a quarter as many functions in <code>notes.upx</code>. Where are
+the real program’s functions?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution7" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution7" aria-expanded="false" aria-controls="collapseSolution7">
+  <h4 class="accordion-header" id="headingSolution7"> Show me the solution </h4>
+</button>
+<div id="collapseSolution7" class="accordion-collapse collapse" data-bs-parent="#accordionSolution7" aria-labelledby="headingSolution7">
+<div class="accordion-body">
+<table class="table">
+<colgroup>
+<col width="33%">
+<col width="33%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th></th>
+<th>Functions</th>
+<th>Memory blocks</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>notes</code></td>
+<td>21</td>
+<td>named after the sections, for example <code>.text</code>,
+<code>.rodata</code>, <code>.data</code>
+</td>
+</tr>
+<tr>
+<td><code>notes.upx</code></td>
+<td>6</td>
+<td>
+<code>segment_0</code>, <code>segment_1</code> (and an
+<code>unallocated_0</code> block)</td>
+</tr>
+</tbody>
+</table>
+<p>Ghidra uses the section names when there are sections; with none, it
+names blocks after the program headers. The real program’s functions are
+inside the compressed bytes. Ghidra sees them as data, not code, so it
+cannot find them. A handful of functions is a clue, not proof on its
+own: a tiny or stripped program also has few.</p>
+</div>
+</div>
+</div>
+</div>
+<div id="q8" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q8" class="callout-inner">
+<h3 class="callout-title">Q8</h3>
+<div class="callout-content">
+<p>Look at <code>entry</code> in <code>notes.upx</code>. Does it look
+like a to-do list program? What would you have to do before Ghidra can
+show you the real <code>main</code>? Name the two ways from Part 1.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution8" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution8" aria-expanded="false" aria-controls="collapseSolution8">
+  <h4 class="accordion-header" id="headingSolution8"> Show me the solution </h4>
+</button>
+<div id="collapseSolution8" class="accordion-collapse collapse" data-bs-parent="#accordionSolution8" aria-labelledby="headingSolution8">
+<div class="accordion-body">
+<p>No. <code>entry</code> in <code>notes.upx</code> is the stub: short,
+odd code with jumps and calls into the decompression routine, no to-do
+text, and no <code>printf</code> or <code>puts</code>. Before Ghidra can
+show the real <code>main</code>, the program has to be unpacked, and you
+open the unpacked file. The two ways from Part 1: use a tool that knows
+the packer (<code>upx -d</code>), or let the program unpack itself in
+memory and copy the result out (Week 10).</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-5-a-broken-label-10-min">Part 5: A broken label (10 min)<a class="anchor" aria-label="anchor" href="#part-5-a-broken-label-10-min"></a>
+</h2>
+<hr class="half-width">
+<p><code>notes-broken</code> is <code>notes.upx</code> with its four
+<code>UPX!</code> markers changed. It still runs:</p>
+<div class="codewrapper sourceCode" id="cb11">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" tabindex="-1" aria-label="code-block-11-1"></a><span class="ex">./notes-broken</span> <span class="at">--count</span></span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1" aria-label="code-block-11-2"></a><span class="ex">upx</span> <span class="at">-t</span> notes-broken</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1" aria-label="code-block-11-3"></a><span class="fu">strings</span> notes-broken <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> upx</span></code></pre>
+</div>
+<div id="q9" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q9" class="callout-inner">
+<h3 class="callout-title">Q9</h3>
+<div class="callout-content">
+<p>What does <code>upx -t</code> say? Yet the program runs, and the
+<code>$Info</code> banner says UPX. What does that combination tell you
+about what was done to this file, and why?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution9" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution9" aria-expanded="false" aria-controls="collapseSolution9">
+  <h4 class="accordion-header" id="headingSolution9"> Show me the solution </h4>
+</button>
+<div id="collapseSolution9" class="accordion-collapse collapse" data-bs-parent="#accordionSolution9" aria-labelledby="headingSolution9">
+<div class="accordion-body">
+<p><code>upx -t</code> says
+<code>NotPackedException: not packed by UPX</code>. Yet the program
+runs, and the <code>$Info</code> banner says it was packed with UPX. So
+it <strong>is</strong> a UPX file, but someone changed the markers on
+purpose. The stub does not need them to unpack the program, but
+<code>upx</code> does, so it refuses the file. Any scanner that unpacks
+UPX with <code>upx -d</code> before looking would also give up and see
+only packed bytes. That is why an author does it.</p>
+</div>
+</div>
+</div>
+</div>
+<p>Find where the markers should be in a good file, then look at the
+same places in the broken one. <code>grep -abo</code> prints the byte
+<strong>offset</strong> of each match; <code>xxd -s</code> dumps from an
+offset.</p>
+<div class="codewrapper sourceCode" id="cb12">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" tabindex="-1" aria-label="code-block-12-1"></a><span class="fu">grep</span> <span class="at">-abo</span> <span class="st">'UPX!'</span> notes.upx</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1" aria-label="code-block-12-2"></a><span class="ex">xxd</span> <span class="at">-s</span> 236 <span class="at">-l</span> 16 notes-broken</span>
+<span id="cb12-3"><a href="#cb12-3" tabindex="-1" aria-label="code-block-12-3"></a><span class="ex">xxd</span> <span class="at">-s</span> 5336 notes-broken</span>
+<span id="cb12-4"><a href="#cb12-4" tabindex="-1" aria-label="code-block-12-4"></a><span class="fu">grep</span> <span class="at">-abo</span> <span class="st">'BAD!'</span> notes-broken</span></code></pre>
+</div>
+<figure><img src="fig/upx-layout.png" alt="Title: Inside a UPX-packed file. notes.upx, 5384 bytes; four UPX! markers, upx -t checks three of them, the last one first. A horizontal bar, not to scale, shows the file from offset 0 to 5384 in four parts: the ELF header plus 3 program headers (offsets 0 to 232); l_info; the longest part, the packed program and unpacking code (random-looking bytes, entropy above 7); and the pack header (the last 50 bytes). Red arrows mark four markers, each with a label: UPX! at 236, upx -t says l_info corrupted (checked second); UPX! at 2946, inside the packed part, not checked by upx -t (restore it anyway); UPX! at 5340, upx -t says compressed data violation (checked third); UPX! at 5348, upx -t says not packed by UPX (checked first). A red box at the bottom says: the program runs whatever the markers say: only upx refuses it. Repair in the order upx complains (5348, then 236, then 5340), then put all four back before upx -d, and prove the result with a hash." class="figure mx-auto d-block"><div class="figcaption">Where the four UPX! markers sit in a UPX-packed
+ELF, and which ones upx -t checks. The program runs whatever the markers
+say; only upx refuses it.</div>
+</figure><div id="q10" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q10" class="callout-inner">
+<h3 class="callout-title">Q10</h3>
+<div class="callout-content">
+<p>List the four offsets from <code>notes.upx</code>. What is at those
+offsets in <code>notes-broken</code>? The first marker is always at
+offset 236 in these files: ELF header (64 bytes) plus three program
+headers (56 bytes each) plus 4 bytes. Check that sum. Where are the
+other three, compared with the end of the file (5384 bytes)?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution10" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution10" aria-expanded="false" aria-controls="collapseSolution10">
+  <h4 class="accordion-header" id="headingSolution10"> Show me the solution </h4>
+</button>
+<div id="collapseSolution10" class="accordion-collapse collapse" data-bs-parent="#accordionSolution10" aria-labelledby="headingSolution10">
+<div class="accordion-body">
+<p>The four offsets in <code>notes.upx</code> are 236, 2946, 5340 and
+5348. In <code>notes-broken</code>, all four hold <code>BAD!</code>
+instead of <code>UPX!</code>. The sum: 64 + (3 × 56) = 232, plus 4 =
+236. The first marker sits 4 bytes into the l_info block, which starts
+straight after the program headers. 5340 and 5348 are 44 and 36 bytes
+before the end of the 5384-byte file: both are in the last 50 bytes.
+2946 is near the middle, inside the compressed data.</p>
+</div>
+</div>
+</div>
+</div>
+<p>UPX checks its markers one at a time, so you can repair them one at a
+time and watch its complaint change. Each <code>python3</code> line
+copies the file with four bytes replaced at one offset:</p>
+<div class="codewrapper sourceCode" id="cb13">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" tabindex="-1" aria-label="code-block-13-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"d=open('notes-broken','rb').read(); open('/workspace/week09-work/step1','wb').write(d[:5348]+b'UPX!'+d[5352:])"</span></span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1" aria-label="code-block-13-2"></a><span class="ex">upx</span> <span class="at">-t</span> /workspace/week09-work/step1</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1" aria-label="code-block-13-3"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"d=open('/workspace/week09-work/step1','rb').read(); open('/workspace/week09-work/step2','wb').write(d[:236]+b'UPX!'+d[240:])"</span></span>
+<span id="cb13-4"><a href="#cb13-4" tabindex="-1" aria-label="code-block-13-4"></a><span class="ex">upx</span> <span class="at">-t</span> /workspace/week09-work/step2</span>
+<span id="cb13-5"><a href="#cb13-5" tabindex="-1" aria-label="code-block-13-5"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"d=open('/workspace/week09-work/step2','rb').read(); open('/workspace/week09-work/step3','wb').write(d[:5340]+b'UPX!'+d[5344:])"</span></span>
+<span id="cb13-6"><a href="#cb13-6" tabindex="-1" aria-label="code-block-13-6"></a><span class="ex">upx</span> <span class="at">-t</span> /workspace/week09-work/step3</span></code></pre>
+</div>
+<div id="q11" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q11" class="callout-inner">
+<h3 class="callout-title">Q11</h3>
+<div class="callout-content">
+<p>Fill in the table: after each step, what does <code>upx -t</code>
+say?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution11" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution11" aria-expanded="false" aria-controls="collapseSolution11">
+  <h4 class="accordion-header" id="headingSolution11"> Show me the solution </h4>
+</button>
+<div id="collapseSolution11" class="accordion-collapse collapse" data-bs-parent="#accordionSolution11" aria-labelledby="headingSolution11">
+<div class="accordion-body">
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr>
+<th>After fixing</th>
+<th>
+<code>upx -t</code> says</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>nothing</td>
+<td><code>NotPackedException: not packed by UPX</code></td>
+</tr>
+<tr>
+<td>the marker at 5348 (the pack header, near the end)</td>
+<td><code>CantUnpackException: l_info corrupted</code></td>
+</tr>
+<tr>
+<td>also the one at 236 (after the program headers)</td>
+<td><code>Exception: compressed data violation</code></td>
+</tr>
+<tr>
+<td>also the one at 5340</td>
+<td><code>testing /workspace/week09-work/step3 [OK]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each message names the next check that fails, so the complaint
+changes as you go: UPX checks the pack header first, then l_info, then
+the marker near the end.</p>
+</div>
+</div>
+</div>
+</div>
+<table class="table">
+<thead><tr>
+<th>After fixing</th>
+<th>
+<code>upx -t</code> says</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>nothing</td>
+<td></td>
+</tr>
+<tr>
+<td>the marker at 5348 (the pack header, near the end)</td>
+<td></td>
+</tr>
+<tr>
+<td>also the one at 236 (after the program headers)</td>
+<td></td>
+</tr>
+<tr>
+<td>also the one at 5340</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The second marker (2946) is not checked by <code>upx -t</code>. Put
+it back anyway: a good repair restores the file exactly as the packer
+wrote it, so nothing you did can be blamed for what comes out:</p>
+<div class="codewrapper sourceCode" id="cb14">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" tabindex="-1" aria-label="code-block-14-1"></a><span class="ex">python3</span> <span class="at">-c</span> <span class="st">"d=open('notes-broken','rb').read(); open('/workspace/week09-work/notes-fixed','wb').write(d.replace(b'BAD!', b'UPX!'))"</span></span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1" aria-label="code-block-14-2"></a><span class="ex">upx</span> <span class="at">-d</span> /workspace/week09-work/notes-fixed <span class="at">-o</span> /workspace/week09-work/notes-fixed.unpacked</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1" aria-label="code-block-14-3"></a><span class="fu">cmp</span> notes /workspace/week09-work/notes-fixed.unpacked <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> identical</span></code></pre>
+</div>
+<div id="q12" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q12" class="callout-inner">
+<h3 class="callout-title">Q12</h3>
+<div class="callout-content">
+<p>Is the repaired and unpacked file identical to <code>notes</code>? In
+the sprint, the banner lines are blanked as well, and the markers are
+changed to something other than <code>BAD!</code>. Without
+<code>grep -i upx</code> and without knowing the new text, how would you
+find the markers? (Hint: offsets.)</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution12" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution12" aria-expanded="false" aria-controls="collapseSolution12">
+  <h4 class="accordion-header" id="headingSolution12"> Show me the solution </h4>
+</button>
+<div id="collapseSolution12" class="accordion-collapse collapse" data-bs-parent="#accordionSolution12" aria-labelledby="headingSolution12">
+<div class="accordion-body">
+<p>Yes: <code>cmp</code> prints <code>identical</code>, so the repaired
+and unpacked file is byte for byte the same as <code>notes</code>. To
+find the markers without the banner or the replacement text: the first
+one is always at offset 236 in these files (straight after the ELF
+header and three program headers), so dump 4 bytes there with
+<code>xxd -s 236 -l 4</code>. Whatever is there is the new text. Then
+search the whole file for the same 4 characters with
+<code>grep -abo</code>, and check the hits fit the layout of a good UPX
+file: one in the middle and two in the last 50 bytes.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-6-string-layers-8-min">Part 6: String layers (8 min)<a class="anchor" aria-label="anchor" href="#part-6-string-layers-8-min"></a>
+</h2>
+<hr class="half-width">
+<p>Packing hides a whole program. Malware also hides single strings,
+such as server names and keys, in <strong>layers</strong> of encoding
+and simple encryption. <code>layers</code> hides three notes three ways.
+It is not stripped, so its names show.</p>
+<div class="codewrapper sourceCode" id="cb15">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" tabindex="-1" aria-label="code-block-15-1"></a><span class="ex">./layers</span></span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1" aria-label="code-block-15-2"></a><span class="fu">nm</span> layers <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'note_|reveal'</span></span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1" aria-label="code-block-15-3"></a><span class="fu">strings</span> <span class="at">-n</span> 12 layers <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'^[A-Za-z0-9+/]+=*$'</span></span></code></pre>
+</div>
+<p>The <code>grep</code> keeps lines made only of the base64 alphabet.
+Base64 is an <strong>encoding</strong>, not encryption: anyone can
+reverse it. Decode the first line here:</p>
+<div class="codewrapper sourceCode" id="cb16">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" tabindex="-1" aria-label="code-block-16-1"></a><span class="fu">strings</span> <span class="at">-n</span> 12 layers <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-E</span> <span class="st">'^[A-Za-z0-9+/]+=*$'</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 1 <span class="kw">|</span> <span class="fu">base64</span> <span class="at">-d</span><span class="kw">;</span> <span class="bu">echo</span></span></code></pre>
+</div>
+<div id="q13" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q13" class="callout-inner">
+<h3 class="callout-title">Q13</h3>
+<div class="callout-content">
+<p>What does the first note say? Which symbol in <code>nm</code> holds
+it?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution13" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution13" aria-expanded="false" aria-controls="collapseSolution13">
+  <h4 class="accordion-header" id="headingSolution13"> Show me the solution </h4>
+</button>
+<div id="collapseSolution13" class="accordion-collapse collapse" data-bs-parent="#accordionSolution13" aria-labelledby="headingSolution13">
+<div class="accordion-body">
+<p>The first note is the sentence you decoded with
+<code>base64 -d</code>. It is stored in the symbol
+<code>note_b64</code>, which <code>nm</code> lists as read-only data.
+The program never decodes it: it is plain base64 sitting in the file, so
+<code>strings</code> and one decode were enough.</p>
+</div>
+</div>
+</div>
+</div>
+<p>The second note is XOR’d with one byte and decoded by the program
+itself at run time (function <code>reveal</code>), so
+<code>strings</code> cannot see it but FLOSS (Week 6) can: FLOSS
+emulates the decoding code.</p>
+<div class="codewrapper sourceCode" id="cb17">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" tabindex="-1" aria-label="code-block-17-1"></a><span class="ex">floss</span> <span class="at">-q</span> <span class="at">--only</span> decoded stack tight <span class="at">--</span> layers</span></code></pre>
+</div>
+<div id="q14" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q14" class="callout-inner">
+<h3 class="callout-title">Q14</h3>
+<div class="callout-content">
+<p>What is the second note? In Ghidra, open <code>layers</code>, find
+<code>reveal</code> and read the decompiled loop: which byte is the XOR
+key? Check your answer with
+<code>./layers "the line you found"</code>.</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution14" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution14" aria-expanded="false" aria-controls="collapseSolution14">
+  <h4 class="accordion-header" id="headingSolution14"> Show me the solution </h4>
+</button>
+<div id="collapseSolution14" class="accordion-collapse collapse" data-bs-parent="#accordionSolution14" aria-labelledby="headingSolution14">
+<div class="accordion-body">
+<p>The second note is the sentence FLOSS printed. In Ghidra,
+<code>reveal</code> has a loop that XORs each byte of
+<code>note_x</code> with the same constant; that constant is the key.
+Look for the <code>^</code> in the decompiled loop, or the
+<code>XOR</code> instruction in the listing, and read the byte (in ASCII
+it is a capital letter). Running <code>./layers</code> with the sentence
+in quotes prints <code>Yes: that is the hidden line.</code>, which
+proves you have it exactly.</p>
+</div>
+</div>
+</div>
+</div>
+<p>The third note is base64 of an XOR with a repeating key, and this
+program never decodes it: it only hands it on to a “stage two” (look at
+<code>main</code> in Ghidra: what goes into <code>next_stage</code>?).
+FLOSS only finds strings the program decodes itself, so it is up to
+you.</p>
+<p>In CyberChef (<a href="http://localhost:3071" class="external-link uri">http://localhost:3071</a>), paste the
+<strong>second</strong> base64 line into <strong>Input</strong>, then
+drag these into the <strong>Recipe</strong> in this order:</p>
+<ol style="list-style-type: decimal">
+<li><strong>From Base64</strong></li>
+<li>
+<strong>XOR</strong>: put the key in the <strong>Key</strong> box
+and set the box’s format to <strong>UTF8</strong>
+</li>
+</ol>
+<div id="q15" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q15" class="callout-inner">
+<h3 class="callout-title">Q15</h3>
+<div class="callout-content">
+<p>What is the third note, and what is its key? Where did you find the
+key? Why did FLOSS not find this note, and why did the order of the two
+recipe steps matter?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution15" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution15" aria-expanded="false" aria-controls="collapseSolution15">
+  <h4 class="accordion-header" id="headingSolution15"> Show me the solution </h4>
+</button>
+<div id="collapseSolution15" class="accordion-collapse collapse" data-bs-parent="#accordionSolution15" aria-labelledby="headingSolution15">
+<div class="accordion-body">
+<p>The third note is the sentence CyberChef showed you after
+<strong>From Base64</strong> and then <strong>XOR</strong>. The key is a
+short, readable word stored in plain text in the symbol
+<code>note_key</code>. In Ghidra, <code>main</code> puts two things into
+<code>next_stage</code>: the blob and that key. So the program hands
+both on to a “stage two” and never decodes the note itself. FLOSS only
+finds strings that the program decodes (or builds) when its code runs,
+so it has nothing to find here. The order matters because the note was
+XOR’d first and base64-encoded last. You must undo the last layer first:
+From Base64, then XOR. The other way round, you XOR base64 text and then
+try to decode garbage.</p>
+</div>
+</div>
+</div>
+</div>
+</section><section><h2 class="section-heading" id="part-7-assessment-2-2-min">Part 7: Assessment 2 (2 min)<a class="anchor" aria-label="anchor" href="#part-7-assessment-2-2-min"></a>
+</h2>
+<hr class="half-width">
+<p>Your A2 sample is packed and labelled the same way as the sprint’s,
+and its configuration is a string layer like the third note.</p>
+<div id="q16" class="callout challenge">
+<div class="callout-square">
+<i class="callout-icon" data-feather="zap"></i>
+</div>
+<span class="callout-header">Challenge</span>
+<div id="q16" class="callout-inner">
+<h3 class="callout-title">Q16</h3>
+<div class="callout-content">
+<p>List, in order, the steps from Parts 2, 5 and 6 you will use on your
+A2 sample before you start reading its code. What must you record in
+your custody log when you make the repaired and unpacked copies, and
+why?</p>
+</div>
+</div>
+</div>
+<div id="accordionSolution16" class="accordion challenge-accordion accordion-flush">
+<div class="accordion-item">
+<button class="accordion-button solution-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSolution16" aria-expanded="false" aria-controls="collapseSolution16">
+  <h4 class="accordion-header" id="headingSolution16"> Show me the solution </h4>
+</button>
+<div id="collapseSolution16" class="accordion-collapse collapse" data-bs-parent="#accordionSolution16" aria-labelledby="headingSolution16">
+<div class="accordion-body">
+<p>In order:</p>
+<ol style="list-style-type: decimal">
+<li>
+<code>ls -l</code>, <code>file</code>, <code>readelf -S</code> and
+<code>readelf -l</code>: small, static, no sections, <code>MemSiz</code>
+much bigger than <code>FileSiz</code>.</li>
+<li>
+<code>entropy.py</code> and <code>entropy.py --blocks</code>: high
+overall, highest where the packed data is.</li>
+<li>
+<code>strings</code>: almost nothing readable; no banner if it was
+blanked.</li>
+<li>
+<code>upx -t</code>: read the error message.</li>
+<li>Dump 4 bytes at offset 236 to find the new marker text, then
+<code>grep -abo</code> for the other three.</li>
+<li>On a copy, put <code>UPX!</code> back at all four offsets;
+<code>upx -t</code> until it says <code>[OK]</code>.</li>
+<li>
+<code>upx -d</code> with <code>-o</code> to your work folder, and
+<code>sha256sum</code> the result.</li>
+<li>
+<code>strings</code> and FLOSS on the unpacked file; find the base64
+blob and the key; CyberChef From Base64, then XOR.</li>
+</ol>
+<p>In the custody log, write a line for each new file: the hash of the
+repaired copy and the hash of the unpacked copy, what you changed (the
+offsets and the bytes before and after), and the tools and versions you
+used. Also confirm the original’s hash has not changed. This proves the
+original evidence was never touched, and lets anyone repeat your steps
+and get the same unpacked file.</p>
+</div>
+</div>
+</div>
+</div>
+<p><strong>Next:</strong> the challenge sprint, <em>Shrink-wrapped</em>.
+The real <code>kworker-update</code> is waiting in
+<code>/workspace/week09/ctf</code>.</p>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>file never says UPX. Look at the headers, the entropy and the
+strings together.</li>
+<li>No sections and MemSiz much bigger than FileSiz: room to unpack in
+memory.</li>
+<li>Same hash as the original is the best proof an unpack worked.</li>
+<li>Changed markers stop upx, not the program. upx -t tells you which
+check fails.</li>
+<li>Peel layers from the outside in. FLOSS only finds what the program
+decodes itself.</li>
+</ul>
+</div>
+</div>
+</div>
+</section></section><section id="aio-week-09-ctf"><p>Content from <a href="week-09-ctf.html">Week 9 CTF: Shrink-wrapped</a></p>
+<hr>
+<p>Last updated on 2026-12-17 |
+
+        <a href="https://github.com/ADCI-Perth/CYB307-reverse-engineering-workbench/edit/main/episodes/week-09-ctf.md" class="external-link">Edit this page <i aria-hidden="true" data-feather="edit"></i></a></p>
+<div class="text-end">
+          <button role="button" aria-pressed="false" tabindex="0" id="expand-code" class="pull-right" data-expand="Expand All Solutions " data-collapse="Collapse All Solutions "> Expand All Solutions <i aria-hidden="true" data-feather="plus"></i></button>
+        </div>
+<div class="overview card">
+<h2 class="card-header">Overview</h2>
+<div class="row g-0">
+<div class="col-md-4">
+<div class="card-body">
+<div class="inner">
+<h3 class="card-title">Questions</h3>
+<ul>
+<li>Can I repair and unpack a UPX file whose label was filed off, with
+no banner to help?</li>
+<li>Can I find a sample’s key and decode its configuration without
+running it?</li>
+<li>Can I peel a layered shell command without pasting it into a
+shell?</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-md-8">
+<div class="card-body">
+<div class="inner bordered">
+<h3 class="card-title">Objectives</h3>
+<ul>
+<li>Find changed UPX markers by offset, repair them exactly and verify
+the unpack by hash.</li>
+<li>Recover an XOR key with FLOSS or Ghidra and decode a base64 and XOR
+configuration in CyberChef.</li>
+<li>Decode a crontab line layer by layer (base64, gzip, base64 of an
+XOR) to the address it fetches.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p><strong>CYB307 Reverse Engineering · Challenge sprint · 60 minutes ·
+Teams of 2 or 3</strong></p>
+<section><h2 class="section-heading" id="the-brief">The brief<a class="anchor" aria-label="anchor" href="#the-brief"></a>
+</h2>
+<hr class="half-width">
+<p>Sam forwards two files from the client’s server.</p>
+<blockquote>
+<p>One line in their <code>/etc/crontab</code> runs a long base64
+command every 20 minutes. And there is a file in <code>/var/tmp</code>
+called <code>.kworker-update</code> that their scanner passed as clean.
+The scanner unpacks UPX before it looks. This file says it isn’t UPX. I
+think someone shrink-wrapped GhostBeacon and filed the label off. Put
+the label back, unwrap it, read its config, and tell me what that cron
+line fetches.</p>
+</blockquote>
+<p>Both files are in <code>/workspace/week09/ctf</code>. Both are
+<strong>training samples</strong> written for this unit: every server
+name ends in <code>.invalid</code> and can never be reached. Treat them
+as real anyway:</p>
+<ul>
+<li>
+<strong>Do not run</strong> <code>kworker-update</code>. It is not
+executable on purpose. This sprint is static only.</li>
+<li>
+<strong>Never paste</strong> any part of <code>crontab.txt</code>
+into a shell. Read it, and decode it in CyberChef or Python.</li>
+</ul>
+<p>Five flags. Every flag goes on the scoreboard.</p>
+</section><section><h2 class="section-heading" id="how-it-works">How it works<a class="anchor" aria-label="anchor" href="#how-it-works"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>
+<strong>Flag format:</strong> <code>CYB307{...}</code>. You get each
+flag from <code>case-check</code>, which turns your answer into a flag.
+Only the right answer gives a flag the scoreboard accepts, so a wrong
+flag just means “look again”.</li>
+<li>
+<strong>Scoreboard:</strong> [CTFd address: ask your lecturer] (on
+the campus network). One account per team; pick a clean team name. The
+scoreboard is just for fun and is not graded.</li>
+<li>
+<strong>Where to work:</strong> inside the Week 9 workbench. The
+case files are read-only in <code>/workspace/week09/ctf</code>; work on
+copies in <code>/workspace/week09-work</code>. Ghidra is at <a href="http://localhost:3070" class="external-link uri">http://localhost:3070</a> and
+CyberChef at <a href="http://localhost:3071" class="external-link uri">http://localhost:3071</a>.</li>
+</ul>
+<div class="codewrapper sourceCode" id="cb1">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" tabindex="-1" aria-label="code-block-1-1"></a><span class="ex">docker</span> exec <span class="at">-it</span> week09-workbench bash</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1" aria-label="code-block-1-2"></a><span class="bu">cd</span> /workspace/week09/ctf</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1" aria-label="code-block-1-3"></a><span class="fu">cat</span> README.txt</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1" aria-label="code-block-1-4"></a><span class="ex">case-check</span> <span class="at">--help</span></span></code></pre>
+</div>
+<p>Start the way the worksheet taught you: copy, hash, and log before
+you change anything.</p>
+<div class="codewrapper sourceCode" id="cb2">
+<h3 class="code-label">BASH<i aria-hidden="true" data-feather="chevron-left"></i><i aria-hidden="true" data-feather="chevron-right"></i>
+</h3>
+<pre class="sourceCode bash" tabindex="0"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" tabindex="-1" aria-label="code-block-2-1"></a><span class="fu">cp</span> kworker-update /workspace/week09-work/</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1" aria-label="code-block-2-2"></a><span class="fu">sha256sum</span> kworker-update /workspace/week09-work/kworker-update</span></code></pre>
+</div>
+</section><section><h2 class="section-heading" id="part-a-the-label-300-points">Part A: the label (300 points)<a class="anchor" aria-label="anchor" href="#part-a-the-label-300-points"></a>
+</h2>
+<hr class="half-width">
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="22%">
+<col width="27%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Flag</th>
+<th>Points</th>
+<th>Question</th>
+<th>Check with</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Shrink-wrapped: the label</td>
+<td>100</td>
+<td>All four <code>UPX!</code> markers in <code>kworker-update</code>
+were overwritten with the same 4 characters. What are they?</td>
+<td><code>case-check marker TEXT</code></td>
+</tr>
+<tr>
+<td>Shrink-wrapped: unwrapped</td>
+<td>200</td>
+<td>Repair the markers and unpack it. What is the SHA-256 of the
+unpacked file?</td>
+<td><code>case-check unpacked HASH</code></td>
+</tr>
+</tbody>
+</table>
+<p>Intel from the case team:</p>
+<ul>
+<li>“No banner this time: <code>strings | grep -i upx</code> finds
+nothing. Worksheet Part 5 told you where the first marker always
+sits.”</li>
+<li>“Find the first one, then search the whole file for the same 4
+characters.”</li>
+<li>“<code>upx -t</code> tells you which check fails. Keep going until
+it says <code>[OK]</code>, and put all four back before
+<code>upx -d</code>.”</li>
+<li>“Only an exact repair gives the right hash. If your hash is wrong,
+compare your repaired file with the original using <code>cmp -l</code>:
+only 12 bytes should differ (the <code>!</code> already matches).”</li>
+</ul></section><section><h2 class="section-heading" id="part-b-what-is-inside-500-points">Part B: what is inside (500 points)<a class="anchor" aria-label="anchor" href="#part-b-what-is-inside-500-points"></a>
+</h2>
+<hr class="half-width">
+<p>Work on the unpacked file only.</p>
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="22%">
+<col width="27%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Flag</th>
+<th>Points</th>
+<th>Question</th>
+<th>Check with</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Shrink-wrapped: the key</td>
+<td>200</td>
+<td>GhostBeacon unlocks its config with an 8-character key. What is
+it?</td>
+<td><code>case-check key KEY</code></td>
+</tr>
+<tr>
+<td>Shrink-wrapped: the server</td>
+<td>300</td>
+<td>Decode the config. What is the C2 server name?</td>
+<td><code>case-check c2 NAME</code></td>
+</tr>
+</tbody>
+</table>
+<p>Intel from the case team:</p>
+<ul>
+<li>“Week 6’s habits work again now that it is unwrapped: FLOSS first,
+then Ghidra.”</li>
+<li>“Version 3 keeps its config as one long base64 line. Base64 outside,
+XOR inside, like the third note in <code>layers</code>.”</li>
+<li>“The config reads like <code>c2=...;path=...;camp=...</code>. If you
+see that shape, your key is right.”</li>
+</ul></section><section><h2 class="section-heading" id="part-c-the-cron-line-200-points">Part C: the cron line (200 points)<a class="anchor" aria-label="anchor" href="#part-c-the-cron-line-200-points"></a>
+</h2>
+<hr class="half-width">
+<table class="table">
+<colgroup>
+<col width="16%">
+<col width="22%">
+<col width="27%">
+<col width="33%">
+</colgroup>
+<thead><tr>
+<th>Flag</th>
+<th>Points</th>
+<th>Question</th>
+<th>Check with</th>
+</tr></thead>
+<tbody><tr>
+<td>Shrink-wrapped: the delivery</td>
+<td>200</td>
+<td>What full address does the crontab line download from?</td>
+<td><code>case-check drop URL</code></td>
+</tr></tbody>
+</table>
+<p>Intel from the case team:</p>
+<ul>
+<li>“Only one line is not a normal system job. Read it from right to
+left: what does each command after a <code>|</code> do to the
+text?”</li>
+<li>“In CyberChef, each <code>|</code> becomes one recipe step. Then
+read what comes out: it has another layer inside, and the key is right
+there.”</li>
+<li>“Copy the blob carefully: one missing character breaks base64.”</li>
+</ul></section><section><h2 class="section-heading" id="your-case-notes">Your case notes<a class="anchor" aria-label="anchor" href="#your-case-notes"></a>
+</h2>
+<hr class="half-width">
+<p>Write them as if Sam will paste them into the client report:</p>
+<ul>
+<li>the hashes: the file as received, your repaired copy and your
+unpacked copy, and which is which</li>
+<li>how the label was hidden, and the exact repair (offsets, bytes
+before and after)</li>
+<li>GhostBeacon v3’s config: every field, and how you decoded it</li>
+<li>the crontab line: each layer, in order, and the address it would
+fetch</li>
+<li>the IOCs you would give the client: names, address, file paths,
+hashes</li>
+</ul></section><section><h2 class="section-heading" id="rules">Rules<a class="anchor" aria-label="anchor" href="#rules"></a>
+</h2>
+<hr class="half-width">
+<ul>
+<li>Never run <code>kworker-update</code>. Never paste the cron line
+into a shell.</li>
+<li>Share ideas and commands, not flags or answers.</li>
+<li>Stuck for ten minutes? Ask your tutor for a hint. A hint costs
+nothing.</li>
+</ul></section><section><h2 class="section-heading" id="field-notes">Field notes<a class="anchor" aria-label="anchor" href="#field-notes"></a>
+</h2>
+<hr class="half-width">
+<p>For each flag, write:</p>
+<ul>
+<li>the command or CyberChef recipe that showed it, and the line of
+output that proves it</li>
+<li>one dead end, if you had one</li>
+</ul>
+<p>Ties on the scoreboard are broken by field notes. In 3 to 5
+sentences, explain why the client’s scanner passed this file, and what
+one change to their scanner would have caught it. Show your tutor before
+the debrief.</p>
+<div id="keypoints1" class="callout keypoints">
+<div class="callout-square">
+<i class="callout-icon" data-feather="key"></i>
+</div>
+<h2 class="callout-header">Key Points</h2>
+<div class="callout-inner">
+<div class="callout-content">
+<ul>
+<li>Work on copies, hash before and after every change, and never run
+the sample.</li>
+<li>One CyberChef step per layer, outside first.</li>
+<li>Never share flags or answers; explaining a tool is fine.</li>
+</ul>
+</div>
+</div>
+</div>
 </section></section>
 </div>
     </main>
@@ -10926,8 +12311,8 @@ first, and why. Show your tutor before the debrief.</p>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/aio.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/aio.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>

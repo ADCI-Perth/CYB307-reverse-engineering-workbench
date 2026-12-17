@@ -454,6 +454,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush20">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading20">
+        <a href="week-09.html">19. Week 9: Case File 09 - Shrink-wrapped</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush21">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading21">
+        <a href="week-09-ctf.html">20. Week 9 CTF: Shrink-wrapped</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -728,6 +752,25 @@ host.</li>
 <li>Read a Compose file before you run it, every time.</li>
 <li>Keyword tables point; the code decides.</li>
 <li>Never share flags or answers; explaining a tool is fine.</li>
+</ul></section><section id="week-09"><h2 class="section-heading"><a href="week-09.html">Week 9: Case File 09 - Shrink-wrapped</a></h2>
+<hr class="half-width">
+<ul>
+<li>file never says UPX. Look at the headers, the entropy and the
+strings together.</li>
+<li>No sections and MemSiz much bigger than FileSiz: room to unpack in
+memory.</li>
+<li>Same hash as the original is the best proof an unpack worked.</li>
+<li>Changed markers stop upx, not the program. upx -t tells you which
+check fails.</li>
+<li>Peel layers from the outside in. FLOSS only finds what the program
+decodes itself.</li>
+</ul></section><section id="week-09-ctf"><h2 class="section-heading"><a href="week-09-ctf.html">Week 9 CTF: Shrink-wrapped</a></h2>
+<hr class="half-width">
+<ul>
+<li>Work on copies, hash before and after every change, and never run
+the sample.</li>
+<li>One CyberChef step per layer, outside first.</li>
+<li>Never share flags or answers; explaining a tool is fine.</li>
 </ul></section>
 </div>
     </main>
@@ -778,8 +821,8 @@ host.</li>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/key-points.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/key-points.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>

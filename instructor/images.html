@@ -454,6 +454,30 @@
 </div>
 <!--/div.accordion-flush-->
 
+<div class="accordion accordion-flush" id="accordionFlush20">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading20">
+        <a href="week-09.html">19. Week 9: Case File 09 - Shrink-wrapped</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
+<div class="accordion accordion-flush" id="accordionFlush21">
+  <div class="accordion-item">
+    <div class="accordion-header" id="flush-heading21">
+        <a href="week-09-ctf.html">20. Week 9 CTF: Shrink-wrapped</a>
+    </div>
+<!--/div.accordion-header-->
+
+  </div>
+<!--/div.accordion-item-->
+</div>
+<!--/div.accordion-flush-->
+
                 </div>
               </div>
             </div>
@@ -652,6 +676,14 @@ everything it sees.</div>
 same steps in the same order, and the custody log and the hash follow it
 all the way. Nothing runs outside the isolated lab.</div>
 </figure><hr></section><section id="week-08-ctf"><h2 class="section-heading"><a href="week-08-ctf.html">Week 8 CTF: Containment breach</a></h2>
+<hr class="half-width"></section><section id="week-09"><h2 class="section-heading"><a href="week-09.html">Week 9: Case File 09 - Shrink-wrapped</a></h2>
+<hr class="half-width">
+<h3 id="week-09-figure-1">Figure 1</h3>
+<p aria-hidden="true">Image 1 of 1: ‘Title: Inside a UPX-packed file. notes.upx, 5384 bytes; four UPX! markers, upx -t checks three of them, the last one first. A horizontal bar, not to scale, shows the file from offset 0 to 5384 in four parts: the ELF header plus 3 program headers (offsets 0 to 232); l_info; the longest part, the packed program and unpacking code (random-looking bytes, entropy above 7); and the pack header (the last 50 bytes). Red arrows mark four markers, each with a label: UPX! at 236, upx -t says l_info corrupted (checked second); UPX! at 2946, inside the packed part, not checked by upx -t (restore it anyway); UPX! at 5340, upx -t says compressed data violation (checked third); UPX! at 5348, upx -t says not packed by UPX (checked first). A red box at the bottom says: the program runs whatever the markers say: only upx refuses it. Repair in the order upx complains (5348, then 236, then 5340), then put all four back before upx -d, and prove the result with a hash.’</p>
+<figure><img src="../fig/upx-layout.png" alt="Title: Inside a UPX-packed file. notes.upx, 5384 bytes; four UPX! markers, upx -t checks three of them, the last one first. A horizontal bar, not to scale, shows the file from offset 0 to 5384 in four parts: the ELF header plus 3 program headers (offsets 0 to 232); l_info; the longest part, the packed program and unpacking code (random-looking bytes, entropy above 7); and the pack header (the last 50 bytes). Red arrows mark four markers, each with a label: UPX! at 236, upx -t says l_info corrupted (checked second); UPX! at 2946, inside the packed part, not checked by upx -t (restore it anyway); UPX! at 5340, upx -t says compressed data violation (checked third); UPX! at 5348, upx -t says not packed by UPX (checked first). A red box at the bottom says: the program runs whatever the markers say: only upx refuses it. Repair in the order upx complains (5348, then 236, then 5340), then put all four back before upx -d, and prove the result with a hash." class="figure mx-auto d-block"><div class="figcaption">Where the four UPX! markers sit in a UPX-packed
+ELF, and which ones upx -t checks. The program runs whatever the markers
+say; only upx refuses it.</div>
+</figure><hr></section><section id="week-09-ctf"><h2 class="section-heading"><a href="week-09-ctf.html">Week 9 CTF: Shrink-wrapped</a></h2>
 <hr class="half-width"></section>
 </div>
     </main>
@@ -702,8 +734,8 @@ all the way. Nothing runs outside the isolated lab.</div>
   "url": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/images.html",
   "identifier": "https://ADCI-Perth.github.io/CYB307-reverse-engineering-workbench/instructor/images.html",
   "dateCreated": "2026-12-02",
-  "dateModified": "2026-12-15",
-  "datePublished": "2026-12-15"
+  "dateModified": "2026-12-17",
+  "datePublished": "2026-12-17"
 }
 
   </script><script>
